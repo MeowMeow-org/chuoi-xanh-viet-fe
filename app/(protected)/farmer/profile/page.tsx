@@ -13,6 +13,8 @@ import {
   useRequestTelegramLinkMutation,
 } from "@/hooks/useAuth";
 import { uploadService } from "@/services/upload/uploadService";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { BlockSkeleton } from "@/components/shared/Skeletons";
 
 export default function FarmerProfilePage() {
   const { data: me, isLoading } = useMeQuery();
@@ -39,16 +41,15 @@ export default function FarmerProfilePage() {
 
   if (isLoading || !me) {
     return (
-      <div className="mx-auto flex max-w-2xl justify-center px-4 py-12 text-sm text-muted-foreground">
-        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-        Đang tải hồ sơ…
+      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+        <BlockSkeleton label="Đang tải hồ sơ" />
       </div>
     );
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-      <h1 className="text-xl font-bold">Hồ sơ tài khoản</h1>
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+      <PageHeader title="Hồ sơ tài khoản" />
 
       <Card>
         <CardHeader>

@@ -507,7 +507,7 @@ export default function FarmerAIAssistantPage() {
                 <p className="truncate text-xs font-medium text-zinc-800">
                   {pendingImage?.name ?? "Ảnh đính kèm"}
                 </p>
-                <p className="text-[11px] text-zinc-500">
+                <p className="text-xs text-zinc-500">
                   Sẽ gửi chẩn đoán khi bấm gửi
                 </p>
               </div>

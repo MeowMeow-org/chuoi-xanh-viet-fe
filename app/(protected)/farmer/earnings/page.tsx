@@ -8,7 +8,6 @@ import {
   ChevronLeft,
   ChevronRight,
   CreditCard,
-  Loader2,
   Percent,
   TrendingUp,
   Wallet,
@@ -20,6 +19,11 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ErrorState } from "@/components/shared/ErrorState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { BlockSkeleton } from "@/components/shared/Skeletons";
+import { StatCardsSkeleton } from "@/components/shared/Skeletons";
+import { Skeleton } from "@/components/ui/skeleton";
 import FarmerWorkflowTour from "@/components/onboarding/FarmerWorkflowTour";
 import { FARMER_EARNINGS_ONBOARDING_KEY } from "@/lib/onboarding/farmerKeys";
 
@@ -129,7 +133,7 @@ const STATUS_VI: Record<OrderStatus, string> = {
 };
 
 export default function FarmerEarningsPage() {
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: [SHOP_EARNINGS_KEY],
     queryFn: () => orderService.getShopEarnings(),
   });
@@ -283,31 +287,30 @@ export default function FarmerEarningsPage() {
   }, [effectiveWeekInput]);
 
   return (
-    <div className="container mx-auto max-w-3xl space-y-6 px-4 py-4 pb-24 md:pb-8">
-      <div
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <PageHeader
         id="onboarding-earnings-header"
-        className="flex items-start gap-2"
-      >
-        <TrendingUp className="mt-0.5 h-6 w-6 shrink-0 text-primary" />
-        <div>
-          <h1 className="text-xl font-bold">Lợi nhuận</h1>
-          <p className="text-sm text-muted-foreground leading-relaxed">
+        title="Lợi nhuận"
+        description={
+          <p className="leading-relaxed">
             Số liệu dựa trên đơn hàng của bạn. Khi bạn xác nhận đơn, hệ thống
             hiện mức <strong>dự kiến</strong> còn lại sau khi trừ phí ứng dụng.
             Khi đơn chuyển sang <strong>đã giao</strong>, số tiền được{" "}
             <strong>cập nhật chính thức</strong>.
           </p>
-        </div>
-      </div>
+        }
+      />
 
       {isLoading ? (
-        <div className="flex items-center justify-center py-12">
-          <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+        <div className="space-y-4">
+          <StatCardsSkeleton count={4} className="xl:grid-cols-2" label="Đang tải báo cáo lợi nhuận" />
+          <BlockSkeleton />
         </div>
       ) : isError || !data ? (
-        <p className="py-8 text-center text-sm text-destructive">
-          Không tải được báo cáo. Thử lại sau.
-        </p>
+        <ErrorState
+          message="Không tải được báo cáo lợi nhuận."
+          onRetry={() => void refetch()}
+        />
       ) : (
         <div
           id="onboarding-earnings-summary"
@@ -321,7 +324,7 @@ export default function FarmerEarningsPage() {
               <p className="text-2xl font-bold text-primary">
                 {fmt(data.finalizedSellerPayout)}đ
               </p>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {data.finalizedOrderCount} đơn đã giao, đã tính số chính thức
               </p>
             </CardContent>
@@ -334,7 +337,7 @@ export default function FarmerEarningsPage() {
               <p className="text-2xl font-bold">
                 {fmt(data.pipelineEstimatedPayout)}đ
               </p>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {data.pipelineOrderCount} đơn đang xác nhận hoặc đang giao
               </p>
             </CardContent>
@@ -347,7 +350,7 @@ export default function FarmerEarningsPage() {
               <p className="text-lg font-semibold">
                 {fmt(data.totalGmvFinalized)}đ
               </p>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Giá trị đơn trước khi trừ phí ứng dụng
               </p>
             </CardContent>
@@ -360,7 +363,7 @@ export default function FarmerEarningsPage() {
               <p className="text-lg font-semibold">
                 {fmt(data.totalPlatformCommissionFinalized)}đ
               </p>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Phí dự kiến cho đơn đang xử lý:{" "}
                 {fmt(data.pipelineEstimatedCommission)}đ
               </p>
@@ -375,7 +378,7 @@ export default function FarmerEarningsPage() {
             <CalendarDays className="mt-0.5 size-5 shrink-0 text-primary" />
             <div className="min-w-0 space-y-1">
               <h2 className="text-base font-semibold">Xem theo tuần / tháng / năm</h2>
-              <p className="text-[11px] leading-relaxed text-muted-foreground">
+              <p className="text-xs leading-relaxed text-muted-foreground">
                 Chỉ xem dữ liệu đến hết hôm nay — không chọn kỳ hoặc ngày trong tương lai.
               </p>
             </div>
@@ -449,7 +452,7 @@ export default function FarmerEarningsPage() {
                   <Label htmlFor="earn-week-day">
                     Chọn một ngày trong tuần cần xem
                   </Label>
-                  <p className="max-w-md text-[11px] leading-relaxed text-muted-foreground">
+                  <p className="max-w-md text-xs leading-relaxed text-muted-foreground">
                     Bạn có thể chọn bất kỳ ngày nào (ví dụ hôm nay); hệ thống sẽ lấy cả tuần{" "}
                     <strong>Thứ Hai → Chủ nhật</strong> chứa ngày đó.
                   </p>
@@ -480,7 +483,7 @@ export default function FarmerEarningsPage() {
                     }}
                   />
                   {isoWeekShortLabel(effectiveWeekInput) ? (
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       <span className="font-medium text-foreground">
                         {isoWeekShortLabel(effectiveWeekInput)}
                       </span>{" "}
@@ -534,13 +537,15 @@ export default function FarmerEarningsPage() {
             <>
               <p className="text-xs text-muted-foreground">{periodArgs.hint}</p>
               {bdLoading ? (
-                <div className="flex justify-center py-6">
-                  <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                <div className="space-y-2 py-2" role="status" aria-label="Đang tải">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <Skeleton key={i} className="h-8 w-full" />
+                  ))}
                 </div>
               ) : breakdown ? (
                 <>
                   <div className="overflow-hidden rounded-2xl border border-primary/15 bg-linear-to-br from-primary/[0.07] via-background to-muted/30 p-5 shadow-sm">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <p className="text-xs font-mediumr text-muted-foreground">
                       Tổng trong kỳ
                     </p>
                     <p className="mt-0.5 text-xs text-muted-foreground">
@@ -557,7 +562,7 @@ export default function FarmerEarningsPage() {
                     </div>
                     <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
                       <div className="rounded-xl border border-border/60 bg-background/80 px-3 py-2.5 shadow-sm">
-                        <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+                        <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                           <CreditCard className="size-3.5 shrink-0" />
                           Khách trả
                         </div>
@@ -566,7 +571,7 @@ export default function FarmerEarningsPage() {
                         </p>
                       </div>
                       <div className="rounded-xl border border-border/60 bg-background/80 px-3 py-2.5 shadow-sm">
-                        <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+                        <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                           <Percent className="size-3.5 shrink-0" />
                           Phí ứng dụng
                         </div>
@@ -575,7 +580,7 @@ export default function FarmerEarningsPage() {
                         </p>
                       </div>
                       <div className="col-span-2 rounded-xl border border-border/60 bg-background/80 px-3 py-2.5 shadow-sm sm:col-span-1">
-                        <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+                        <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                           <TrendingUp className="size-3.5 shrink-0" />
                           Đơn đã giao
                         </div>
@@ -609,7 +614,7 @@ export default function FarmerEarningsPage() {
                                 <p className="font-semibold leading-snug">
                                   {b.label}
                                 </p>
-                                <p className="text-[11px] text-muted-foreground">
+                                <p className="text-xs text-muted-foreground">
                                   Bạn nhận sau phí · chỉ đơn đã chốt trong đoạn
                                   này
                                 </p>
@@ -619,11 +624,11 @@ export default function FarmerEarningsPage() {
                                   {fmt(b.finalizedSellerPayout)}đ
                                 </p>
                                 {b.finalizedOrderCount > 0 ? (
-                                  <p className="text-[11px] text-muted-foreground">
+                                  <p className="text-xs text-muted-foreground">
                                     {b.finalizedOrderCount} đơn
                                   </p>
                                 ) : (
-                                  <p className="text-[11px] text-muted-foreground">
+                                  <p className="text-xs text-muted-foreground">
                                     —
                                   </p>
                                 )}
@@ -672,8 +677,10 @@ export default function FarmerEarningsPage() {
           {!periodArgs ? (
             <p className="text-sm text-muted-foreground">Chọn kỳ ở phần trên.</p>
           ) : farmLoading ? (
-            <div className="flex justify-center py-8">
-              <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+            <div className="space-y-2 py-2" role="status" aria-label="Đang tải">
+              {Array.from({ length: 4 }).map((_, i) => (
+                <Skeleton key={i} className="h-8 w-full" />
+              ))}
             </div>
           ) : !byFarm?.farms.length ? (
             <p className="py-6 text-center text-sm text-muted-foreground">
@@ -732,8 +739,10 @@ export default function FarmerEarningsPage() {
             trong kỳ — cột &quot;Bạn nhận&quot; hiển thị số chính thức hoặc dự kiến.
           </p>
           {!periodArgs ? null : ordLoading ? (
-            <div className="flex justify-center py-8">
-              <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+            <div className="space-y-2 py-2" role="status" aria-label="Đang tải">
+              {Array.from({ length: 4 }).map((_, i) => (
+                <Skeleton key={i} className="h-8 w-full" />
+              ))}
             </div>
           ) : !ordersInPeriod?.items.length ? (
             <p className="py-6 text-center text-sm text-muted-foreground">

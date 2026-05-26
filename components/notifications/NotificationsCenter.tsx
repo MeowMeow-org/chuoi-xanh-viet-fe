@@ -6,7 +6,6 @@ import {
   Bell,
   Building2,
   Info,
-  Loader2,
   MessageCircle,
   MessageSquare,
   Package,
@@ -23,6 +22,8 @@ import {
 import { formatDateTimeVN } from "@/lib/formatDateTimeVN";
 import type { AppNotification } from "@/services/notification";
 import { cn } from "@/lib/utils";
+import { ErrorState } from "@/components/shared/ErrorState";
+import { ListSkeleton } from "@/components/shared/Skeletons";
 
 const typeIcon: Record<string, LucideIcon> = {
   order: Package,
@@ -68,13 +69,22 @@ export function NotificationsCenter({
   return (
     <div
       className={cn(
-        "mx-auto w-full max-w-2xl space-y-4 px-4 py-4 pb-20 sm:px-6 md:max-w-3xl md:pb-8 lg:px-8",
+        variant === "consumer"
+          ? "mx-auto w-full max-w-2xl space-y-4 px-4 py-4 pb-20 sm:px-6 md:max-w-3xl md:pb-8 lg:px-8"
+          : "mx-auto w-full max-w-6xl px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8",
         className,
       )}
     >
+      <div className={cn("space-y-4", variant !== "consumer" && "max-w-3xl")}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h1 className="text-xl font-bold text-foreground">Thông báo</h1>
+          <h1
+            className={cn(
+              "text-2xl font-bold tracking-tight text-foreground",
+            )}
+          >
+            Thông báo
+          </h1>
           {subtitle ? (
             <p
               className={cn(
@@ -112,26 +122,12 @@ export function NotificationsCenter({
       </div>
 
       {isLoading ? (
-        <div
-          className={cn(
-            "flex justify-center py-16",
-            isCoop ? "text-[hsl(150,8%,40%)]" : "text-muted-foreground",
-          )}
-        >
-          <Loader2
-            className={cn(
-              "h-8 w-8 animate-spin",
-              isCoop && "text-[hsl(142,71%,45%)]",
-            )}
-          />
-        </div>
+        <ListSkeleton rows={5} avatar label="Đang tải thông báo" />
       ) : isError ? (
-        <p className="text-center text-sm text-destructive">
-          Không tải được thông báo.{" "}
-          <button type="button" className="underline" onClick={() => refetch()}>
-            Thử lại
-          </button>
-        </p>
+        <ErrorState
+          message="Không tải được thông báo."
+          onRetry={() => void refetch()}
+        />
       ) : items.length === 0 ? (
         isCoop ? (
           <Card>
@@ -262,6 +258,7 @@ export function NotificationsCenter({
           })}
         </div>
       )}
+      </div>
     </div>
   );
 }

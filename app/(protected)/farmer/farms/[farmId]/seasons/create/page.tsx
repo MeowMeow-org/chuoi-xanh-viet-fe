@@ -1,10 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useRef } from "react";
 import { useForm } from "react-hook-form";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { toast } from "@/components/ui/toast";
 
 import { Button } from "@/components/ui/button";
@@ -15,6 +14,7 @@ import { useCreateSeasonMutation } from "@/hooks/useSeason";
 import FarmerWorkflowTour from "@/components/onboarding/FarmerWorkflowTour";
 import { FARMER_SEASON_CREATE_ONBOARDING_KEY } from "@/lib/onboarding/farmerKeys";
 import { cn } from "@/lib/utils";
+import { PageHeader } from "@/components/shared/PageHeader";
 
 /**
  * Input mùa vụ: gọn, invalid nhẹ (tránh chồng ring với ui/input — dễ bị “đỏ lòm”).
@@ -123,24 +123,13 @@ export default function CreateSeasonPage() {
 
   if (!farmsLoading && !farm) {
     return (
-      <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-        <div className="flex items-start gap-3 sm:gap-4">
-          <Link
-            href="/farmer/farms"
-            aria-label="Quay lại danh sách nông trại"
-            className="-ml-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[hsl(150,12%,38%)] transition hover:bg-[hsl(142,71%,94%)] hover:text-[hsl(142,58%,30%)] active:bg-[hsl(142,71%,90%)]"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden />
-          </Link>
-          <div className="min-w-0 flex-1 pt-0.5">
-            <h1 className="text-xl font-bold tracking-tight text-[hsl(150,16%,12%)]">
-              Không tìm thấy nông trại
-            </h1>
-            <p className="mt-1 text-sm leading-relaxed text-[hsl(150,8%,40%)]">
-              Bạn không có quyền thêm mùa vụ hoặc nông trại không tồn tại.
-            </p>
-          </div>
-        </div>
+      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-3xl">
+        <PageHeader
+          back="/farmer/farms"
+          backLabel="Quay lại danh sách nông trại"
+          title={<>Không tìm thấy nông trại</>}
+          description={<>Bạn không có quyền thêm mùa vụ hoặc nông trại không tồn tại.</>}
+        />
         <Card>
           <CardContent className="p-4 text-sm text-[hsl(150,8%,40%)]">
             Quay lại danh sách nông trại để chọn đúng trang trại.
@@ -218,26 +207,16 @@ export default function CreateSeasonPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-      <div className="flex items-start gap-3 sm:gap-4">
-        <Link
-          href={`/farmer/farms/${farmId}/seasons`}
-          aria-label="Quay lại danh sách mùa vụ"
-          className="-ml-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[hsl(150,12%,38%)] transition hover:bg-[hsl(142,71%,94%)] hover:text-[hsl(142,58%,30%)] active:bg-[hsl(142,71%,90%)]"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden />
-        </Link>
-        <div id="onboarding-season-create-intro" className="min-w-0 flex-1 pt-0.5">
-          <h1 className="text-xl font-bold tracking-tight text-[hsl(150,16%,12%)]">
-            Tạo mùa vụ mới
-          </h1>
-          <p className="mt-1 text-sm leading-relaxed text-[hsl(150,8%,40%)]">
-            {farm
+    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-3xl">
+      <PageHeader
+        id="onboarding-season-create-intro"
+        back={`/farmer/farms/${farmId}/seasons`}
+        backLabel="Quay lại danh sách mùa vụ"
+        title={<>Tạo mùa vụ mới</>}
+        description={<>{farm
               ? `Tạo mùa vụ mới cho nông trại ${farm.name}. Khi lưu, hệ thống sẽ tự gán mã vụ (6 chữ cái và 6 số). Vui lòng điền cây trồng, ngày bắt đầu và năng suất dự kiến.`
-              : "Đang tải thông tin nông trại..."}
-          </p>
-        </div>
-      </div>
+              : "Đang tải thông tin nông trại..."}</>}
+      />
 
       <Card id="onboarding-season-create-form">
         <CardHeader>

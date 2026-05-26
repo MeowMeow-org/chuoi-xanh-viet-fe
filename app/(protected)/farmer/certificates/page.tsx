@@ -1,11 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Building2, FileText, Loader2, Plus, ShieldCheck } from "lucide-react";
+import { Building2, FileText, Plus, ShieldCheck } from "lucide-react";
 
 import { Pagination } from "@/components/shared/Pagination";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { ErrorState } from "@/components/shared/ErrorState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { ListSkeleton } from "@/components/shared/Skeletons";
 import { Badge } from "@/components/ui/badge";
 
 import { useMyFarmsQuery } from "@/hooks/useFarm";
@@ -129,22 +132,19 @@ export default function FarmerCertificatesPage() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-4 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-      <div
+    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <PageHeader
         id="onboarding-certs-intro"
-        className="flex items-center justify-between gap-2 flex-wrap"
-      >
-        <div>
-          <h1 className="text-xl font-bold">Chứng chỉ nông trại</h1>
-          <p className="text-sm text-muted-foreground">
-            Nộp và theo dõi trạng thái VietGAP (và các chứng chỉ khác). Hệ thống
-            sẽ chuyển hồ sơ tới HTX phù hợp gần nông trại nhất để xét duyệt.
-          </p>
-        </div>
-        <Button className="gap-1" onClick={() => setDialogOpen(true)}>
-          <Plus className="h-4 w-4" />
-          Nộp chứng chỉ
-        </Button>
+        title="Chứng chỉ nông trại"
+        description="Nộp và theo dõi trạng thái VietGAP (và các chứng chỉ khác). Hệ thống sẽ chuyển hồ sơ tới HTX phù hợp gần nông trại nhất để xét duyệt."
+        actions={
+          <Button size="lg" className="gap-1" onClick={() => setDialogOpen(true)}>
+            <Plus className="h-4 w-4" />
+            Nộp chứng chỉ
+          </Button>
+        }
+      />
+      <div>
         <FarmCertUploadDialog
           open={dialogOpen}
           onOpenChange={setDialogOpen}
@@ -171,9 +171,12 @@ export default function FarmerCertificatesPage() {
       )}
 
       {myCertsQuery.isLoading ? (
-        <div className="py-12 text-center">
-          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground mx-auto" />
-        </div>
+        <ListSkeleton rows={3} label="Đang tải chứng chỉ" />
+      ) : myCertsQuery.isError ? (
+        <ErrorState
+          message="Không tải được chứng chỉ của bạn."
+          onRetry={() => void myCertsQuery.refetch()}
+        />
       ) : filteredItems.length === 0 ? (
         <Card>
           <CardContent className="p-8 text-center text-sm text-muted-foreground">
@@ -199,7 +202,7 @@ export default function FarmerCertificatesPage() {
                       {c.approver_scope === "admin" ? (
                         <Badge
                           variant="outline"
-                          className="text-[10px]"
+                          className="text-xs"
                           title="Hồ sơ do quản trị viên xét duyệt"
                         >
                           Admin xét duyệt
@@ -213,7 +216,7 @@ export default function FarmerCertificatesPage() {
                         <div className="flex gap-2 rounded-lg border border-[hsl(142,25%,88%)] bg-[hsl(120,35%,98%)]/90 px-3 py-2 text-xs text-foreground">
                           <Building2 className="h-4 w-4 shrink-0 text-[hsl(142,58%,32%)] mt-0.5" />
                           <div className="min-w-0 space-y-0.5">
-                            <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                            <p className="text-xs font-medium text-muted-foreground">
                               HTX xử lý chứng chỉ
                             </p>
                             <p className="font-medium leading-snug">{coopInfo.title}</p>

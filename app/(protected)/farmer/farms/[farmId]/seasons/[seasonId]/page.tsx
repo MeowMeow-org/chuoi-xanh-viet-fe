@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { BackLink } from "@/components/shared/BackLink";
 import {
   AlertTriangle,
-  ArrowLeft,
   Calendar,
   CheckCircle2,
   ChevronRight,
@@ -202,14 +201,8 @@ export default function SeasonDetailPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-      <Link
-        href={`/farmer/farms/${farmId}/seasons`}
-        className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Quay lại mùa vụ
-      </Link>
+    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <BackLink href={`/farmer/farms/${farmId}/seasons`}>Quay lại mùa vụ</BackLink>
 
       {/* Season header card */}
       <div
@@ -218,11 +211,18 @@ export default function SeasonDetailPage() {
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <p className="text-xs uppercase tracking-wide opacity-85">
+            <p className="text-sm font-medium opacity-90">
               {farm?.name ?? "Nông trại"}
             </p>
-            <h1 className="mt-1 text-lg font-bold">
-              #{isLoading ? "Đang tải mùa vụ..." : (season?.code ?? "Mùa vụ")}
+            <h1 className="mt-1 text-2xl font-bold tracking-tight">
+              {isLoading ? (
+                <span
+                  className="inline-block h-7 w-40 animate-pulse rounded-md bg-white/30 align-middle motion-reduce:animate-none"
+                  aria-label="Đang tải mùa vụ"
+                />
+              ) : (
+                `#${season?.code ?? "Mùa vụ"}`
+              )}
             </h1>
             <p className="mt-1 text-sm opacity-90">
               <span className="opacity-80">Cây trồng chính: </span>

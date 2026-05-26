@@ -23,6 +23,7 @@ import {
   useMeQuery,
   usePatchMeMutation,
 } from "@/hooks/useAuth";
+import { PageHeader } from "@/components/shared/PageHeader";
 
 export default function ConsumerProfilePage() {
   const { data: me, isLoading: meLoading, isError } = useMeQuery();
@@ -80,8 +81,8 @@ export default function ConsumerProfilePage() {
 
   return (
     <ConsumerLayout>
-      <div className="container py-4 pb-20 md:pb-8 space-y-4 max-w-2xl">
-        <h1 className="text-xl font-bold">Tài khoản</h1>
+      <div className="container py-6 pb-20 md:pb-8 space-y-4 max-w-2xl">
+        <PageHeader title="Tài khoản" />
 
         {meLoading ? (
           <div className="flex justify-center py-16 text-muted-foreground">

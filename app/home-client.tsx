@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { ArrowRight, MapPin, CheckCircle2, QrCode } from 'lucide-react';
 
 import ConsumerLayout from '@/components/layout/ConsumerLayout';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 function FadeIn({
   children,
@@ -158,14 +160,14 @@ export default function HomeClient() {
                 WebDev Adventure 2026 · Nhóm Meow Meow
               </p>
 
-              <h1 className='text-[2.6rem] font-extrabold leading-[1.1] tracking-tight text-[hsl(150,10%,11%)] sm:text-5xl lg:text-[3.2rem]'>
+              <h1 className='text-3xl font-extrabold leading-tight tracking-tight text-foreground md:text-5xl'>
                 Nông sản Việt —<br />
                 <span className='text-gradient-green'>minh bạch</span> từ đất
                 <br />
                 đến tay bạn.
               </h1>
 
-              <p className='max-w-[420px] text-[17px] leading-[1.8] text-[hsl(150,5%,45%)]'>
+              <p className='max-w-[420px] text-base leading-relaxed text-muted-foreground'>
                 Chuỗi Xanh Việt kết nối nhà nông, hợp tác xã và người tiêu dùng
                 qua hệ thống truy xuất nguồn gốc dựa trên AI và blockchain.
               </p>
@@ -173,13 +175,13 @@ export default function HomeClient() {
               <div className='flex flex-wrap gap-3'>
                 <Link
                   href='/register'
-                  className='inline-flex h-11 items-center justify-center rounded-xl bg-[hsl(142,62%,41%)] px-6 text-sm font-semibold text-white! transition-colors hover:bg-[hsl(142,62%,37%)]'
+                  className={cn(buttonVariants({ size: 'lg' }), 'h-11 px-5 text-sm font-semibold shadow-md shadow-primary/20 sm:h-12 sm:px-6 sm:text-base')}
                 >
                   Đăng ký tham gia
                 </Link>
                 <Link
                   href='/marketplace'
-                  className='inline-flex h-11 items-center justify-center rounded-xl border border-[hsl(142,15%,86%)] bg-white px-6 text-sm font-semibold text-[hsl(150,10%,20%)] transition hover:border-[hsl(142,35%,72%)] hover:bg-[hsl(142,15%,97%)]'
+                  className={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'h-11 gap-1.5 px-5 text-sm font-semibold sm:h-12 sm:px-6 sm:text-base')}
                 >
                   Xem sản phẩm
                 </Link>
@@ -339,13 +341,13 @@ export default function HomeClient() {
             <div className='flex shrink-0 flex-col gap-2.5 sm:flex-row lg:flex-col'>
               <Link
                 href='/register'
-                className='inline-flex h-11 items-center justify-center rounded-xl bg-[hsl(142,62%,41%)] px-7 text-sm font-semibold text-white! transition-colors hover:bg-[hsl(142,62%,37%)]'
+                className={cn(buttonVariants({ size: 'lg' }), 'h-11 px-5 text-sm font-semibold shadow-md shadow-primary/20 sm:h-12 sm:px-6 sm:text-base')}
               >
                 Đăng ký miễn phí
               </Link>
               <Link
                 href='/marketplace'
-                className='inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-[hsl(142,18%,82%)] bg-white px-7 text-sm font-semibold text-[hsl(150,10%,20%)] transition hover:border-[hsl(142,38%,68%)]'
+                className={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'h-11 gap-1.5 px-5 text-sm font-semibold sm:h-12 sm:px-6 sm:text-base')}
               >
                 Khám phá sản phẩm
                 <ArrowRight className='h-3.5 w-3.5' />

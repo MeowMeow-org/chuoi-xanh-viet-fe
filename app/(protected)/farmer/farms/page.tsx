@@ -10,10 +10,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import FarmerWorkflowTour from "@/components/onboarding/FarmerWorkflowTour";
 import { FARMER_FARMS_LIST_ONBOARDING_KEY } from "@/lib/onboarding/farmerKeys";
 import { Pagination } from "@/components/shared/Pagination";
+import { ErrorState } from "@/components/shared/ErrorState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { ListSkeleton } from "@/components/shared/Skeletons";
 
 export default function FarmerFarmsPage() {
   const [page, setPage] = useState(1);
-  const { farms, pagination, isLoading, error } = useMyFarmsQuery({
+  const { farms, pagination, isLoading, error, refetch } = useMyFarmsQuery({
     page,
     limit: 5,
   });
@@ -41,14 +44,12 @@ export default function FarmerFarmsPage() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-      <div id="onboarding-farms-header" className="space-y-1">
-        <h1 className="text-xl font-bold">Nông trại</h1>
-
-        <p className="text-sm text-muted-foreground">
-          Danh sách nông trại thuộc tài khoản của bạn.
-        </p>
-      </div>
+    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <PageHeader
+        id="onboarding-farms-header"
+        title="Nông trại"
+        description="Danh sách nông trại thuộc tài khoản của bạn."
+      />
 
       <Link
         id="onboarding-farms-add-card"
@@ -72,31 +73,14 @@ export default function FarmerFarmsPage() {
 
       <div id="onboarding-farms-list" className="space-y-4">
         {isLoading && (
-          <div className="grid gap-3">
-            {Array.from({ length: 3 }).map((_, index) => (
-              <Card key={`farm-skeleton-${index}`}>
-                <CardContent className="flex items-center justify-between gap-3 p-4">
-                  <div className="flex items-center gap-3">
-                    <div className="h-10 w-10 animate-pulse rounded-full bg-[hsl(120,20%,92%)]" />
-                    <div className="space-y-2">
-                      <div className="h-4 w-44 animate-pulse rounded bg-[hsl(120,20%,92%)]" />
-                      <div className="h-3 w-56 animate-pulse rounded bg-[hsl(120,20%,92%)]" />
-                      <div className="h-3 w-28 animate-pulse rounded bg-[hsl(120,20%,92%)]" />
-                    </div>
-                  </div>
-                  <div className="h-5 w-5 animate-pulse rounded bg-[hsl(120,20%,92%)]" />
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          <ListSkeleton rows={3} avatar label="Đang tải danh sách nông trại" />
         )}
 
         {error && (
-          <Card className="border-red-200">
-            <CardContent className="p-4 text-sm text-red-600">
-              Không thể tải danh sách nông trại. Vui lòng thử lại.
-            </CardContent>
-          </Card>
+          <ErrorState
+            message="Không tải được danh sách nông trại."
+            onRetry={() => void refetch()}
+          />
         )}
 
         {!isLoading && !error && normalizedFarms.length === 0 && (

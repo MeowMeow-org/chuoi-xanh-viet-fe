@@ -1,7 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Loader2, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search } from "lucide-react";
+
+import { ErrorState } from "@/components/shared/ErrorState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { TableSkeleton } from "@/components/shared/Skeletons";
+import { Skeleton } from "@/components/ui/skeleton";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -83,18 +88,11 @@ export default function AdminUsersPage() {
   const meta = listQuery.data?.meta;
 
   return (
-    <main className="bg-[hsl(120,20%,98%)] px-4 py-6 text-[hsl(150,10%,15%)] sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl space-y-4">
-        <header className="rounded-2xl border border-[hsl(142,15%,88%)] bg-white p-6 shadow-sm">
-          <p className="text-sm font-semibold uppercase tracking-wide text-[hsl(142,50%,35%)]">
-            Quản trị
-          </p>
-          <h1 className="mt-2 text-2xl font-extrabold tracking-tight">Người dùng</h1>
-          <p className="mt-2 text-sm text-[hsl(150,5%,45%)]">
-            Tìm kiếm, lọc theo vai trò và trạng thái. Chỉ có thể đổi giữa hoạt động và đã khóa;
-            không thể khóa quản trị viên cuối cùng đang hoạt động.
-          </p>
-        </header>
+    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+        <PageHeader
+          title="Người dùng"
+          description="Tìm kiếm, lọc theo vai trò và trạng thái. Chỉ có thể đổi giữa hoạt động và đã khóa; không thể khóa quản trị viên cuối cùng đang hoạt động."
+        />
 
         <section className="rounded-xl border border-[hsl(142,15%,88%)] bg-white p-4 shadow-sm">
           <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end">
@@ -161,13 +159,16 @@ export default function AdminUsersPage() {
         </section>
 
         {listQuery.isLoading && (
-          <div className="flex justify-center py-12">
-            <Loader2 className="h-8 w-8 animate-spin text-[hsl(142,71%,40%)]" />
+          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+            <TableSkeleton rows={8} cols={6} label="Đang tải danh sách người dùng" />
           </div>
         )}
 
         {listQuery.isError && (
-          <p className="text-center text-sm text-red-600">Không tải được danh sách.</p>
+          <ErrorState
+            message="Không tải được danh sách người dùng."
+            onRetry={() => void listQuery.refetch()}
+          />
         )}
 
         {!listQuery.isLoading && !listQuery.isError && (
@@ -289,8 +290,13 @@ export default function AdminUsersPage() {
               <DialogTitle>Chi tiết người dùng</DialogTitle>
             </DialogHeader>
             {detailQuery.isLoading && (
-              <div className="flex justify-center py-8">
-                <Loader2 className="h-6 w-6 animate-spin text-[hsl(142,71%,40%)]" />
+              <div className="space-y-3 py-2" role="status" aria-label="Đang tải chi tiết">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <div key={i} className="space-y-1.5">
+                    <Skeleton className="h-3 w-20" />
+                    <Skeleton className="h-4 w-48" />
+                  </div>
+                ))}
               </div>
             )}
             {detailQuery.data && (
@@ -371,7 +377,6 @@ export default function AdminUsersPage() {
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
-      </div>
-    </main>
+    </div>
   );
 }

@@ -2,7 +2,6 @@
 
 import { ChangeEvent, FormEvent, useState } from "react";
 import {
-  ArrowLeft,
   Calendar,
   CheckCircle2,
   ClipboardCheck,
@@ -19,6 +18,9 @@ import { toast } from "@/components/ui/toast";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { ErrorState } from "@/components/shared/ErrorState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { ListSkeleton } from "@/components/shared/Skeletons";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useCooperativeMembershipsQuery } from "@/hooks/useCooperativeMemberships";
@@ -69,7 +71,12 @@ export default function CooperativeInspectionsPage() {
   const [selectedFarmId, setSelectedFarmId] = useState<string | null>(null);
   const [selectedSeasonId, setSelectedSeasonId] = useState<string | null>(null);
 
-  const { items: memberships, isLoading: loadingFarms } =
+  const {
+    items: memberships,
+    isLoading: loadingFarms,
+    isError: farmsFailed,
+    refetch: refetchFarms,
+  } =
     useCooperativeMembershipsQuery({
       status: "approved",
       page: 1,
@@ -87,18 +94,22 @@ export default function CooperativeInspectionsPage() {
   // Trường hợp chưa chọn farm
   if (!selectedFarmId) {
     return (
-      <div className="mx-auto w-full max-w-5xl space-y-4 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-        <div>
-          <h1 className="text-xl font-bold">Kiểm tra nông hộ</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Chọn nông hộ để xem và ghi lại kết quả kiểm tra (inspection) cho từng mùa vụ.
-            Inspection sẽ được gộp vào hash khi mùa vụ được neo lên blockchain.
-          </p>
-        </div>
+      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+        <PageHeader
+          title="Kiểm tra nông hộ"
+          description="Chọn nông hộ để xem và ghi lại kết quả kiểm tra (inspection) cho từng mùa vụ. Inspection sẽ được gộp vào hash khi mùa vụ được neo lên blockchain."
+        />
 
         {loadingFarms && <SkeletonList />}
 
-        {!loadingFarms && farms.length === 0 && (
+        {!loadingFarms && farmsFailed && (
+          <ErrorState
+            message="Không tải được danh sách nông hộ."
+            onRetry={() => void refetchFarms()}
+          />
+        )}
+
+        {!loadingFarms && !farmsFailed && farms.length === 0 && (
           <Card>
             <CardContent className="p-8 text-center text-sm text-muted-foreground">
               Chưa có nông hộ nào thuộc HTX. Duyệt các yêu cầu tham gia ở trang
@@ -173,23 +184,18 @@ function FarmInspectionsPanel({
   const { data, isLoading } = useManagedFarmSeasonsQuery(farmId);
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-4 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-      <button
-        type="button"
-        onClick={onBack}
-        className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Quay lại danh sách nông hộ
-      </button>
-
-      <div>
-        <h1 className="text-xl font-bold">{data?.farm?.name ?? "Nông hộ"}</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Chủ hộ: {data?.farm?.owner.fullName ?? "—"} ·{" "}
-          {data?.farm?.owner.phone ?? "—"}
-        </p>
-      </div>
+    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <PageHeader
+        back={onBack}
+        backLabel="Quay lại danh sách nông hộ"
+        title={data?.farm?.name ?? "Nông hộ"}
+        description={
+          <>
+            Chủ hộ: {data?.farm?.owner.fullName ?? "—"} ·{" "}
+            {data?.farm?.owner.phone ?? "—"}
+          </>
+        }
+      />
 
       {isLoading && <SkeletonList />}
 
@@ -486,9 +492,7 @@ function SeasonInspections({
       )}
 
       {isLoading && (
-        <p className="py-4 text-center text-xs text-muted-foreground">
-          Đang tải danh sách kiểm tra...
-        </p>
+        <ListSkeleton rows={2} label="Đang tải danh sách kiểm tra" />
       )}
 
       {!isLoading && (inspections?.length ?? 0) === 0 && (
@@ -559,17 +563,6 @@ function SeasonInspections({
 }
 
 function SkeletonList() {
-  return (
-    <div className="grid gap-3">
-      {Array.from({ length: 3 }).map((_, i) => (
-        <Card key={i}>
-          <CardContent className="p-4">
-            <div className="h-4 w-48 animate-pulse rounded bg-[hsl(120,20%,92%)]" />
-            <div className="mt-2 h-3 w-32 animate-pulse rounded bg-[hsl(120,20%,92%)]" />
-          </CardContent>
-        </Card>
-      ))}
-    </div>
-  );
+  return <ListSkeleton rows={3} label="Đang tải" />;
 }
 

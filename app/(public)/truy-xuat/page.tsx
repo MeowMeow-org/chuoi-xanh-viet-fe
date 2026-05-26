@@ -8,6 +8,7 @@ import { QrCode, Search } from "lucide-react";
 import ConsumerLayout from "@/components/layout/ConsumerLayout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PageHeader } from "@/components/shared/PageHeader";
 
 export default function PublicTraceLookupPage() {
   const router = useRouter();
@@ -21,14 +22,16 @@ export default function PublicTraceLookupPage() {
 
   return (
     <ConsumerLayout>
-      <div className="container mx-auto max-w-2xl space-y-4 py-4 pb-20 md:pb-8">
-        <div>
-          <h1 className="text-xl font-bold">Tra cứu truy xuất nguồn gốc</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Nhập mã in trên bao bì hoặc quét mã QR để xem hành trình canh tác —{" "}
-            <strong className="font-medium text-foreground">không cần đăng nhập</strong>.
-          </p>
-        </div>
+      <div className="container mx-auto max-w-2xl space-y-4 py-6 pb-20 md:pb-8">
+        <PageHeader
+          title="Tra cứu truy xuất nguồn gốc"
+          description={
+            <>
+              Nhập mã in trên bao bì hoặc quét mã QR để xem hành trình canh tác —{" "}
+              <strong className="font-medium text-foreground">không cần đăng nhập</strong>.
+            </>
+          }
+        />
 
         <div className="flex gap-2">
           <div className="relative flex-1">

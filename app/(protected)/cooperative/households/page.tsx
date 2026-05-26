@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import { Search, Users } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
+import { ErrorState } from "@/components/shared/ErrorState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { ListSkeleton } from "@/components/shared/Skeletons";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Pagination } from "@/components/shared/Pagination";
@@ -27,7 +30,7 @@ export default function CooperativeHouseholdsPage() {
     return () => clearTimeout(t);
   }, [search]);
 
-  const { items, pagination, isLoading, error } = useCooperativeMembershipsQuery(
+  const { items, pagination, isLoading, error, refetch } = useCooperativeMembershipsQuery(
     {
       status: "approved",
       page,
@@ -37,13 +40,11 @@ export default function CooperativeHouseholdsPage() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-4 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-      <div>
-        <h1 className="text-xl font-bold text-[hsl(150,16%,12%)]">Nông hộ trong HTX</h1>
-        <p className="mt-1 text-sm text-[hsl(150,8%,40%)]">
-          Danh sách hộ đã được duyệt và gắn với hợp tác xã.
-        </p>
-      </div>
+    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <PageHeader
+        title="Nông hộ trong HTX"
+        description="Danh sách hộ đã được duyệt và gắn với hợp tác xã."
+      />
 
       <div className="relative max-w-md">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -64,24 +65,14 @@ export default function CooperativeHouseholdsPage() {
       )}
 
       {isLoading && (
-        <div className="grid gap-3">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <Card key={`sk-${i}`}>
-              <CardContent className="p-4">
-                <div className="h-4 w-48 animate-pulse rounded bg-[hsl(120,20%,92%)]" />
-                <div className="mt-2 h-3 w-32 animate-pulse rounded bg-[hsl(120,20%,92%)]" />
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <ListSkeleton rows={4} avatar label="Đang tải danh sách nông hộ" />
       )}
 
       {!isLoading && error && (
-        <Card className="border-red-200">
-          <CardContent className="p-4 text-sm text-red-600">
-            Không tải được danh sách. Vui lòng thử lại.
-          </CardContent>
-        </Card>
+        <ErrorState
+          message="Không tải được danh sách nông hộ."
+          onRetry={() => void refetch()}
+        />
       )}
 
       {!isLoading && !error && items.length === 0 && (

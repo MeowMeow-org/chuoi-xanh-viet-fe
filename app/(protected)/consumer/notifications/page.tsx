@@ -6,7 +6,7 @@ import { NotificationsCenter } from "@/components/notifications/NotificationsCen
 export default function ConsumerNotificationsPage() {
   return (
     <ConsumerLayout>
-      <NotificationsCenter variant="consumer" />
+      <NotificationsCenter variant="consumer" className="py-6 pb-20 md:pb-8" />
     </ConsumerLayout>
   );
 }

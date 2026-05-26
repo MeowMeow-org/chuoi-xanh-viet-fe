@@ -15,10 +15,11 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Loader2, Package, Phone, Store, User } from "lucide-react";
+import { Package, Phone, Store, User } from "lucide-react";
 import { toast } from "@/components/ui/toast";
 import { orderService } from "@/services/order/orderService";
 import type { Order, OrderStatus } from "@/services/order";
+import { ListSkeleton } from "@/components/shared/Skeletons";
 
 const statusMap: Record<OrderStatus, { label: string; color: string }> = {
   pending: { label: "Chờ xác nhận", color: "bg-amber-100 text-amber-900" },
@@ -176,9 +177,7 @@ export function FarmerShopOrdersPanel() {
       </div>
 
       {isLoading ? (
-        <div className="flex justify-center py-16">
-          <Loader2 className="h-8 w-8 animate-spin text-[hsl(142,35%,45%)]" />
-        </div>
+        <ListSkeleton rows={3} label="Đang tải đơn hàng" />
       ) : orders.length === 0 ? (
         <Card className="border-[hsl(142,14%,88%)]">
           <CardContent className="py-14 text-center text-sm text-[hsl(150,6%,42%)]">
@@ -199,7 +198,7 @@ export function FarmerShopOrdersPanel() {
                 <CardContent className="space-y-3 p-4">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0 space-y-0.5">
-                      <p className="font-mono text-[11px] text-[hsl(150,6%,45%)]">
+                      <p className="font-mono text-xs text-[hsl(150,6%,45%)]">
                         {order.id}
                       </p>
                       <p className="text-xs text-[hsl(150,6%,42%)]">

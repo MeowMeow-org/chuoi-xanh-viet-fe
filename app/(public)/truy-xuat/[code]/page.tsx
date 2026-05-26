@@ -10,6 +10,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { useTraceResolveQuery } from "@/hooks/useTrace";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { traceErrorMessage } from "@/components/trace/traceErrorMessage";
 
 export default function PublicTraceResultPage({
   params,
@@ -25,7 +27,7 @@ export default function PublicTraceResultPage({
 
   return (
     <ConsumerLayout>
-      <div className="mx-auto w-full max-w-2xl space-y-4 px-4 py-6 pb-20 sm:px-6 md:pb-10 lg:px-8">
+      <div className="container mx-auto max-w-2xl space-y-4 py-6 pb-20 md:pb-10">
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/truy-xuat"
@@ -39,12 +41,14 @@ export default function PublicTraceResultPage({
           </Link>
         </div>
 
-        <div>
-          <h1 className="text-xl font-bold">Truy xuất sản phẩm</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Mã: <span className="font-mono">{decodedCode}</span>
-          </p>
-        </div>
+        <PageHeader
+          title="Truy xuất sản phẩm"
+          description={
+            <>
+              Mã: <span className="font-mono">{decodedCode}</span>
+            </>
+          }
+        />
 
         {isLoading && (
           <div className="flex items-center justify-center py-12 text-sm text-muted-foreground">
@@ -56,16 +60,17 @@ export default function PublicTraceResultPage({
           <Card>
             <CardContent className="space-y-4 p-6 text-center">
               <AlertTriangle className="mx-auto h-8 w-8 text-amber-500" />
-              <p className="font-medium">Không tìm thấy mã truy xuất</p>
-              <p className="text-sm text-muted-foreground">
-                {(error as Error | undefined)?.message ??
-                  "Mã không tồn tại hoặc lô bán đã bị vô hiệu hoá."}
-              </p>
+              <div className="space-y-1">
+                <p className="font-medium">Không tìm thấy mã truy xuất</p>
+                <p className="text-sm text-muted-foreground">
+                  {traceErrorMessage(error)}
+                </p>
+              </div>
               <Link
                 href="/truy-xuat"
-                className={cn(buttonVariants({ variant: "outline" }), "inline-flex")}
+                className={cn(buttonVariants({ variant: "outline", size: "lg" }), "inline-flex px-4")}
               >
-                Thử lại
+                Nhập mã khác
               </Link>
             </CardContent>
           </Card>

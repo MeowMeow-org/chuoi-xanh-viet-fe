@@ -27,6 +27,7 @@ import { uploadService } from "@/services/upload/uploadService";
 import { ChevronDown, Loader2, SlidersHorizontal } from "lucide-react";
 import { toast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
+import { PageHeader } from "@/components/shared/PageHeader";
 
 export default function PublicForumPage() {
   const user = useAuthStore((s) => s.user);
@@ -142,13 +143,16 @@ export default function PublicForumPage() {
 
   return (
     <ConsumerLayout>
-      <div className="container max-w-6xl space-y-4 py-4 pb-20 md:pb-8">
-        <div className="flex items-center justify-between">
-          <h1 className="text-xl font-bold">Diễn đàn</h1>
-          <Button size="sm" onClick={handleToggleCreate}>
-            {showCreate ? "Hủy" : "Tạo bài viết"}
-          </Button>
-        </div>
+      <div className="container max-w-6xl space-y-4 py-6 pb-20 md:pb-8">
+        <PageHeader
+          title="Diễn đàn"
+          description="Hỏi đáp, chia sẻ kinh nghiệm cùng nông hộ và người mua"
+          actions={
+            <Button size="lg" onClick={handleToggleCreate}>
+              {showCreate ? "Hủy" : "Tạo bài viết"}
+            </Button>
+          }
+        />
 
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-5">
           <aside className="md:w-72 md:shrink-0">

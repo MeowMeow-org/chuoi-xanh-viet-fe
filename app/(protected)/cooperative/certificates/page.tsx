@@ -21,6 +21,9 @@ import { toast } from "@/components/ui/toast";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { ErrorState } from "@/components/shared/ErrorState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { ListSkeleton } from "@/components/shared/Skeletons";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -104,20 +107,11 @@ export default function CooperativeCertificatesPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-      <div className="space-y-1.5">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[hsl(142,50%,35%)]">
-          Hợp tác xã
-        </p>
-        <h1 className="text-2xl font-bold tracking-tight text-[hsl(150,10%,16%)]">
-          Chứng chỉ HTX
-        </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Quản lý chứng chỉ cấp cho HTX và danh sách nông hộ được thừa hưởng
-          chứng chỉ. Đồng thời duyệt hồ sơ chứng chỉ do nông hộ thành viên tự
-          nộp.
-        </p>
-      </div>
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <PageHeader
+        title="Chứng chỉ HTX"
+        description="Quản lý chứng chỉ cấp cho HTX và danh sách nông hộ được thừa hưởng chứng chỉ. Đồng thời duyệt hồ sơ chứng chỉ do nông hộ thành viên tự nộp."
+      />
 
       <Tabs value={activeTab} onValueChange={onTabChange}>
         <TabsList className="mb-4 w-full justify-start sm:w-auto">
@@ -170,9 +164,12 @@ function CoopCertsSection() {
       </div>
 
       {listQuery.isLoading ? (
-        <div className="py-12 text-center">
-          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground mx-auto" />
-        </div>
+        <ListSkeleton rows={3} label="Đang tải chứng chỉ HTX" />
+      ) : listQuery.isError ? (
+        <ErrorState
+          message="Không tải được chứng chỉ HTX."
+          onRetry={() => void listQuery.refetch()}
+        />
       ) : items.length === 0 ? (
         <Card className="border-dashed border-[hsl(142,20%,88%)] bg-[hsl(120,30%,99%)]/80">
           <CardContent className="p-10 text-center">
@@ -219,7 +216,7 @@ function CoopCertsSection() {
                             c.status === "active" ? "default" : "outline"
                           }
                           className={cn(
-                            "h-6 px-2 text-[11px] font-medium",
+                            "h-6 px-2 text-xs font-medium",
                             c.status === "expired" &&
                               "border-red-300 bg-red-50 font-semibold text-red-700",
                             c.status === "revoked" &&
@@ -232,7 +229,7 @@ function CoopCertsSection() {
                               ? "Hết hạn"
                               : "Đã thu hồi"}
                         </Badge>
-                        <span className="inline-flex items-center rounded-full border border-[hsl(142,18%,88%)] bg-[hsl(120,25%,97%)] px-2 py-0.5 text-[11px] font-medium tabular-nums text-muted-foreground">
+                        <span className="inline-flex items-center rounded-full border border-[hsl(142,18%,88%)] bg-[hsl(120,25%,97%)] px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">
                           {c._count?.scope ?? 0} nông hộ
                         </span>
                       </div>
@@ -297,7 +294,7 @@ function CoopCertsSection() {
                       key={cell.label}
                       className="bg-[hsl(120,30%,99%)] px-4 py-3 sm:min-h-17"
                     >
-                      <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      <p className="text-xs font-mediumr text-muted-foreground">
                         {cell.label}
                       </p>
                       <div className="mt-1">{cell.node}</div>
@@ -712,9 +709,12 @@ function PendingFarmCertsSection({
   return (
     <div className="space-y-3">
       {query.isLoading ? (
-        <div className="py-12 text-center">
-          <Loader2 className="h-5 w-5 animate-spin text-muted-foreground mx-auto" />
-        </div>
+        <ListSkeleton rows={3} label="Đang tải hồ sơ chờ duyệt" />
+      ) : query.isError ? (
+        <ErrorState
+          message="Không tải được hồ sơ chờ duyệt."
+          onRetry={() => void query.refetch()}
+        />
       ) : items.length === 0 ? (
         <Card className="border-dashed border-[hsl(142,20%,88%)] bg-[hsl(120,30%,99%)]/80">
           <CardContent className="p-10 text-center">
@@ -743,7 +743,7 @@ function PendingFarmCertsSection({
                       </h3>
                       <Badge
                         variant="secondary"
-                        className="h-6 px-2 text-[11px] font-medium"
+                        className="h-6 px-2 text-xs font-medium"
                       >
                         Chờ duyệt
                       </Badge>
@@ -809,7 +809,7 @@ function PendingFarmCertsSection({
                     key={cell.label}
                     className="bg-[hsl(120,30%,99%)] px-4 py-3 sm:min-h-17"
                   >
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    <p className="text-xs font-mediumr text-muted-foreground">
                       {cell.label}
                     </p>
                     <div className="mt-1">{cell.node}</div>

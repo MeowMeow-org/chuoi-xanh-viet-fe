@@ -28,7 +28,6 @@ import {
   StickyNote,
   ChevronRight,
   CheckCircle2,
-  ArrowLeft,
   Truck
 } from "lucide-react";
 import { toast } from "@/components/ui/toast";
@@ -40,6 +39,7 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { orderService } from "@/services/order/orderService";
 import type { PaymentMethod } from "@/services/order";
 import { cn } from "@/lib/utils";
+import { PageHeader } from "@/components/shared/PageHeader";
 
 const SHIPPING_FEE_PER_SHOP = 15000;
 
@@ -337,21 +337,9 @@ export default function ConsumerCheckoutPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="container py-6 md:py-10 pb-40 md:pb-12 space-y-6 md:space-y-10 max-w-4xl mx-auto"
+            className="container py-6 pb-40 md:pb-12 space-y-6 md:space-y-8 max-w-4xl mx-auto"
           >
-            <div className="flex items-center gap-4 md:gap-6">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={() => router.back()}
-                className="h-9 w-9 md:h-10 md:w-10 rounded-full bg-muted/30 hover:bg-muted transition-colors"
-              >
-                <ArrowLeft className="h-4 w-4 md:h-5 md:w-5" />
-              </Button>
-              <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-                Thanh toán
-              </h1>
-            </div>
+            <PageHeader back title="Thanh toán" />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
               <div className="lg:col-span-7 space-y-10">
@@ -621,7 +609,7 @@ export default function ConsumerCheckoutPage() {
 
                       <div className="p-6 md:p-8 pt-0 bg-primary/[0.04]">
                         <Button
-                          className="w-full h-12 md:h-16 rounded-full text-xs md:text-base font-black active:scale-[0.97] transition-all uppercase tracking-[0.2em] group"
+                          className="w-full h-12 md:h-16 rounded-lg text-xs md:text-base font-semibold active:scale-[0.97] transition-all group"
                           onClick={placeOrder}
                           disabled={mutation.isPending || payosBlocked}
                         >
@@ -684,7 +672,7 @@ export default function ConsumerCheckoutPage() {
                 href="/consumer/orders"
                 className={cn(
                   buttonVariants({ variant: "default" }),
-                  "h-13 rounded-full font-bold px-10 shadow-md shadow-primary/10 transition-all hover:shadow-lg"
+                  "h-13 rounded-lg font-semibold px-10 shadow-md shadow-primary/10 transition-all hover:shadow-lg"
                 )}
               >
                 Xem hành trình đơn hàng
@@ -693,7 +681,7 @@ export default function ConsumerCheckoutPage() {
                 href="/"
                 className={cn(
                   buttonVariants({ variant: "ghost" }),
-                  "h-13 rounded-full font-bold text-muted-foreground"
+                  "h-13 rounded-lg font-semibold text-muted-foreground"
                 )}
               >
                 Quay về trang chủ

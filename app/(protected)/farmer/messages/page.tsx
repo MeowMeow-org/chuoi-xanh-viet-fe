@@ -14,6 +14,8 @@ import { chatService } from "@/services/chat/chatService";
 import type { ChatConversation, ChatMessage } from "@/services/chat";
 import { useAuthStore } from "@/store/useAuthStore";
 import { connectChatSocketWithToken } from "@/lib/chatSocket";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const getPeer = (conv: ChatConversation, meId: string | null | undefined) => {
   if (!meId) return conv.participant1;
@@ -181,8 +183,8 @@ export default function FarmerMessagesPage() {
   };
 
   return (
-    <div className="container py-4 pb-20 md:pb-8 max-w-5xl">
-      <h1 className="text-xl font-bold mb-3">Tin nhắn</h1>
+    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <PageHeader title="Tin nhắn" />
       <Card className="overflow-hidden">
         <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] h-[calc(100vh-220px)] min-h-[500px]">
           <aside
@@ -197,8 +199,16 @@ export default function FarmerMessagesPage() {
             </div>
             <div className="overflow-y-auto h-[calc(100%-49px)]">
               {conversationsQuery.isLoading ? (
-                <div className="py-10 flex items-center justify-center">
-                  <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                <div className="space-y-1 p-2" role="status" aria-label="Đang tải cuộc trò chuyện">
+                  {Array.from({ length: 6 }).map((_, i) => (
+                    <div key={i} className="flex items-center gap-3 rounded-lg p-2">
+                      <Skeleton className="h-10 w-10 shrink-0 rounded-full" />
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <Skeleton className="h-3.5 w-2/3" />
+                        <Skeleton className="h-3 w-1/2" />
+                      </div>
+                    </div>
+                  ))}
                 </div>
               ) : conversations.length === 0 ? (
                 <div className="py-10 text-center text-sm text-muted-foreground px-4">
@@ -248,7 +258,7 @@ export default function FarmerMessagesPage() {
                                 {unread > 99 ? "99+" : unread}
                               </span>
                             )}
-                            <span className="text-[10px] text-muted-foreground">
+                            <span className="text-xs text-muted-foreground">
                               {formatTime(timeIso)}
                             </span>
                           </div>
@@ -295,7 +305,7 @@ export default function FarmerMessagesPage() {
                     <p className="font-semibold text-sm">
                       {getPeer(selectedConversation, userId).fullName ?? "Người dùng"}
                     </p>
-                    <p className="text-[11px] text-muted-foreground capitalize">
+                    <p className="text-xs text-muted-foreground capitalize">
                       {getPeer(selectedConversation, userId).role}
                     </p>
                   </div>
@@ -303,8 +313,10 @@ export default function FarmerMessagesPage() {
 
                 <div className="flex-1 overflow-y-auto p-4 space-y-2 bg-muted/20">
                   {messagesQuery.isLoading ? (
-                    <div className="py-10 flex items-center justify-center">
-                      <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                    <div className="space-y-3" role="status" aria-label="Đang tải tin nhắn">
+                      {["w-2/5", "ml-auto w-1/3", "w-1/2", "ml-auto w-2/5"].map((w, i) => (
+                        <Skeleton key={i} className={cn("h-9 rounded-2xl", w)} />
+                      ))}
                     </div>
                   ) : messages.length === 0 ? (
                     <div className="py-10 text-center text-sm text-muted-foreground">
@@ -329,7 +341,7 @@ export default function FarmerMessagesPage() {
                               {msg.content}
                             </p>
                             <p
-                              className={`text-[10px] mt-0.5 ${
+                              className={`text-xs mt-0.5 ${
                                 mine
                                   ? "text-primary-foreground/70"
                                   : "text-muted-foreground"

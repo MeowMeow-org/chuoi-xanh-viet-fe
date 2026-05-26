@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { Loader2, Package, ShoppingBag, Sprout, Tags } from "lucide-react";
+import { Package, ShoppingBag, Sprout, Tags } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { useMyFarmsQuery } from "@/hooks/useFarm";
@@ -10,17 +10,30 @@ import { farmerShopKeys, useMyShopsQuery } from "@/hooks/useFarmerShop";
 import { orderService } from "@/services/order/orderService";
 import { shopService } from "@/services/shop/shopService";
 import { cn } from "@/lib/utils";
+import { ErrorState } from "@/components/shared/ErrorState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { StatCardsSkeleton } from "@/components/shared/Skeletons";
 
 const DASHBOARD_KEYS = {
   orderTotal: ["farmer-dashboard", "orders-total"] as const,
 };
 
 export default function FarmerPage() {
-  const { pagination: farmMeta, isLoading: farmsLoading } = useMyFarmsQuery({
+  const {
+    pagination: farmMeta,
+    isLoading: farmsLoading,
+    isError: farmsFailed,
+    refetch: refetchFarms,
+  } = useMyFarmsQuery({
     page: 1,
     limit: 1,
   });
-  const { data: shops = [], isLoading: shopsLoading } = useMyShopsQuery();
+  const {
+    data: shops = [],
+    isLoading: shopsLoading,
+    isError: shopsFailed,
+    refetch: refetchShops,
+  } = useMyShopsQuery();
 
   const ordersQuery = useQuery({
     queryKey: DASHBOARD_KEYS.orderTotal,
@@ -49,6 +62,18 @@ export default function FarmerPage() {
 
   const loading =
     farmsLoading || shopsLoading || ordersQuery.isLoading || productsLoading;
+  // Không hiện số 0 khi thực ra là tải lỗi.
+  const failed =
+    farmsFailed ||
+    shopsFailed ||
+    ordersQuery.isError ||
+    productMetaQueries.some((q) => q.isError);
+  const retryAll = () => {
+    void refetchFarms();
+    void refetchShops();
+    void ordersQuery.refetch();
+    productMetaQueries.forEach((q) => void q.refetch());
+  };
 
   const cards = [
     {
@@ -82,21 +107,19 @@ export default function FarmerPage() {
   ] as const;
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-4 pb-24 md:pb-8 sm:px-6 lg:px-8">
-      <header className="space-y-1">
-        <h1 className="text-xl font-bold tracking-tight text-[hsl(150,10%,15%)]">
-          Tổng quan
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Xem nhanh nông trại, gian hàng, đơn từ khách và sản phẩm đang đăng
-          bán.
-        </p>
-      </header>
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <PageHeader
+        title="Tổng quan"
+        description="Xem nhanh nông trại, gian hàng, đơn từ khách và sản phẩm đang đăng bán."
+      />
 
       {loading ? (
-        <div className="flex min-h-50 items-center justify-center rounded-2xl border border-[hsl(142,15%,88%)] bg-white">
-          <Loader2 className="h-8 w-8 animate-spin text-[hsl(142,50%,40%)]" />
-        </div>
+        <StatCardsSkeleton count={4} label="Đang tải số liệu tổng quan" />
+      ) : failed ? (
+        <ErrorState
+          message="Không tải được số liệu tổng quan."
+          onRetry={retryAll}
+        />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {cards.map((c) => {
@@ -105,7 +128,7 @@ export default function FarmerPage() {
               <Link key={c.label} href={c.href} className="group block">
                 <Card
                   className={cn(
-                    "h-full border-[hsl(142,15%,88%)] bg-white shadow-sm transition-all",
+                    "h-full border-[hsl(142,15%,88%)] bg-white shadow-sm transition-[border-color,box-shadow]",
                     "hover:border-[hsl(142,45%,72%)] hover:shadow-md",
                   )}
                 >

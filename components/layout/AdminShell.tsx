@@ -72,7 +72,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             <span className="min-w-0 truncate whitespace-nowrap text-lg font-bold leading-none text-[hsl(150,10%,22%)]">
               Chuỗi Xanh Việt
             </span>
-            <span className="hidden rounded-full border border-[hsl(142,14%,88%)] bg-[hsl(120,15%,96%)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[hsl(150,10%,35%)] lg:inline">
+            <span className="hidden rounded-full border border-[hsl(142,14%,88%)] bg-[hsl(120,15%,96%)] px-2 py-0.5 text-xs font-medium text-[hsl(150,10%,35%)] lg:inline">
               Quản trị
             </span>
           </Link>
@@ -239,7 +239,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 text-center transition-colors",
+                  "relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-center transition-colors",
                   active
                     ? "bg-[hsl(142,71%,45%)]/18 text-[hsl(142,71%,30%)] shadow-[inset_0_0_0_1px_hsl(142,50%,80%)]"
                     : "text-[hsl(150,7%,45%)] hover:bg-[hsl(120,12%,96%)]",
@@ -253,7 +253,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                 />
                 <span
                   className={cn(
-                    "w-full text-[10px] leading-tight whitespace-normal",
+                    "w-full text-xs leading-tight whitespace-normal",
                     active
                       ? "font-semibold text-[hsl(142,71%,28%)]"
                       : "font-medium",

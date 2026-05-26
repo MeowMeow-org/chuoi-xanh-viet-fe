@@ -425,14 +425,14 @@ export function FarmerShopReviewsPanel({
                             {r.reviewer.fullName?.trim() || "Người mua"}
                           </span>
                           {r.isVerifiedPurchase && (
-                            <Badge variant="secondary" className="text-[10px]">
+                            <Badge variant="secondary" className="text-xs">
                               Đã mua
                             </Badge>
                           )}
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
                           <StarsRow rating={r.rating} />
-                          <span className="text-[11px] text-[hsl(150,7%,45%)]">
+                          <span className="text-xs text-[hsl(150,7%,45%)]">
                             {new Date(r.createdAt).toLocaleString("vi-VN")}
                           </span>
                         </div>

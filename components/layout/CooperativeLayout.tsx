@@ -168,8 +168,10 @@ export default function CooperativeLayout({
           <Button
             variant="ghost"
             size="icon"
-            className="absolute left-1 md:hidden"
+            className="absolute left-1 h-9 w-9 md:hidden"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Đóng menu" : "Mở menu"}
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? (
               <X className="size-5" />
@@ -291,7 +293,7 @@ export default function CooperativeLayout({
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 text-center transition-colors",
+                  "relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-center transition-colors",
                   active
                     ? "bg-[hsl(142,71%,45%)]/18 text-[hsl(142,71%,30%)] shadow-[inset_0_0_0_1px_hsl(142,50%,80%)]"
                     : "text-[hsl(150,7%,45%)] hover:bg-[hsl(120,12%,96%)]",
@@ -305,7 +307,7 @@ export default function CooperativeLayout({
                 />
                 <span
                   className={cn(
-                    "w-full text-[10px] leading-tight whitespace-normal",
+                    "w-full text-xs leading-tight whitespace-normal",
                     active
                       ? "font-semibold text-[hsl(142,71%,28%)]"
                       : "font-medium",

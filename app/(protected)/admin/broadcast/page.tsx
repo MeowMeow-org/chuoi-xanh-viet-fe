@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Loader2, Send } from "lucide-react";
 
+import { PageHeader } from "@/components/shared/PageHeader";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -54,20 +56,13 @@ export default function AdminBroadcastPage() {
     body.trim().length === 0;
 
   return (
-    <main className="bg-[hsl(120,20%,98%)] px-4 py-6 text-[hsl(150,10%,15%)] sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-2xl space-y-6">
-        <header className="rounded-2xl border border-[hsl(142,15%,88%)] bg-white p-6 shadow-sm">
-          <p className="text-sm font-semibold uppercase tracking-wide text-[hsl(142,50%,35%)]">
-            Quản trị
-          </p>
-          <h1 className="mt-2 text-2xl font-extrabold tracking-tight">Gửi thông báo hệ thống</h1>
-          <p className="mt-2 text-sm text-[hsl(150,5%,45%)]">
-            Tạo thông báo loại hệ thống cho nhóm người dùng đang hoạt động. Mỗi người nhận một bản
-            ghi; trùng lặp theo đợt được tránh bằng khóa trên máy chủ.
-          </p>
-        </header>
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+        <PageHeader
+          title="Gửi thông báo hệ thống"
+          description="Tạo thông báo loại hệ thống cho nhóm người dùng đang hoạt động. Mỗi người nhận một bản ghi; trùng lặp theo đợt được tránh bằng khóa trên máy chủ."
+        />
 
-        <section className="space-y-4 rounded-xl border border-[hsl(142,15%,88%)] bg-white p-6 shadow-sm">
+        <section className="max-w-2xl space-y-4 rounded-xl border border-[hsl(142,15%,88%)] bg-white p-6 shadow-sm">
           <div className="space-y-1">
             <Label htmlFor="bc-title">Tiêu đề (tối đa 240 ký tự)</Label>
             <Input
@@ -151,7 +146,6 @@ export default function AdminBroadcastPage() {
             </div>
           )}
         </section>
-      </div>
-    </main>
+    </div>
   );
 }

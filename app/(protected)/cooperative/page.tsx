@@ -6,9 +6,12 @@ import { useQuery } from "@tanstack/react-query";
 
 import { cooperativeMembershipQueryKeys } from "@/hooks/useCooperativeMemberships";
 import { cooperativeService } from "@/services/cooperative/cooperativeService";
+import { ErrorState } from "@/components/shared/ErrorState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { StatCardsSkeleton } from "@/components/shared/Skeletons";
 
 export default function CooperativeDashboardPage() {
-  const { data: pendingMeta } = useQuery({
+  const pendingQuery = useQuery({
     queryKey: [...cooperativeMembershipQueryKeys.all, "count", "pending"],
     queryFn: () =>
       cooperativeService.getMyMemberships({
@@ -18,7 +21,7 @@ export default function CooperativeDashboardPage() {
       }),
   });
 
-  const { data: approvedMeta } = useQuery({
+  const approvedQuery = useQuery({
     queryKey: [...cooperativeMembershipQueryKeys.all, "count", "approved"],
     queryFn: () =>
       cooperativeService.getMyMemberships({
@@ -28,23 +31,31 @@ export default function CooperativeDashboardPage() {
       }),
   });
 
+  const pendingMeta = pendingQuery.data;
+  const approvedMeta = approvedQuery.data;
   const pendingCount = pendingMeta?.meta.total ?? 0;
   const householdCount = approvedMeta?.meta.total ?? 0;
+  const loading = pendingQuery.isLoading || approvedQuery.isLoading;
+  const failed = pendingQuery.isError || approvedQuery.isError;
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-      <header className="rounded-2xl border border-[hsl(142,15%,88%)] bg-white p-6 shadow-sm">
-        <p className="text-sm font-semibold uppercase tracking-wide text-[hsl(142,50%,35%)]">
-          Hợp tác xã
-        </p>
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
-          Tổng quan
-        </h1>
-        <p className="mt-2 text-sm text-[hsl(150,5%,45%)]">
-          Theo dõi nông hộ thuộc HTX và xử lý hồ sơ đăng ký chờ duyệt.
-        </p>
-      </header>
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <PageHeader
+        title="Tổng quan"
+        description="Theo dõi nông hộ thuộc HTX và xử lý hồ sơ đăng ký chờ duyệt."
+      />
 
+      {loading ? (
+        <StatCardsSkeleton count={2} className="xl:grid-cols-2" label="Đang tải số liệu HTX" />
+      ) : failed ? (
+        <ErrorState
+          message="Không tải được số liệu nông hộ và yêu cầu."
+          onRetry={() => {
+            void pendingQuery.refetch();
+            void approvedQuery.refetch();
+          }}
+        />
+      ) : (
       <section className="grid gap-4 sm:grid-cols-2">
         <Link
           href="/cooperative/households"
@@ -86,6 +97,7 @@ export default function CooperativeDashboardPage() {
           </div>
         </Link>
       </section>
+      )}
 
       <div className="flex flex-wrap gap-3">
         <Link

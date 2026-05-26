@@ -32,6 +32,7 @@ import {
 import { useAuthStore } from "@/store/useAuthStore";
 import { uploadService } from "@/services/upload/uploadService";
 import { cn } from "@/lib/utils";
+import { ListSkeleton } from "@/components/shared/Skeletons";
 
 export default function FarmerForumPage() {
   const user = useAuthStore((s) => s.user);
@@ -135,9 +136,9 @@ export default function FarmerForumPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-5 px-5 py-6 pb-20 sm:px-6 md:pb-8 lg:px-6 [&_button]:cursor-pointer [&_button:disabled]:cursor-not-allowed">
+    <div className="mx-auto w-full max-w-6xl space-y-5 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 [&_button]:cursor-pointer [&_button:disabled]:cursor-not-allowed">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-bold">Diễn đàn kỹ thuật</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">Diễn đàn kỹ thuật</h1>
 
         <Dialog
           open={dialogOpen}
@@ -148,7 +149,7 @@ export default function FarmerForumPage() {
         >
           <DialogTrigger
             render={
-              <Button className="gap-1.5">
+              <Button size="lg" className="gap-1.5">
                 <Plus className="h-4 w-4" />
                 Đăng bài
               </Button>
@@ -286,10 +287,7 @@ export default function FarmerForumPage() {
 
         <div className="min-w-0 flex-1 space-y-4">
           {isLoading && (
-            <div className="flex justify-center py-12 text-sm text-muted-foreground">
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Đang tải bài viết…
-            </div>
+            <ListSkeleton rows={3} avatar label="Đang tải bài viết" />
           )}
 
           {isError && (

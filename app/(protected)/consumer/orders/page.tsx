@@ -29,6 +29,7 @@ import {
 import { toast } from "@/components/ui/toast";
 import { orderService } from "@/services/order/orderService";
 import type { Order, OrderStatus } from "@/services/order";
+import { PageHeader } from "@/components/shared/PageHeader";
 
 const statusMap: Record<OrderStatus, { label: string; color: string; icon: LucideIcon }> = {
   pending: {
@@ -117,15 +118,11 @@ export default function ConsumerOrdersPage() {
 
   return (
     <ConsumerLayout>
-      <div className="container py-8 pb-32 max-w-3xl mx-auto space-y-8">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-            Đơn hàng của tôi
-          </h1>
-          <p className="text-muted-foreground text-[10px] md:text-sm">
-            Quản lý và theo dõi trạng thái các đơn hàng của bạn
-          </p>
-        </div>
+      <div className="container py-6 pb-32 max-w-3xl mx-auto space-y-6">
+        <PageHeader
+          title="Đơn hàng của tôi"
+          description="Quản lý và theo dõi trạng thái các đơn hàng của bạn"
+        />
 
         <div className="relative sticky top-0 z-10 bg-background/80 backdrop-blur-md py-2 border-b">
           <div className="flex gap-2 overflow-x-auto no-scrollbar scroll-smooth">
@@ -174,7 +171,7 @@ export default function ConsumerOrdersPage() {
             </p>
             <Link
               href="/"
-              className={cn(buttonVariants({ variant: "default" }), "rounded-full px-8")}
+              className={cn(buttonVariants({ variant: "default" }), "rounded-lg px-8")}
             >
               Khám phá sản phẩm
             </Link>
@@ -222,7 +219,7 @@ export default function ConsumerOrdersPage() {
                                 <StatusIcon className="h-2.5 w-2.5 md:h-3 md:w-3 mr-1 md:mr-1.5" />
                                 {status.label}
                               </Badge>
-                              <span className="font-medium uppercase tracking-wider md:px-3 md:py-1 text-[8px] md:text-xs text-muted-foreground bg-muted/50 px-2 py-0.5 rounded whitespace-nowrap">Mã đơn: #{order.id.slice(0, 8)}</span>
+                              <span className="font-medium md:px-3 md:py-1 text-xs text-muted-foreground bg-muted/50 px-2 py-0.5 rounded whitespace-nowrap">Mã đơn <span className="font-mono uppercase">#{order.id.slice(0, 8)}</span></span>
                             </div>
                           </div>
                         </div>
@@ -269,7 +266,7 @@ export default function ConsumerOrdersPage() {
                                           <Button
                                             size="sm"
                                             variant="ghost"
-                                            className="h-6 px-1.5 md:h-7 md:px-2 text-[9px] md:text-xs hover:bg-primary/5 hover:text-primary"
+                                            className="h-6 px-1.5 md:h-7 md:px-2 text-xs md:text-xs hover:bg-primary/5 hover:text-primary"
                                             onClick={() => {
                                               setReviewTarget({ order, item });
                                               setReviewOpen(true);
@@ -282,7 +279,7 @@ export default function ConsumerOrdersPage() {
                                         <Button
                                           size="sm"
                                           variant="secondary"
-                                          className="h-6 gap-1 md:h-7 text-[9px] md:text-[11px] font-medium bg-primary/10 text-primary hover:bg-primary/20 border-none rounded-full"
+                                          className="h-6 gap-1 md:h-7 text-xs md:text-xs font-medium bg-primary/10 text-primary hover:bg-primary/20 border-none rounded-lg"
                                           onClick={() => {
                                             setReviewTarget({ order, item });
                                             setReviewOpen(true);
@@ -340,7 +337,7 @@ export default function ConsumerOrdersPage() {
                                 <Button
                                   size="sm"
                                   variant="ghost"
-                                  className="h-8 md:h-10 px-3 md:px-4 text-[9px] md:text-xs font-semibold text-rose-500 hover:text-rose-600 hover:bg-rose-50 rounded-full"
+                                  className="h-8 md:h-10 px-3 md:px-4 text-xs md:text-xs font-semibold text-rose-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg"
                                   disabled={cancelMutation.isPending}
                                   onClick={() => cancelMutation.mutate(order.id)}
                                 >
@@ -354,7 +351,7 @@ export default function ConsumerOrdersPage() {
                                 href={`/consumer/orders/${order.id}`}
                                 className={cn(
                                   buttonVariants({ variant: "outline", size: "sm" }),
-                                  "h-8 md:h-10 px-4 md:px-5 gap-1 md:gap-2 text-[9px] md:text-sm rounded-full hover:bg-green-700 hover:text-white"
+                                  "h-8 md:h-10 px-4 md:px-5 gap-1 md:gap-2 text-xs md:text-sm rounded-lg hover:bg-green-700 hover:text-white"
                                 )}
                               >
                                 Chi tiết

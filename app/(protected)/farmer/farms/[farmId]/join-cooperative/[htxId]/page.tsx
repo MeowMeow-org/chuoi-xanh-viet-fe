@@ -1,10 +1,12 @@
 "use client";
 
+import { ListSkeleton } from "@/components/shared/Skeletons";
+import { BackLink } from "@/components/shared/BackLink";
 import { useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { toast } from "@/components/ui/toast";
 
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -58,15 +60,15 @@ export default function JoinCooperativeConfirmPage() {
 
   if (farmsLoading) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center px-4">
-        <Loader2 className="h-8 w-8 animate-spin text-[hsl(142,71%,45%)]" />
+      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+        <ListSkeleton rows={3} avatar label="Đang tải" />
       </div>
     );
   }
 
   if (!farm) {
     return (
-      <div className="mx-auto max-w-lg space-y-4 px-4 py-6">
+      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
         <p className="text-sm text-muted-foreground">
           Không tìm thấy nông trại này hoặc bạn không có quyền truy cập (kiểm tra
           lại đường dẫn / tài khoản nông dân).
@@ -84,15 +86,15 @@ export default function JoinCooperativeConfirmPage() {
 
   if (htxLoading) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center px-4">
-        <Loader2 className="h-8 w-8 animate-spin text-[hsl(142,71%,45%)]" />
+      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+        <ListSkeleton rows={3} avatar label="Đang tải" />
       </div>
     );
   }
 
   if (htxError) {
     return (
-      <div className="mx-auto max-w-lg space-y-4 px-4 py-6">
+      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
         <p className="text-sm text-muted-foreground">
           Không tải được danh sách hợp tác xã. Kiểm tra kết nối mạng và API
           backend.
@@ -109,7 +111,7 @@ export default function JoinCooperativeConfirmPage() {
 
   if (!selectedHtx) {
     return (
-      <div className="mx-auto max-w-lg space-y-4 px-4 py-6">
+      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
         <p className="text-sm text-muted-foreground">
           Không tìm thấy hợp tác xã này trong danh sách khả dụng (có thể đã ngừng
           hoạt động, hoặc mã không còn hợp lệ).
@@ -125,14 +127,8 @@ export default function JoinCooperativeConfirmPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-lg space-y-4 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-      <Link
-        href={`/farmer/farms/${farmId}/join-cooperative`}
-        className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Chọn HTX khác
-      </Link>
+    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+      <BackLink href={`/farmer/farms/${farmId}/join-cooperative`}>Chọn HTX khác</BackLink>
 
       <Card>
         <CardHeader className="pb-2">

@@ -3,6 +3,22 @@ import axios from "axios";
 import { toast } from "@/components/ui/toast";
 import { clearAuthCookies, saveAuthCookies } from "@/services/auth/storage";
 
+declare module "axios" {
+  interface AxiosRequestConfig {
+    /** Trang tự hiển thị lỗi tại chỗ → không bật toast toàn cục (tránh báo lỗi 2 lần). */
+    skipErrorToast?: boolean;
+  }
+}
+
+/** Thông báo thân thiện khi server không trả message (không lộ "Request failed with status code …"). */
+export function friendlyErrorMessage(status?: number): string {
+  if (!status) return "Không thể kết nối máy chủ. Vui lòng kiểm tra mạng và thử lại.";
+  if (status === 404) return "Không tìm thấy dữ liệu bạn yêu cầu.";
+  if (status === 429) return "Bạn thao tác quá nhanh, vui lòng thử lại sau giây lát.";
+  if (status >= 500) return "Máy chủ đang gặp sự cố, vui lòng thử lại sau.";
+  return "Đã có lỗi xảy ra, vui lòng thử lại.";
+}
+
 export const axiosInstance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
   timeout: 15000,
@@ -95,10 +111,9 @@ axiosInstance.interceptors.response.use(
       }
     }
 
-    const message =
-      error.response?.data?.message ?? error.message ?? "Đã có lỗi xảy ra";
-
     const status = error.response?.status;
+    const message =
+      error.response?.data?.message ?? friendlyErrorMessage(status);
     if (
       status === 403 &&
       typeof message === "string" &&
@@ -114,7 +129,7 @@ axiosInstance.interceptors.response.use(
 
     const isLogoutEndpoint = originalRequest.url?.includes("/auth/logout");
 
-    if (!isLogoutEndpoint) {
+    if (!isLogoutEndpoint && !originalRequest?.skipErrorToast) {
       toast.error(message);
     }
 

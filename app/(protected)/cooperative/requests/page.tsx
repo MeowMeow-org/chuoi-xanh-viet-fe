@@ -6,6 +6,9 @@ import { toast } from "@/components/ui/toast";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { ErrorState } from "@/components/shared/ErrorState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { ListSkeleton } from "@/components/shared/Skeletons";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -25,7 +28,7 @@ import type { CooperativeMembership } from "@/services/cooperative";
 
 export default function CooperativeRequestsPage() {
   const [page, setPage] = useState(1);
-  const { items, pagination, isLoading, error } = useCooperativeMembershipsQuery(
+  const { items, pagination, isLoading, error, refetch } = useCooperativeMembershipsQuery(
     {
       status: "pending",
       page,
@@ -46,34 +49,21 @@ export default function CooperativeRequestsPage() {
   const isBusy = isApproving || isRejecting;
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-4 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-      <div>
-        <h1 className="text-xl font-bold text-[hsl(150,16%,12%)]">Yêu cầu tham gia</h1>
-        <p className="mt-1 text-sm text-[hsl(150,8%,40%)]">
-          Duyệt hoặc từ chối hồ sơ nông hộ đăng ký vào HTX. Có thể thêm ghi chú gửi
-          kèm thông báo cho nông hộ.
-        </p>
-      </div>
+    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <PageHeader
+        title="Yêu cầu tham gia"
+        description="Duyệt hoặc từ chối hồ sơ nông hộ đăng ký vào HTX. Có thể thêm ghi chú gửi kèm thông báo cho nông hộ."
+      />
 
       {isLoading && (
-        <div className="grid gap-3">
-          {Array.from({ length: 3 }).map((_, i) => (
-            <Card key={`rq-sk-${i}`}>
-              <CardContent className="p-4">
-                <div className="h-4 w-56 animate-pulse rounded bg-[hsl(120,20%,92%)]" />
-                <div className="mt-2 h-3 w-40 animate-pulse rounded bg-[hsl(120,20%,92%)]" />
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <ListSkeleton rows={3} avatar label="Đang tải yêu cầu" />
       )}
 
       {!isLoading && error && (
-        <Card className="border-red-200">
-          <CardContent className="p-4 text-sm text-red-600">
-            Không tải được danh sách yêu cầu.
-          </CardContent>
-        </Card>
+        <ErrorState
+          message="Không tải được danh sách yêu cầu."
+          onRetry={() => void refetch()}
+        />
       )}
 
       {!isLoading && !error && items.length === 0 && (

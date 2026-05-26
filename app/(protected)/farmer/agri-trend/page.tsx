@@ -13,7 +13,6 @@ import {
   RefreshCw,
   Sprout,
   TrendingDown,
-  TrendingUp,
   Zap,
 } from "lucide-react";
 
@@ -31,6 +30,9 @@ import type {
 } from "@/services/agri-trend";
 import { formatDateTimeVN } from "@/lib/formatDateTimeVN";
 import { cn } from "@/lib/utils";
+import { ErrorState } from "@/components/shared/ErrorState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { BlockSkeleton, StatCardsSkeleton } from "@/components/shared/Skeletons";
 
 const REFRESH_COOLDOWN_MS = 5 * 60 * 1000;
 const LS_REFRESH_KEY = "agri-trend-last-refresh";
@@ -63,7 +65,7 @@ function EvidenceLinks({
   if (!items.length) return null;
   return (
     <div className={cn("flex flex-wrap items-center gap-1.5", className)}>
-      <span className="text-[11px] text-muted-foreground">Nguồn:</span>
+      <span className="text-xs text-muted-foreground">Nguồn:</span>
       {items.map((ev, i) => (
         <a
           key={i}
@@ -71,7 +73,7 @@ function EvidenceLinks({
           target="_blank"
           rel="noopener noreferrer"
           title={ev.title}
-          className="inline-flex items-center gap-1 rounded-full border border-[hsl(142,15%,88%)] bg-[hsl(120,10%,98%)] px-2 py-0.5 text-[11px] text-[hsl(150,10%,40%)] transition-colors hover:border-[hsl(142,45%,72%)] hover:bg-[hsl(142,71%,45%)]/8 hover:text-[hsl(142,50%,28%)]"
+          className="inline-flex items-center gap-1 rounded-full border border-[hsl(142,15%,88%)] bg-[hsl(120,10%,98%)] px-2 py-0.5 text-xs text-[hsl(150,10%,40%)] transition-colors hover:border-[hsl(142,45%,72%)] hover:bg-[hsl(142,71%,45%)]/8 hover:text-[hsl(142,50%,28%)]"
         >
           <ExternalLink className="h-2.5 w-2.5 shrink-0" />
           <span className="max-w-[100px] truncate">
@@ -106,7 +108,7 @@ function SentimentBadge({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-[11px] font-medium",
+        "inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 text-xs font-medium",
         cls,
       )}
     >
@@ -182,10 +184,10 @@ function HotCropCard({ crop }: { crop: HotCrop }) {
       </div>
       <div>
         <div className="mb-1.5 flex items-center justify-between">
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-xs text-muted-foreground">
             Điểm xu hướng
           </span>
-          <span className="text-[11px] text-muted-foreground tabular-nums">
+          <span className="text-xs text-muted-foreground tabular-nums">
             /100
           </span>
         </div>
@@ -213,7 +215,7 @@ function MarketSignalsSection({ signals }: { signals: MarketSignals }) {
 
       <div className="flex flex-1 flex-col gap-4">
         <div>
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="mb-1 text-xs font-medium text-muted-foreground">
             Nguồn cung
           </p>
           <p className="text-sm leading-relaxed text-[hsl(150,10%,20%)]">
@@ -222,7 +224,7 @@ function MarketSignalsSection({ signals }: { signals: MarketSignals }) {
         </div>
 
         <div>
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="mb-1 text-xs font-medium text-muted-foreground">
             Nhu cầu
           </p>
           <p className="text-sm leading-relaxed text-[hsl(150,10%,20%)]">
@@ -232,7 +234,7 @@ function MarketSignalsSection({ signals }: { signals: MarketSignals }) {
 
         {signals.priceAlerts.length > 0 && (
           <div>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+            <p className="mb-2 text-xs font-medium text-muted-foreground">
               Cảnh báo giá
             </p>
             <ul className="space-y-1.5">
@@ -333,7 +335,7 @@ function AlertItem({ alert }: { alert: AgriAlert }) {
           </span>
           <span
             className={cn(
-              "rounded px-1.5 py-0.5 text-[10px] font-bold uppercase",
+              "rounded px-1.5 py-0.5 text-xs font-bold uppercase",
               badgeCls,
             )}
           >
@@ -377,15 +379,14 @@ export default function AgriTrendPage() {
   // ── Loading ──
   if (isLoading) {
     return (
-      <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
-        <div className="flex min-h-[400px] items-center justify-center rounded-2xl border border-[hsl(142,15%,88%)] bg-white">
-          <div className="flex flex-col items-center gap-3">
-            <Loader2 className="h-8 w-8 animate-spin text-[hsl(142,50%,40%)]" />
-            <p className="text-sm text-muted-foreground">
-              Đang tải xu hướng nông nghiệp…
-            </p>
-          </div>
-        </div>
+      <div className="mx-auto w-full max-w-6xl space-y-5 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+        <PageHeader
+          title="Xu hướng Nông nghiệp"
+          description="Tổng hợp tin tức và cảnh báo thị trường nông sản."
+        />
+        <StatCardsSkeleton count={3} className="xl:grid-cols-3" label="Đang tải xu hướng nông nghiệp" />
+        <BlockSkeleton />
+        <BlockSkeleton />
       </div>
     );
   }
@@ -393,22 +394,16 @@ export default function AgriTrendPage() {
   // ── Error ──
   if (isError || !data || !data.generatedAt) {
     return (
-      <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
-        <div className="flex min-h-[300px] flex-col items-center justify-center gap-4 rounded-2xl border border-red-200 bg-red-50 p-8">
-          <AlertTriangle className="h-8 w-8 text-red-400" />
-          <p className="text-sm text-red-600">
-            Không thể tải dữ liệu xu hướng nông nghiệp.
-          </p>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => void refetch()}
-            className="gap-2"
-          >
-            <RefreshCw className="h-4 w-4" />
-            Thử lại
-          </Button>
-        </div>
+      <div className="mx-auto w-full max-w-6xl space-y-5 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+        <PageHeader
+          title="Xu hướng Nông nghiệp"
+          description="Tổng hợp tin tức và cảnh báo thị trường nông sản."
+        />
+        <ErrorState
+          message="Không thể tải dữ liệu xu hướng nông nghiệp."
+          hint="Máy chủ phân tích chưa phản hồi. Thử lại sau ít phút."
+          onRetry={() => void refetch()}
+        />
       </div>
     );
   }
@@ -416,7 +411,7 @@ export default function AgriTrendPage() {
   const cacheIsExpired = new Date(data.cacheExpiresAt) < new Date();
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-5 px-4 py-4 pb-24 sm:px-6 md:pb-8">
+    <div className="mx-auto w-full max-w-6xl space-y-5 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
 
       {/* ── Header ── */}
       <header
@@ -424,14 +419,9 @@ export default function AgriTrendPage() {
         className="flex flex-col gap-4 rounded-2xl border border-[hsl(142,15%,88%)] bg-white p-5 sm:flex-row sm:items-start sm:justify-between"
       >
         <div className="space-y-2">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[hsl(142,71%,45%)]/12">
-              <TrendingUp className="h-5 w-5 text-[hsl(142,71%,38%)]" />
-            </span>
-            <h1 className="text-xl font-bold tracking-tight text-[hsl(150,10%,15%)]">
-              Xu hướng Nông nghiệp
-            </h1>
-          </div>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+            Xu hướng Nông nghiệp
+          </h1>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pl-0.5 text-xs text-muted-foreground">
             <span className="flex items-center gap-1">
               <Sprout className="h-3.5 w-3.5" />
@@ -504,7 +494,7 @@ export default function AgriTrendPage() {
             <h2 className="text-sm font-semibold text-[hsl(150,10%,15%)]">
               Cảnh báo quan trọng
             </h2>
-            <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-bold text-red-700">
+            <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-700">
               {highAlerts.length}
             </span>
           </div>
@@ -524,7 +514,7 @@ export default function AgriTrendPage() {
             <h2 className="text-sm font-semibold text-[hsl(150,10%,15%)]">
               Cây trồng nổi bật
             </h2>
-            <span className="rounded-full bg-[hsl(142,71%,45%)]/12 px-2 py-0.5 text-[11px] font-semibold text-[hsl(142,50%,30%)]">
+            <span className="rounded-full bg-[hsl(142,71%,45%)]/12 px-2 py-0.5 text-xs font-semibold text-[hsl(142,50%,30%)]">
               {data.hotCrops.length}
             </span>
           </div>

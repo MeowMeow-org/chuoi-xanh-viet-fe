@@ -21,6 +21,7 @@ import {
 import { groupCartByShop, useCartStore } from '@/store/useCartStore';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
+import { PageHeader } from "@/components/shared/PageHeader";
 
 const SHIPPING_FEE_PER_SHOP = 15000;
 
@@ -64,7 +65,7 @@ export default function ConsumerCartPage() {
               Khám phá chợ nông sản ngay để ủng hộ nông dân và nhận những thực phẩm tươi sạch nhất nhé!
             </p>
           </div>
-          <Link href='/marketplace' className={cn(buttonVariants({ variant: 'default' }), "rounded-full px-10 h-12 font-bold shadow-md shadow-primary/10 hover:shadow-lg transition-all")}>
+          <Link href='/marketplace' className={cn(buttonVariants({ variant: 'default' }), "rounded-lg px-10 h-12 font-semibold shadow-md shadow-primary/10 hover:shadow-lg transition-all")}>
             Khám phá chợ ngay
           </Link>
         </motion.div>
@@ -121,20 +122,20 @@ export default function ConsumerCartPage() {
 
   return (
     <ConsumerLayout>
-      <div className='container py-10 pb-40 space-y-10 max-w-4xl mx-auto'>
+      <div className='container py-6 pb-40 space-y-8 max-w-4xl mx-auto'>
         <div className='flex flex-col gap-3'>
-          <div className='flex items-center justify-between'>
-            <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-              Giỏ hàng
-            </h1>
-            <span className='text-[10px] md:text-sm font-bold bg-primary/5 text-primary px-2 md:px-3 py-1 rounded-lg border border-primary/10'>
-              {items.length} sản phẩm
-            </span>
-          </div>
+          <PageHeader
+            title='Giỏ hàng'
+            actions={
+              <span className='text-xs md:text-sm font-semibold bg-primary/5 text-primary px-2 md:px-3 py-1 rounded-lg border border-primary/10'>
+                {items.length} sản phẩm
+              </span>
+            }
+          />
           {groups.length > 1 && (
             <div className='flex items-start gap-2 md:gap-3 bg-muted/30 p-3 md:p-3.5 rounded-xl md:rounded-2xl border border-border/50 text-muted-foreground'>
               <AlertCircle className='h-4 w-4 mt-0.5 shrink-0 text-amber-500' />
-              <p className='text-[10px] md:text-xs font-medium leading-relaxed'>
+              <p className='text-xs font-medium leading-relaxed'>
                 Đơn hàng sẽ được tách thành <span className='font-bold text-foreground'>{groups.length} kiện</span> theo từng gian hàng. <br className='hidden sm:block' /> Phí giao hàng tính riêng cho mỗi kiện giúp nông hộ vận chuyển tốt nhất.
               </p>
             </div>
@@ -433,7 +434,7 @@ export default function ConsumerCartPage() {
 
               <Button
                 size='lg'
-                className='h-10 md:h-14 px-5 md:px-16 rounded-full font-black text-xs md:text-base shadow-lg shadow-primary/10 hover:shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all text-white disabled:opacity-40 disabled:scale-100 uppercase tracking-widest'
+                className='h-10 md:h-14 px-5 md:px-16 rounded-lg font-semibold text-xs md:text-base shadow-lg shadow-primary/10 hover:shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all text-white disabled:opacity-40 disabled:scale-100'
                 disabled={isNoneSelected}
                 onClick={handleCheckout}
               >

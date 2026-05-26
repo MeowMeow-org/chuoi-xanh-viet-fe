@@ -5,7 +5,6 @@ import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
-  Loader2,
   Plus,
   Search,
   ShieldCheck,
@@ -26,6 +25,7 @@ import {
 } from "@/hooks/useCertificate";
 import { CERT_TYPE_LABEL } from "@/services/certificate";
 import { cn } from "@/lib/utils";
+import { ListSkeleton } from "@/components/shared/Skeletons";
 
 const PAGE_SIZE = 100;
 
@@ -159,7 +159,7 @@ export default function CoopCertThuaHuongPage() {
     !certsQuery.isLoading && certificateId && cert == null;
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
       <div className="flex flex-wrap items-start gap-4">
         <Link
           href="/cooperative/certificates"
@@ -185,9 +185,6 @@ export default function CoopCertThuaHuongPage() {
       ) : (
         <>
           <div className="space-y-1.5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[hsl(142,50%,35%)]">
-              Danh sách thừa hưởng
-            </p>
             <h1
               className={cn(
                 "flex flex-wrap items-center gap-2 text-2xl font-bold tracking-tight",
@@ -208,7 +205,7 @@ export default function CoopCertThuaHuongPage() {
               {scopeAddLocked.label ? (
                 <Badge
                   variant="outline"
-                  className="h-7 border-red-300 bg-red-50 px-2.5 text-[11px] font-semibold text-red-700"
+                  className="h-7 border-red-300 bg-red-50 px-2.5 text-xs font-semibold text-red-700"
                 >
                   {scopeAddLocked.label}
                 </Badge>
@@ -269,9 +266,7 @@ export default function CoopCertThuaHuongPage() {
               </div>
               <div className="min-h-[min(50vh,28rem)] p-3">
                 {scopeQuery.isLoading ? (
-                  <div className="flex h-40 items-center justify-center">
-                    <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-                  </div>
+                  <ListSkeleton rows={4} avatar label="Đang tải danh sách" />
                 ) : scopeItems.length === 0 ? (
                   <p className="px-2 py-10 text-center text-sm text-muted-foreground">
                     {appliedSearch.trim()
@@ -368,9 +363,7 @@ export default function CoopCertThuaHuongPage() {
               </div>
               <div className="min-h-[min(50vh,28rem)] p-3">
                 {eligibleQuery.isLoading ? (
-                  <div className="flex h-40 items-center justify-center">
-                    <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-                  </div>
+                  <ListSkeleton rows={4} avatar label="Đang tải danh sách" />
                 ) : eligibleItems.length === 0 ? (
                   <p className="px-2 py-10 text-center text-sm text-muted-foreground">
                     {eligibleSearch.trim()

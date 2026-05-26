@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { Loader2, Plus, Store, Users } from "lucide-react";
+import { Plus, Store, Users } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -11,13 +11,27 @@ import { useMyShopsQuery } from "@/hooks/useFarmerShop";
 import FarmerWorkflowTour from "@/components/onboarding/FarmerWorkflowTour";
 import { FARMER_MARKETPLACE_ONBOARDING_KEY } from "@/lib/onboarding/farmerKeys";
 import { cn } from "@/lib/utils";
+import { ErrorState } from "@/components/shared/ErrorState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { ListSkeleton } from "@/components/shared/Skeletons";
 
 export default function FarmerMarketplacePage() {
-  const { farms, isLoading: farmsLoading } = useMyFarmsQuery({
+  const {
+    farms,
+    isLoading: farmsLoading,
+    isError: farmsFailed,
+    refetch: refetchFarms,
+  } = useMyFarmsQuery({
     page: 1,
     limit: 100,
   });
-  const { data: shops, isLoading: shopsLoading } = useMyShopsQuery();
+  const {
+    data: shops,
+    isLoading: shopsLoading,
+    isError: shopsFailed,
+    refetch: refetchShops,
+  } = useMyShopsQuery();
+  const failed = farmsFailed || shopsFailed;
 
   const loading = farmsLoading || shopsLoading;
 
@@ -30,24 +44,16 @@ export default function FarmerMarketplacePage() {
   const canOpenMore = farmsWithoutShop.length > 0;
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-4 pb-24 sm:px-6 md:pb-8 lg:px-8">
-      <div
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <PageHeader
         id="onboarding-mp-header"
-        className="flex flex-wrap items-center justify-between gap-3"
-      >
-        <div className="min-w-0">
-          <h1 className="text-xl font-bold tracking-tight">
-            Gian hàng của tôi
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Mỗi nông trại có 1 gian hàng riêng để bán sản phẩm.
-          </p>
-        </div>
-        {canOpenMore && (
+        title="Gian hàng của tôi"
+        description="Mỗi nông trại có 1 gian hàng riêng để bán sản phẩm."
+        actions={canOpenMore && (
           <Link
             href="/farmer/marketplace/new"
             className={cn(
-              buttonVariants({ size: "sm" }),
+              buttonVariants({ size: "lg" }),
               "inline-flex shrink-0 gap-1.5 text-white!",
             )}
           >
@@ -55,17 +61,24 @@ export default function FarmerMarketplacePage() {
             Mở gian hàng mới
           </Link>
         )}
-      </div>
+      />
 
       <div id="onboarding-mp-body" className="space-y-6">
       {loading && (
-        <div className="flex justify-center py-12 text-sm text-muted-foreground">
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          Đang tải…
-        </div>
+        <ListSkeleton rows={2} avatar label="Đang tải gian hàng" />
       )}
 
-      {!loading && farms.length === 0 && (
+      {!loading && failed && (
+        <ErrorState
+          message="Không tải được gian hàng."
+          onRetry={() => {
+            void refetchFarms();
+            void refetchShops();
+          }}
+        />
+      )}
+
+      {!loading && !failed && farms.length === 0 && (
         <Card>
           <CardContent className="space-y-3 p-6 text-center text-sm">
             <p className="text-muted-foreground">
@@ -142,7 +155,7 @@ export default function FarmerMarketplacePage() {
                       {s.name}
                     </p>
                     {coopName && (
-                      <p className="mt-0.5 flex items-center gap-1 truncate text-[11px] text-muted-foreground">
+                      <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-muted-foreground">
                         <Users className="h-3 w-3 shrink-0" />
                         HTX:{" "}
                         <span className="truncate font-medium text-foreground">

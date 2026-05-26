@@ -24,20 +24,20 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className='flex min-h-screen flex-col bg-white'>
       {/* ── Header ── */}
-      <header className='flex h-[60px] shrink-0 items-center border-b border-[hsl(142,15%,88%)] bg-white px-6 shadow-sm'>
-        <Link
-          href='/'
-          className='flex items-center gap-2 text-[hsl(150,16%,12%)] transition hover:opacity-75'
-        >
-          <Leaf className='h-6 w-6 text-[hsl(142,65%,38%)]' />
-          <span className='text-[17px] font-extrabold tracking-tight'>
-            Chuỗi Xanh Việt
-          </span>
-        </Link>
-        <div className='mx-5 h-6 w-px bg-[hsl(142,15%,80%)]' />
-        <span className='text-[17px] font-semibold text-[hsl(142,65%,34%)]'>
-          {pageLabel}
-        </span>
+      {/* Cùng chiều cao, khung 1280px và logo với header chung (ConsumerLayout). */}
+      <header className='sticky top-0 z-50 shrink-0 border-b bg-card/95 backdrop-blur'>
+        <div className='container flex h-14 items-center'>
+          <Link href='/' className='flex items-center gap-2 transition hover:opacity-80'>
+            <span className='gradient-green flex items-center justify-center rounded-lg p-1.5'>
+              <Leaf className='h-5 w-5 text-white' />
+            </span>
+            <span className='whitespace-nowrap text-lg font-bold leading-none text-foreground'>
+              Chuỗi Xanh Việt
+            </span>
+          </Link>
+          <div className='mx-4 h-5 w-px bg-border' />
+          <span className='text-base font-semibold text-primary'>{pageLabel}</span>
+        </div>
       </header>
 
       {/* ── Main ── */}
@@ -94,14 +94,14 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       </main>
 
       {/* ── Footer ── */}
-      <footer className='shrink-0 border-t border-[hsl(142,15%,88%)] bg-[hsl(150,10%,97%)] px-6 py-4'>
-        <div className='mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 text-xs text-[hsl(150,8%,42%)]'>
+      <footer className='shrink-0 border-t bg-muted/40 py-4'>
+        <div className='container flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground'>
           <div className='flex flex-wrap items-center gap-x-5 gap-y-2'>
             {footerLinks.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
-                className='transition hover:text-[hsl(142,55%,34%)]'
+                className='transition hover:text-primary'
               >
                 {label}
               </Link>

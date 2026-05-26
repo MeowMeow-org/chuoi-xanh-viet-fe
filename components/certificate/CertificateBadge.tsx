@@ -138,14 +138,14 @@ export function CertificateBadge(props: Props) {
           <ShieldCheck className="h-4 w-4" />
         </span>
         <span className="flex min-w-0 flex-col leading-tight">
-          <span className="text-[11px] font-semibold uppercase tracking-wide text-primary/80">
+          <span className="text-xs font-medium text-primary/80">
             Chứng chỉ đã xác thực
           </span>
           <span className="flex flex-wrap items-center gap-1 pt-0.5">
             {badges.map((b) => (
               <span
                 key={b.type}
-                className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-primary ring-1 ring-primary/20"
+                className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-primary ring-1 ring-primary/20"
               >
                 <BadgeCheck className="h-3 w-3" />
                 {CERT_TYPE_LABEL[b.type]}
@@ -153,7 +153,7 @@ export function CertificateBadge(props: Props) {
             ))}
           </span>
         </span>
-        <span className="ml-auto hidden items-center gap-1 text-[11px] font-medium text-primary/70 group-hover:text-primary sm:inline-flex">
+        <span className="ml-auto hidden items-center gap-1 text-xs font-medium text-primary/70 group-hover:text-primary sm:inline-flex">
           Xem chi tiết
           <ChevronRight className="h-3.5 w-3.5" />
         </span>

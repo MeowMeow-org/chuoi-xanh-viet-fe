@@ -147,6 +147,11 @@ export default function FarmerLayout({
                     size="icon"
                     className="relative h-9 w-9"
                     title="Tin nhắn"
+                    aria-label={
+                      chatConversationsWithUnread > 0
+                        ? `Tin nhắn, ${chatConversationsWithUnread} cuộc trò chuyện chưa đọc`
+                        : "Tin nhắn"
+                    }
                   >
                     <MessageCircle className="size-5" />
                     {chatConversationsWithUnread > 0 && (
@@ -159,7 +164,13 @@ export default function FarmerLayout({
                   </Button>
                 </Link>
                 <Link href="/farmer/orders">
-                  <Button variant="ghost" size="icon" className="h-9 w-9">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-9 w-9"
+                    title="Đơn hàng gian hàng"
+                    aria-label="Đơn hàng gian hàng"
+                  >
                     <Package className="size-5" />
                   </Button>
                 </Link>
@@ -225,8 +236,10 @@ export default function FarmerLayout({
             <Button
               variant="ghost"
               size="icon"
-              className="absolute left-1 md:hidden"
+              className="absolute left-1 h-9 w-9 md:hidden"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? "Đóng menu" : "Mở menu"}
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? (
                 <X className="size-5" />
@@ -366,7 +379,7 @@ export default function FarmerLayout({
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] leading-tight transition-colors sm:text-xs",
+                    "relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-xs leading-tight transition-colors",
                     active
                       ? "bg-[hsl(142,71%,45%)]/18 text-[hsl(142,71%,30%)] shadow-[inset_0_0_0_1px_hsl(142,50%,80%)]"
                       : "font-medium text-[hsl(150,7%,45%)] hover:bg-[hsl(120,12%,96%)]",

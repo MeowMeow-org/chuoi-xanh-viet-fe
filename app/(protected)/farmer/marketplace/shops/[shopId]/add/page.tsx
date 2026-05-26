@@ -5,7 +5,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { use, useEffect, useMemo, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import {
-  ArrowLeft,
   ImagePlus,
   Loader2,
   Mic,
@@ -34,6 +33,8 @@ import {
 } from "@/hooks/useSpeechToText";
 import { uploadService } from "@/services/upload/uploadService";
 import { getSaleUnitTracePublicUrl } from "@/lib/tracePublicUrl";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { ListSkeleton } from "@/components/shared/Skeletons";
 
 const MAX_IMAGE_SIZE_MB = 5;
 const MAX_IMAGE_SIZE_BYTES = MAX_IMAGE_SIZE_MB * 1024 * 1024;
@@ -307,30 +308,15 @@ export default function FarmerShopAddProductPage({
   const loading = shopsLoading;
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-4 pb-24 sm:px-6 md:pb-10 lg:px-8">
-      <div className="mb-5 flex items-start gap-3">
-        <Link
-          href={`/farmer/marketplace/shops/${shopId}`}
-          aria-label="Quay lại gian hàng"
-          className="-ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </Link>
-        <div className="min-w-0 flex-1 pt-0.5">
-          <h1 className="text-2xl font-bold tracking-tight">Thêm sản phẩm</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Chọn lô QR đã phân của nông trại thuộc gian hàng, đặt tên hiển thị và
-            giá để đăng bán.
-          </p>
-        </div>
-      </div>
+    <div className="mx-auto w-full max-w-6xl space-y-5 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+      <PageHeader
+        back={`/farmer/marketplace/shops/${shopId}`}
+        backLabel="Quay lại gian hàng"
+        title="Thêm sản phẩm"
+        description="Chọn lô QR đã phân của nông trại thuộc gian hàng, đặt tên hiển thị và giá để đăng bán."
+      />
 
-      {loading && (
-        <div className="flex justify-center py-12 text-sm text-muted-foreground">
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          Đang tải…
-        </div>
-      )}
+      {loading && <ListSkeleton rows={3} avatar label="Đang tải" />}
 
       {!loading && !shop && (
         <Card>
@@ -349,7 +335,7 @@ export default function FarmerShopAddProductPage({
       {!loading && shop && (
         <Card className="overflow-hidden border-primary/20 shadow-sm">
           <div className="border-b bg-linear-to-br from-primary/10 via-primary/5 to-background px-6 py-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-primary">
+            <p className="text-sm font-medium text-primary">
               Gian hàng
             </p>
             <p className="mt-1 text-lg font-semibold">

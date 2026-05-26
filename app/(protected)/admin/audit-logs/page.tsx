@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { ErrorState } from "@/components/shared/ErrorState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { ListSkeleton } from "@/components/shared/Skeletons";
 
 import { Pagination } from "@/components/shared/Pagination";
 import { Badge } from "@/components/ui/badge";
@@ -47,15 +49,11 @@ export default function AdminAuditLogsPage() {
   const meta = query.data?.meta;
 
   return (
-    <main className="bg-[hsl(120,20%,98%)] px-4 py-6 text-[hsl(150,10%,15%)] sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-6xl space-y-4">
-        <header className="rounded-2xl border border-[hsl(142,15%,88%)] bg-white p-6 shadow-sm">
-          <h1 className="text-2xl font-extrabold tracking-tight">Audit Logs</h1>
-          <p className="mt-2 text-sm text-[hsl(150,5%,45%)]">
-            Theo dõi hành vi quan trọng trên toàn hệ thống: ai thao tác gì, trên
-            thực thể nào, tại thời điểm nào.
-          </p>
-        </header>
+    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+        <PageHeader
+          title="Audit Logs"
+          description="Theo dõi hành vi quan trọng trên toàn hệ thống: ai thao tác gì, trên thực thể nào, tại thời điểm nào."
+        />
 
         <Card>
           <CardContent className="grid gap-3 p-4 md:grid-cols-3">
@@ -96,9 +94,12 @@ export default function AdminAuditLogsPage() {
         </Card>
 
         {query.isLoading ? (
-          <div className="py-12 text-center">
-            <Loader2 className="mx-auto h-5 w-5 animate-spin text-muted-foreground" />
-          </div>
+          <ListSkeleton rows={5} label="Đang tải nhật ký" />
+        ) : query.isError ? (
+          <ErrorState
+            message="Không tải được nhật ký hệ thống."
+            onRetry={() => void query.refetch()}
+          />
         ) : items.length === 0 ? (
           <Card>
             <CardContent className="p-8 text-center text-sm text-muted-foreground">
@@ -146,7 +147,6 @@ export default function AdminAuditLogsPage() {
             ) : null}
           </div>
         )}
-      </div>
-    </main>
+    </div>
   );
 }

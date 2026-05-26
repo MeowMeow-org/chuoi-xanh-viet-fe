@@ -20,6 +20,7 @@ import { chatService } from "@/services/chat/chatService";
 import type { ChatConversation, ChatMessage } from "@/services/chat";
 import { useAuthStore } from "@/store/useAuthStore";
 import { connectChatSocketWithToken } from "@/lib/chatSocket";
+import { PageHeader } from "@/components/shared/PageHeader";
 
 const getPeer = (conv: ChatConversation, meId: string | null | undefined) => {
   if (!meId) return conv.participant1;
@@ -189,8 +190,8 @@ function MessagesPageInner() {
 
   return (
     <ConsumerLayout>
-      <div className="container py-4 pb-20 md:pb-8 max-w-5xl">
-        <h1 className="text-xl font-bold mb-3">Tin nhắn</h1>
+      <div className="container py-6 pb-20 md:pb-8 max-w-5xl">
+        <PageHeader title="Tin nhắn" className="mb-4" />
         <Card className="overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] h-[calc(100vh-220px)] min-h-[500px]">
             {/* Left pane: conversations */}

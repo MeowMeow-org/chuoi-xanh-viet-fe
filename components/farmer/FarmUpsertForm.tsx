@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { toast } from "@/components/ui/toast";
 
 import { Button } from "@/components/ui/button";
@@ -16,6 +15,8 @@ import {
   type FarmAreaUnit,
 } from "@/lib/farmArea";
 import { cn } from "@/lib/utils";
+import { Label } from "@/components/ui/label";
+import { PageHeader } from "@/components/shared/PageHeader";
 import type { CreateFarmPayload, Farm } from "@/services/farm";
 import type { FarmFormValues } from "@/components/farmer/farm-form-types";
 import {
@@ -29,7 +30,7 @@ import { isValidFarmGpsPair } from "@/lib/farmCoordinates";
 export type { FarmFormValues };
 
 const farmFieldClass =
-  "rounded-lg border border-input aria-invalid:border-destructive focus-visible:ring-1 focus-visible:ring-ring/50 focus-visible:aria-invalid:ring-destructive/40 aria-invalid:ring-1 aria-invalid:ring-destructive/25";
+  "h-11 rounded-lg border border-input aria-invalid:border-destructive focus-visible:ring-1 focus-visible:ring-ring/50 focus-visible:aria-invalid:ring-destructive/40 aria-invalid:ring-1 aria-invalid:ring-destructive/25";
 
 const farmButtonClass =
   "cursor-pointer focus-visible:ring-1 focus-visible:ring-ring/50 disabled:cursor-not-allowed";
@@ -434,24 +435,15 @@ export default function FarmUpsertForm({
   };
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-      <div className="flex items-start gap-3 sm:gap-4">
-        <Link
-          href={backHref}
-          aria-label="Quay lại"
-          className="-ml-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[hsl(150,12%,38%)] transition hover:bg-[hsl(142,71%,94%)] hover:text-[hsl(142,58%,30%)] active:bg-[hsl(142,71%,90%)]"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden />
-        </Link>
-        <div id="onboarding-farm-upsert-intro" className="min-w-0 flex-1 pt-0.5">
-          <h1 className="text-xl font-bold tracking-tight text-[hsl(150,16%,12%)]">
-            {title}
-          </h1>
-          <p className="mt-1 text-sm leading-relaxed text-[hsl(150,8%,40%)]">
-            {description}
-          </p>
-        </div>
-      </div>
+    <div className="mx-auto w-full max-w-6xl px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <div className="max-w-3xl space-y-4">
+      <PageHeader
+        id="onboarding-farm-upsert-intro"
+        back={backHref}
+        backLabel="Quay lại danh sách nông trại"
+        title={title}
+        description={description}
+      />
 
       <Card id="onboarding-farm-upsert-card">
         <CardHeader>
@@ -460,9 +452,13 @@ export default function FarmUpsertForm({
         <CardContent>
           <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
             <div className="space-y-2">
+              <Label htmlFor="farm-name" className="text-xs font-medium text-[hsl(150,10%,35%)]">
+                Tên nông trại <span className="text-destructive">*</span>
+              </Label>
               <Input
+                id="farm-name"
                 className={farmFieldClass}
-                placeholder="Tên nông trại *"
+                placeholder="Ví dụ: Trang trại Rau sạch Long Hòa"
                 aria-invalid={errors.name ? true : undefined}
                 {...register("name", {
                   required: "Vui lòng nhập tên nông trại",
@@ -478,19 +474,18 @@ export default function FarmUpsertForm({
             </div>
 
             <div className="space-y-2">
+              <Label htmlFor="farm-area" className="text-xs font-medium text-[hsl(150,10%,35%)]">Diện tích (tuỳ chọn)</Label>
               <div className="flex min-w-0 flex-nowrap items-center gap-2 overflow-visible pb-0.5">
                 <Input
+                  id="farm-area"
                   className={cn(
                     farmFieldClass,
                     "h-11 min-h-11 min-w-0 py-0 my-0",
                   )}
                   inputMode="decimal"
                   placeholder={
-                    areaUnit === "m2"
-                      ? "Diện tích — ví dụ: 2500"
-                      : "Diện tích — ví dụ: 0,25"
+                    areaUnit === "m2" ? "Ví dụ: 2500" : "Ví dụ: 0,25"
                   }
-                  aria-label="Diện tích (tuỳ chọn)"
                   {...register("areaValue")}
                 />
                 <FancySelect
@@ -534,9 +529,13 @@ export default function FarmUpsertForm({
             </div>
 
             <div className="space-y-2">
+              <Label htmlFor="farm-address" className="text-xs font-medium text-[hsl(150,10%,35%)]">
+                Số nhà, đường <span className="text-destructive">*</span>
+              </Label>
               <Input
+                id="farm-address"
                 className={farmFieldClass}
-                placeholder="Số nhà, đường * (không ghi lại tỉnh/quận/xã)"
+                placeholder="Không ghi lại tỉnh/quận/xã, ví dụ: 12 Lê Lợi"
                 maxLength={1000}
                 aria-invalid={errors.address ? true : undefined}
                 autoComplete="street-address"
@@ -574,6 +573,7 @@ export default function FarmUpsertForm({
           </form>
         </CardContent>
       </Card>
+      </div>
     </div>
   );
 }

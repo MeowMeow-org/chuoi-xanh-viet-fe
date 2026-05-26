@@ -5,7 +5,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Loader2, Package, Truck } from "lucide-react";
+import { Package } from "lucide-react";
+import { ErrorState } from "@/components/shared/ErrorState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { ListSkeleton } from "@/components/shared/Skeletons";
 import { toast } from "@/components/ui/toast";
 import { orderService } from "@/services/order/orderService";
 import type { Order, OrderStatus } from "@/services/order";
@@ -76,7 +79,7 @@ export default function FarmerOrdersPage() {
   const [activeTab, setActiveTab] = useState<OrderStatus | null>(null);
   const queryClient = useQueryClient();
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: [SHOP_ORDERS_KEY, activeTab],
     queryFn: () =>
       orderService.getShopOrders({
@@ -103,16 +106,11 @@ export default function FarmerOrdersPage() {
   const orders: Order[] = data?.items ?? [];
 
   return (
-    <div className="container mx-auto max-w-2xl space-y-4 px-4 py-4 pb-24 md:pb-8">
-      <div className="flex items-start gap-2">
-        <Truck className="mt-0.5 h-6 w-6 shrink-0 text-primary" />
-        <div>
-          <h1 className="text-xl font-bold">Đơn hàng gian hàng</h1>
-          <p className="text-sm text-muted-foreground">
-            Đơn từ khách mua tại các gian hàng của bạn.
-          </p>
-        </div>
-      </div>
+    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <PageHeader
+        title="Đơn hàng gian hàng"
+        description="Đơn từ khách mua tại các gian hàng của bạn."
+      />
 
       <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
         {tabs.map((t) => (
@@ -129,9 +127,12 @@ export default function FarmerOrdersPage() {
       </div>
 
       {isLoading ? (
-        <div className="flex items-center justify-center py-12">
-          <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-        </div>
+        <ListSkeleton rows={3} label="Đang tải đơn hàng" />
+      ) : isError ? (
+        <ErrorState
+          message="Không tải được đơn hàng."
+          onRetry={() => void refetch()}
+        />
       ) : orders.length === 0 ? (
         <div className="py-12 text-center">
           <Package className="mx-auto mb-3 h-12 w-12 text-muted-foreground" />
@@ -154,7 +155,7 @@ export default function FarmerOrdersPage() {
                       <p className="text-xs text-muted-foreground">
                         {new Date(order.createdAt).toLocaleString("vi-VN")}
                       </p>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-xs text-muted-foreground">
                         Mã đơn: {order.id.slice(0, 8)}
                       </p>
                     </div>
@@ -162,7 +163,7 @@ export default function FarmerOrdersPage() {
                       <Badge className={`${status.color} text-xs`}>
                         {status.label}
                       </Badge>
-                      <span className="text-right text-[11px] text-muted-foreground">
+                      <span className="text-right text-xs text-muted-foreground">
                         {paymentLabel[order.paymentMethod] ??
                           order.paymentMethod}
                         {" · "}

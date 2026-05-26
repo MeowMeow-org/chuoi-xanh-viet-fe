@@ -11,6 +11,7 @@ import {
   readOnboardingFlag,
   writeOnboardingFlag,
 } from "@/lib/onboarding/farmerKeys";
+import { TOUR_THEME } from "@/components/onboarding/tourTheme";
 
 export type FarmerWorkflowTourStep = {
   targetId: string;
@@ -93,7 +94,7 @@ export default function FarmerWorkflowTour({
   if (steps.length === 0) return null;
 
   return (
-    <ConfigProvider locale={viVN}>
+    <ConfigProvider locale={viVN} theme={TOUR_THEME}>
       <Tour
         open={open}
         current={current}

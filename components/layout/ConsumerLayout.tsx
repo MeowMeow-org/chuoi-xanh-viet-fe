@@ -280,7 +280,7 @@ export default function ConsumerLayout({
           <div className="flex items-center gap-1">
             <Link
               href="/truy-xuat"
-              className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/5 px-3 text-xs font-semibold text-primary transition hover:bg-primary/10"
+              className="hidden sm:inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-primary/40 bg-primary/5 px-3 text-sm font-semibold text-primary transition hover:bg-primary/10"
               title="Tra cứu nguồn gốc bằng mã lô (CXV-xxx)"
             >
               <QrCode className="h-4 w-4" />
@@ -302,6 +302,8 @@ export default function ConsumerLayout({
                       variant="ghost"
                       size="icon"
                       className="relative h-9 w-9"
+                      title="Giỏ hàng"
+                      aria-label={cartCount > 0 ? `Giỏ hàng, ${cartCount} sản phẩm` : "Giỏ hàng"}
                     >
                       <ShoppingCart className="h-4 w-4" />
                       {cartCount > 0 && (
@@ -317,6 +319,7 @@ export default function ConsumerLayout({
                       size="icon"
                       className="h-9 w-9"
                       title="Đơn hàng của tôi"
+                      aria-label="Đơn hàng của tôi"
                     >
                       <Package className="h-4 w-4" />
                     </Button>
@@ -332,6 +335,11 @@ export default function ConsumerLayout({
                       size="icon"
                       className="relative h-9 w-9"
                       title="Tin nhắn"
+                      aria-label={
+                        chatConversationsWithUnread > 0
+                          ? `Tin nhắn, ${chatConversationsWithUnread} cuộc trò chuyện chưa đọc`
+                          : "Tin nhắn"
+                      }
                     >
                       <MessageSquare className="h-4 w-4" />
                       {chatConversationsWithUnread > 0 && (
@@ -424,21 +432,23 @@ export default function ConsumerLayout({
                   unreadCount={unreadNotifs}
                 />
               )}
+              {/* Thanh dưới đã có "Đăng nhập" → header mobile chỉ cần "Đăng ký" (không trùng, không xuống dòng). */}
               {isGuest && (
                 <Link
-                  href={withNext("/login")}
-                  className="inline-flex h-9 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold text-foreground hover:bg-accent"
+                  href="/register"
+                  className="inline-flex h-9 items-center whitespace-nowrap rounded-lg bg-primary px-3 text-sm font-semibold text-white! transition hover:bg-primary/90"
                 >
-                  <LogIn className="h-3.5 w-3.5" />
-                  Đăng nhập
+                  Đăng ký
                 </Link>
               )}
             </div>
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="h-9 w-9 md:hidden"
               onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={menuOpen ? "Đóng menu" : "Mở menu"}
+              aria-expanded={menuOpen}
             >
               {menuOpen ? (
                 <X className="h-5 w-5" />
@@ -622,7 +632,7 @@ export default function ConsumerLayout({
                   }
                 }}
                 className={cn(
-                  "relative flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] leading-tight transition-colors sm:text-xs",
+                  "relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-xs leading-tight transition-colors",
                   active
                     ? "bg-[hsl(142,71%,45%)]/18 text-[hsl(142,71%,30%)] shadow-[inset_0_0_0_1px_hsl(142,50%,80%)]"
                     : "font-medium text-muted-foreground hover:bg-[hsl(120,12%,96%)]",

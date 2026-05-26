@@ -15,6 +15,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { usePatchMeMutation } from "@/hooks/useAuth";
 import { buildGeocodeQuery, geocodeVietnamAddress } from "@/lib/googleGeocode";
 import { cn } from "@/lib/utils";
+import { PageHeader } from "@/components/shared/PageHeader";
 import type { User } from "@/services/auth";
 import { useAuthStore } from "@/store/useAuthStore";
 
@@ -230,13 +231,12 @@ export default function CooperativeProfilePage() {
   const hydrateKey = useMemo(() => cooperativeProfileHydrateKey(user), [user]);
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-      <div>
-        <h1 className="text-xl font-bold text-[hsl(150,16%,12%)]">Hồ sơ HTX</h1>
-        <p className="mt-1 text-sm text-[hsl(150,8%,40%)]">
-          Địa chỉ trụ sở dùng để hiển thị cho nông dân và phân luồng xét duyệt chứng chỉ nông trại (ưu tiên HTX gần địa bàn).
-        </p>
-      </div>
+    <div className="mx-auto w-full max-w-6xl px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <div className="max-w-3xl space-y-4">
+      <PageHeader
+        title="Hồ sơ HTX"
+        description="Địa chỉ trụ sở dùng để hiển thị cho nông dân và phân luồng xét duyệt chứng chỉ nông trại (ưu tiên HTX gần địa bàn)."
+      />
 
       <Card>
         <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
@@ -257,6 +257,7 @@ export default function CooperativeProfilePage() {
       </Card>
 
       <CooperativeProfileAddressForm key={hydrateKey} user={user} />
+      </div>
     </div>
   );
 }

@@ -1,8 +1,10 @@
 "use client";
 
+import { BackLink } from "@/components/shared/BackLink";
+import { BlockSkeleton } from "@/components/shared/Skeletons";
 import Link from "next/link";
 import { use } from "react";
-import { ArrowLeft, ExternalLink, Loader2 } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 
 import { Badge } from "@/components/ui/badge";
@@ -38,16 +40,15 @@ export default function FarmerProductDetailPage({
 
   if (productQuery.isLoading) {
     return (
-      <div className="mx-auto flex max-w-2xl justify-center px-4 py-12 text-sm text-muted-foreground">
-        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-        Đang tải sản phẩm…
+      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+        <BlockSkeleton label="Đang tải sản phẩm" />
       </div>
     );
   }
 
   if (productQuery.isError || !productQuery.data) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-12 text-center">
+      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl text-center">
         <p className="text-muted-foreground">Không tìm thấy sản phẩm</p>
         <Link
           href="/farmer/marketplace"
@@ -67,7 +68,7 @@ export default function FarmerProductDetailPage({
 
   if (!isMine) {
     return (
-      <div className="mx-auto max-w-2xl space-y-4 px-4 py-8">
+      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
         <p className="text-sm text-amber-800">
           Sản phẩm này không thuộc gian hàng của bạn.
         </p>
@@ -82,14 +83,8 @@ export default function FarmerProductDetailPage({
   }
 
   return (
-    <div className="mx-auto w-full max-w-2xl space-y-4 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-      <Link
-        href="/farmer/marketplace"
-        className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Gian hàng
-      </Link>
+    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+      <BackLink href="/farmer/marketplace">Gian hàng</BackLink>
 
       <div className="relative overflow-hidden rounded-xl bg-muted">
         {p.imageUrl ? (
@@ -107,7 +102,7 @@ export default function FarmerProductDetailPage({
       </div>
 
       <div>
-        <h1 className="text-xl font-bold">{p.name}</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">{p.name}</h1>
         <div className="mt-1.5">
           <ProductRatingBadge
             averageRating={p.averageRating}

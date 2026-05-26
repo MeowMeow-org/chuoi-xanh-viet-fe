@@ -21,7 +21,6 @@ import {
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import {
-  ArrowLeft,
   Loader2,
   Package,
   Star,
@@ -42,6 +41,7 @@ import {
 import { toast } from "@/components/ui/toast";
 import { orderService } from "@/services/order/orderService";
 import type { Order, OrderItem, OrderStatus } from "@/services/order";
+import { PageHeader } from "@/components/shared/PageHeader";
 
 const statusMap: Record<OrderStatus, { label: string; color: string; icon: LucideIcon }> = {
   pending: {
@@ -235,25 +235,21 @@ export default function ConsumerOrderDetailPage() {
 
   return (
     <ConsumerLayout>
-      <div className="container py-8 pb-32 max-w-3xl mx-auto space-y-8 px-4">
+      <div className="container py-6 pb-32 max-w-3xl mx-auto space-y-6">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 md:gap-6"
         >
-          <div className="flex items-center gap-3 md:gap-4">
-            <Button variant="ghost" size="icon" onClick={() => router.back()} className="h-9 w-9 md:h-10 md:w-10 rounded-full bg-muted/30 hover:bg-muted transition-colors">
-              <ArrowLeft className="h-4 w-4 md:h-5 md:w-5" />
-            </Button>
-            <div className="min-w-0">
-              <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">Chi tiết đơn</h1>
-              <div className="flex items-center gap-2 mt-0.5 md:mt-1">
-                <span className="text-[10px] md:text-xs font-mono bg-muted px-2 py-0.5 rounded text-muted-foreground truncate max-w-[150px] md:max-w-none">
-                  #{order.id}
-                </span>
-              </div>
-            </div>
-          </div>
+          <PageHeader
+            back
+            title="Chi tiết đơn"
+            description={
+              <span title={order.id}>
+                Mã đơn <span className="font-mono uppercase">#{order.id.slice(0, 8)}</span>
+              </span>
+            }
+          />
           <div className="flex items-center gap-3">
             <Badge className={cn("px-3 py-1 md:px-4 md:py-2 text-[10px] md:text-sm font-bold rounded-full border shadow-sm", status.color)}>
               <StatusIcon className="h-3 w-3 md:h-4 md:w-4 mr-1.5 md:mr-2" />
@@ -290,7 +286,7 @@ export default function ConsumerOrderDetailPage() {
                     href={`/shop/${order.shop.id}`}
                     className={cn(
                       buttonVariants({ variant: "secondary", size: "sm" }),
-                      "rounded-full gap-1.5 md:gap-2 font-semibold text-[10px] md:text-xs h-8 md:h-9 px-3 md:px-4 shrink-0"
+                      "rounded-lg gap-1.5 md:gap-2 font-semibold text-xs md:text-xs h-8 md:h-9 px-3 md:px-4 shrink-0"
                     )}
                   >
                     Gian hàng
@@ -355,7 +351,7 @@ export default function ConsumerOrderDetailPage() {
                     {!payosLinkExpiredByClock ? (
                       <Button
                         type="button"
-                        className="w-full sm:w-auto rounded-full font-bold gap-2"
+                        className="w-full sm:w-auto rounded-lg font-semibold gap-2"
                         disabled={
                           resumePayosMutation.isPending || renewPayosMutation.isPending
                         }
@@ -377,7 +373,7 @@ export default function ConsumerOrderDetailPage() {
                       <Button
                         type="button"
                         variant="secondary"
-                        className="w-full sm:w-auto rounded-full font-bold gap-2"
+                        className="w-full sm:w-auto rounded-lg font-semibold gap-2"
                         disabled={
                           renewPayosMutation.isPending || resumePayosMutation.isPending
                         }
@@ -547,7 +543,7 @@ export default function ConsumerOrderDetailPage() {
                             <Button
                               size="sm"
                               variant="secondary"
-                              className="gap-2 h-8 md:h-10 px-4 md:px-6 rounded-full bg-primary/10 text-primary border-none hover:bg-primary/20 font-bold text-[10px] md:text-xs"
+                              className="gap-2 h-8 md:h-10 px-4 md:px-6 rounded-lg bg-primary/10 text-primary border-none hover:bg-primary/20 font-semibold text-xs md:text-xs"
                               onClick={() => {
                                 setReviewTarget({ order, item });
                                 setReviewOpen(true);
@@ -596,7 +592,7 @@ export default function ConsumerOrderDetailPage() {
               <Button
                 variant="ghost"
                 size="lg"
-                className="rounded-full px-6 md:px-8 h-12 md:h-14 font-bold text-rose-500 hover:text-rose-600 hover:bg-rose-50 transition-all border-none text-xs md:text-base"
+                className="rounded-lg px-6 md:px-8 h-12 md:h-14 font-semibold text-rose-500 hover:text-rose-600 hover:bg-rose-50 transition-all border-none text-xs md:text-base"
                 disabled={cancelMutation.isPending}
                 onClick={() => cancelMutation.mutate()}
               >
@@ -607,7 +603,7 @@ export default function ConsumerOrderDetailPage() {
               href="/consumer/orders"
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
-                "rounded-full px-6 md:px-8 h-12 md:h-14 font-bold border-2 hover:bg-muted transition-all shadow-sm text-xs md:text-base"
+                "rounded-lg px-6 md:px-8 h-12 md:h-14 font-semibold border-2 hover:bg-muted transition-all shadow-sm text-xs md:text-base"
               )}
             >
               Quay lại danh sách

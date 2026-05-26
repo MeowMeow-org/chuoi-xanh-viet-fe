@@ -1,7 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { Loader2, ShoppingCart, UserPlus, Users } from "lucide-react";
+import { ShoppingCart, UserPlus, Users } from "lucide-react";
+
+import { ErrorState } from "@/components/shared/ErrorState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { StatCardsSkeleton } from "@/components/shared/Skeletons";
 
 import { useAdminDashboardSummaryQuery } from "@/hooks/useAdmin";
 import {
@@ -19,20 +23,15 @@ const ORDER_STATUS_LABEL: Record<string, string> = {
 };
 
 export default function AdminPage() {
-  const { data, isLoading, isError } = useAdminDashboardSummaryQuery();
+  const { data, isLoading, isError, refetch } = useAdminDashboardSummaryQuery();
 
   return (
-    <main className="bg-[hsl(120,20%,98%)] px-4 py-6 text-[hsl(150,10%,15%)] sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl space-y-6">
-        <header className="rounded-2xl border border-[hsl(142,15%,88%)] bg-white p-6 shadow-sm">
-          <p className="text-sm font-semibold uppercase tracking-wide text-[hsl(142,50%,35%)]">
-            Không gian quản trị
-          </p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight">Tổng quan</h1>
-          <p className="mt-3 text-sm text-[hsl(150,5%,45%)]">
-            Số liệu cập nhật từ hệ thống: người dùng, đơn hàng và hoạt động vận hành.
-          </p>
-          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+        <PageHeader
+          title="Tổng quan"
+          description="Số liệu cập nhật từ hệ thống: người dùng, đơn hàng và hoạt động vận hành."
+        />
+        <p className="-mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
             <Link
               href="/admin/users"
               className="font-medium text-[hsl(142,71%,38%)] underline-offset-2 hover:underline"
@@ -51,22 +50,17 @@ export default function AdminPage() {
             >
               Audit logs
             </Link>
-          </p>
-        </header>
+        </p>
 
         {isLoading && (
-          <div className="flex justify-center py-16">
-            <Loader2 className="h-10 w-10 animate-spin text-[hsl(142,71%,40%)]" />
-          </div>
+          <StatCardsSkeleton count={3} className="lg:grid-cols-3 xl:grid-cols-3" label="Đang tải số liệu tổng quan" />
         )}
 
         {isError && (
-          <div
-            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
-            role="alert"
-          >
-            Không tải được dữ liệu tổng quan. Vui lòng thử lại sau.
-          </div>
+          <ErrorState
+            message="Không tải được dữ liệu tổng quan."
+            onRetry={() => void refetch()}
+          />
         )}
 
         {data && !isLoading && (
@@ -159,7 +153,6 @@ export default function AdminPage() {
             Về trang chủ
           </Link>
         </div>
-      </div>
-    </main>
+    </div>
   );
 }

@@ -12,6 +12,7 @@ import {
   readOnboardingFlag,
   writeOnboardingFlag,
 } from "@/lib/onboarding/farmerKeys";
+import { TOUR_THEME } from "@/components/onboarding/tourTheme";
 
 function query(id: string): HTMLElement | null {
   if (typeof document === "undefined") return null;
@@ -105,7 +106,7 @@ export default function FarmerShellOnboarding() {
   }, [mdUp]);
 
   return (
-    <ConfigProvider locale={viVN}>
+    <ConfigProvider locale={viVN} theme={TOUR_THEME}>
       <Tour
         open={open}
         onClose={finish}

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowLeft,
   Camera,
   Loader2,
   Plus,
@@ -26,6 +25,8 @@ import {
   useSuggestShopMutation,
 } from "@/hooks/useFarmerShop";
 import { uploadService } from "@/services/upload/uploadService";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { ListSkeleton } from "@/components/shared/Skeletons";
 
 export default function FarmerNewShopPage() {
   const router = useRouter();
@@ -133,32 +134,15 @@ export default function FarmerNewShopPage() {
   const nameCount = shopName.length;
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-4 pb-24 sm:px-6 md:pb-10 lg:px-8">
-      <div className="mb-5 flex items-start gap-3">
-        <Link
-          href="/farmer/marketplace"
-          aria-label="Quay lại"
-          className="-ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </Link>
-        <div className="min-w-0 flex-1 pt-0.5">
-          <h1 className="text-2xl font-bold tracking-tight">
-            Mở gian hàng mới
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Mỗi nông trại có 1 gian hàng riêng để giữ rõ nguồn gốc và câu chuyện
-            thương hiệu.
-          </p>
-        </div>
-      </div>
+    <div className="mx-auto w-full max-w-6xl space-y-5 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+      <PageHeader
+        back="/farmer/marketplace"
+        backLabel="Quay lại danh sách gian hàng"
+        title="Mở gian hàng mới"
+        description="Mỗi nông trại có 1 gian hàng riêng để giữ rõ nguồn gốc và câu chuyện thương hiệu."
+      />
 
-      {loading && (
-        <div className="flex justify-center py-12 text-sm text-muted-foreground">
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          Đang tải…
-        </div>
-      )}
+      {loading && <ListSkeleton rows={3} avatar label="Đang tải" />}
 
       {!loading && farms.length === 0 && (
         <Card>
@@ -212,7 +196,7 @@ export default function FarmerNewShopPage() {
                 onChange={(e) => setAvatarFile(e.target.files?.[0] ?? null)}
               />
               <div className="mt-3 min-w-0 flex-1 sm:mt-0">
-                <p className="text-xs font-medium uppercase tracking-wide text-primary">
+                <p className="text-sm font-medium text-primary">
                   Gian hàng mới
                 </p>
                 <p className="mt-1 truncate text-lg font-semibold">
@@ -273,7 +257,7 @@ export default function FarmerNewShopPage() {
                 maxLength={180}
                 className="h-10"
               />
-              <p className="text-right text-[11px] text-muted-foreground">
+              <p className="text-right text-xs text-muted-foreground">
                 {nameCount}/180
               </p>
             </div>
@@ -291,7 +275,7 @@ export default function FarmerNewShopPage() {
                 placeholder="Giới thiệu ngắn về nguồn gốc, cách canh tác, câu chuyện thương hiệu…"
                 className="resize-y"
               />
-              <p className="text-right text-[11px] text-muted-foreground">
+              <p className="text-right text-xs text-muted-foreground">
                 {descCount}/250
               </p>
             </div>
@@ -356,7 +340,7 @@ function AvatarUploader({
         ) : (
           <div className="flex flex-col items-center gap-1 text-muted-foreground">
             <Camera className="h-6 w-6" />
-            <span className="text-[10px] font-medium">Thêm ảnh</span>
+            <span className="text-xs font-medium">Thêm ảnh</span>
           </div>
         )}
       </button>

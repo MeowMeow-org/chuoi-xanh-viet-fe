@@ -1,9 +1,9 @@
 "use client";
 
+import { BackLink } from "@/components/shared/BackLink";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
   Building2,
   Calendar,
   ChevronRight,
@@ -183,14 +183,8 @@ function FarmSeasonsPageContent({ farmId }: { farmId: string }) {
   );
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-      <Link
-        href="/farmer/farms"
-        className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Quay lại danh sách nông trại
-      </Link>
+    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <BackLink href="/farmer/farms">Quay lại danh sách nông trại</BackLink>
 
       <div
         id="onboarding-farm-hub-summary"
@@ -198,7 +192,7 @@ function FarmSeasonsPageContent({ farmId }: { farmId: string }) {
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 flex-1">
-            <h1 className="text-xl font-bold">{farm?.name ?? "Nông trại"}</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">{farm?.name ?? "Nông trại"}</h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {[farm?.ward, farm?.district, farm?.province]
                 .filter(Boolean)
@@ -352,7 +346,7 @@ function FarmSeasonsPageContent({ farmId }: { farmId: string }) {
                       </Badge>
                       <Badge
                         variant="outline"
-                        className="text-[10px]"
+                        className="text-xs"
                         title="Ai chịu trách nhiệm xét duyệt hồ sơ này (chưa phải trạng thái đã duyệt)"
                       >
                         {`HTX phụ trách: ${c.reviewer_cooperative?.full_name ?? "Chưa gán"}${

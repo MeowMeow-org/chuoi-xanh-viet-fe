@@ -4,9 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { use, useMemo } from "react";
 import {
-  ArrowLeft,
   ExternalLink,
-  Loader2,
   Package,
   Plus,
   Star,
@@ -24,6 +22,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useMyShopsQuery, useShopProductsQuery } from "@/hooks/useFarmerShop";
 import type { PublicProduct } from "@/services/shop";
 import { cn } from "@/lib/utils";
+import { BackLink } from "@/components/shared/BackLink";
+import { BlockSkeleton, ListSkeleton } from "@/components/shared/Skeletons";
 
 type ShopTab = "manage" | "orders" | "reviews";
 
@@ -70,22 +70,13 @@ export default function FarmerShopDetailPage({
   const products: PublicProduct[] = productsPage?.items ?? [];
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-4 pb-24 sm:px-6 md:pb-8 lg:px-8">
-      <div className="flex items-center gap-2">
-        <Link
-          href="/farmer/marketplace"
-          aria-label="Danh sách gian hàng"
-          className="-ml-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </Link>
-        <span className="text-sm text-muted-foreground">Gian hàng</span>
-      </div>
+    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <BackLink href="/farmer/marketplace">Gian hàng của tôi</BackLink>
 
       {loading && (
-        <div className="flex justify-center py-12 text-sm text-muted-foreground">
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          Đang tải…
+        <div className="space-y-4">
+          <ListSkeleton rows={1} avatar label="Đang tải gian hàng" />
+          <BlockSkeleton />
         </div>
       )}
 
@@ -123,7 +114,7 @@ export default function FarmerShopDetailPage({
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h1 className="truncate text-xl font-bold">
+                    <h1 className="truncate text-2xl font-bold tracking-tight text-foreground">
                       {shop.farms?.name ?? shop.name}
                     </h1>
                     <p className="truncate text-xs text-muted-foreground">
@@ -312,7 +303,7 @@ export default function FarmerShopDetailPage({
                           </p>
                           <Badge
                             variant="secondary"
-                            className="mt-2 gap-1 text-[10px]"
+                            className="mt-2 gap-1 text-xs"
                           >
                             <span>
                               {p.saleUnit?.shortCode ??

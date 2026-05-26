@@ -1,10 +1,13 @@
 "use client";
 
+import { ListSkeleton } from "@/components/shared/Skeletons";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { BackLink } from "@/components/shared/BackLink";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Building2, Loader2, Search } from "lucide-react";
+import { Building2, Search } from "lucide-react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -83,8 +86,8 @@ export default function JoinCooperativeListPage() {
 
   if (farmsLoading || !farm) {
     return (
-      <div className="flex min-h-[40vh] items-center justify-center px-4">
-        <Loader2 className="h-8 w-8 animate-spin text-[hsl(142,71%,45%)]" />
+      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+        <ListSkeleton rows={3} avatar label="Đang tải" />
       </div>
     );
   }
@@ -94,24 +97,18 @@ export default function JoinCooperativeListPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-lg space-y-4 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
-      <Link
-        href={`/farmer/farms/${farmId}/seasons`}
-        className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Quay lại mùa vụ
-      </Link>
+    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+      <BackLink href={`/farmer/farms/${farmId}/seasons`}>Quay lại mùa vụ</BackLink>
 
-      <div>
-        <h1 className="text-xl font-bold text-[hsl(150,16%,12%)]">
-          Chọn hợp tác xã
-        </h1>
-        <p className="mt-1 text-sm text-[hsl(150,8%,40%)]">
-          Nông trại <strong>{farm.name}</strong> — chọn HTX và bấm đăng ký để
-          xác nhận thông tin và gửi đơn.
-        </p>
-      </div>
+      <PageHeader
+        title="Chọn hợp tác xã"
+        description={
+          <>
+            Nông trại <strong>{farm.name}</strong> — chọn HTX và bấm đăng ký để
+            xác nhận thông tin và gửi đơn.
+          </>
+        }
+      />
 
       <div className="relative">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />

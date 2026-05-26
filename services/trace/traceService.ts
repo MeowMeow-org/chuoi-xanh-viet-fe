@@ -9,6 +9,7 @@ export const traceService = {
   resolve: async (code: string): Promise<TraceResolveResult> => {
     return axiosInstance.get<TraceResolveResult, TraceResolveResult>(
       `/trace/resolve/${encodeURIComponent(code)}`,
+      { skipErrorToast: true },
     );
   },
 
@@ -16,6 +17,7 @@ export const traceService = {
   resolvePublic: async (code: string): Promise<TraceResolveResult> => {
     return axiosInstance.get<TraceResolveResult, TraceResolveResult>(
       `/trace/public/resolve/${encodeURIComponent(code)}`,
+      { skipErrorToast: true },
     );
   },
 

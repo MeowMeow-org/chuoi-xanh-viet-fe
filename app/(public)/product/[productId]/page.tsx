@@ -257,7 +257,7 @@ export default function PublicProductPage() {
           </div>
           <p className="text-muted-foreground font-medium">Sản phẩm không còn hoặc đã gỡ bỏ.</p>
           <Link href="/marketplace">
-            <Button variant="outline" className="rounded-full px-8 h-12 font-bold">
+            <Button variant="outline" className="rounded-lg px-8 h-12 font-semibold">
               Trở về chợ
             </Button>
           </Link>
@@ -435,7 +435,7 @@ export default function PublicProductPage() {
                   ))}
                 </div>
                 {/* Scaled down font size */}
-                <h1 className="text-2xl lg:text-3xl font-black tracking-tight text-foreground/90 leading-tight">
+                <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-foreground leading-tight">
                   {product.name}
                 </h1>
                 <div className="flex items-center gap-6">
@@ -569,7 +569,7 @@ export default function PublicProductPage() {
                   <Button
                     variant="outline"
                     size="lg"
-                    className="h-14 rounded-full border-primary/30 text-primary hover:bg-primary/[0.03] font-black uppercase tracking-widest text-[10px] gap-2.5 group"
+                    className="h-14 rounded-lg border-primary/30 text-primary hover:bg-primary/[0.03] font-semibold text-sm gap-2.5 group"
                     onClick={addToCart}
                     disabled={outOfStock}
                   >
@@ -578,7 +578,7 @@ export default function PublicProductPage() {
                   </Button>
                   <Button
                     size="lg"
-                    className="h-14 rounded-full font-black uppercase tracking-[0.2em] text-[10px] gap-2.5 shadow-lg shadow-primary/20 hover:scale-[1.01] active:scale-[0.98] transition-all"
+                    className="h-14 rounded-lg font-semibold text-sm gap-2.5 shadow-lg shadow-primary/20 hover:scale-[1.01] active:scale-[0.98] transition-all"
                     onClick={buyNow}
                     disabled={outOfStock}
                   >
@@ -642,14 +642,14 @@ export default function PublicProductPage() {
                 <div className="flex flex-col gap-3">
                   <Button
                     variant="default"
-                    className="h-12 rounded-full font-black uppercase tracking-widest text-[9px] gap-2 shadow-sm"
+                    className="h-12 rounded-lg font-semibold text-sm gap-2 shadow-sm"
                     disabled={!chatPeerId || openChatMutation.isPending}
                     onClick={messageFarmer}
                   >
                     <MessageSquare className="h-3.5 w-3.5" />
                     Nhắn tin trao đổi
                   </Button>
-                  <Link href={`/shop/${product.shop.id}`} className={cn(buttonVariants({ variant: "outline" }), "h-12 rounded-full border-border/60 hover:bg-muted font-black uppercase tracking-widest text-[9px] gap-2")}>
+                  <Link href={`/shop/${product.shop.id}`} className={cn(buttonVariants({ variant: "outline" }), "h-12 rounded-lg border-border/60 hover:bg-muted font-semibold text-sm gap-2")}>
                     <Store className="h-3.5 w-3.5" />
                     Ghé thăm gian hàng
                   </Link>
@@ -755,7 +755,7 @@ export default function PublicProductPage() {
               {quantityStepper}
             </div>
             <Button
-              className="flex-1 h-10 rounded-full font-black uppercase tracking-widest shadow-lg shadow-primary/10 text-[9px] gap-2 active:scale-95 transition-transform"
+              className="flex-1 h-11 rounded-lg font-semibold shadow-lg shadow-primary/10 text-sm gap-2 active:scale-95 transition-transform"
               onClick={buyNow}
               disabled={outOfStock}
             >
