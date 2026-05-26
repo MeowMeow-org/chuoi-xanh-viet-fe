@@ -337,11 +337,11 @@ export default function FarmUpsertForm({
 
         const apiWard = stripPrefix(body.ward ?? "");
         const formWardClean = stripPrefix(wardName);
-        if (apiWard && formWardClean && apiWard !== formWardClean) {
-          toast.warning(
-            "Tọa độ tìm được có vẻ không khớp xã/phường đã chọn. Kiểm tra địa chỉ hoặc thử chỉnh ô số nhà/đường.",
-          );
-        }
+        // if (apiWard && formWardClean && apiWard !== formWardClean) {
+        //   toast.warning(
+        //     "Tọa độ tìm được có vẻ không khớp xã/phường đã chọn. Kiểm tra địa chỉ hoặc thử chỉnh ô số nhà/đường.",
+        //   );
+        // }
       } catch {
         /* Im lặng — endpoint reverse có thể chưa cấu hình. */
       }
@@ -406,11 +406,7 @@ export default function FarmUpsertForm({
           }
         }
 
-        if (
-          lat != null &&
-          lng != null &&
-          isValidFarmGpsPair(lat, lng)
-        ) {
+        if (lat != null && lng != null && isValidFarmGpsPair(lat, lng)) {
           setValue("latitude", String(lat), { shouldValidate: true });
           setValue("longitude", String(lng), { shouldValidate: true });
           lastAutoGeocodeKeyRef.current = q;
@@ -424,7 +420,13 @@ export default function FarmUpsertForm({
     }, 450);
 
     return () => window.clearTimeout(timer);
-  }, [watchedProvince, watchedDistrict, watchedWard, watchedAddressDetail, setValue]);
+  }, [
+    watchedProvince,
+    watchedDistrict,
+    watchedWard,
+    watchedAddressDetail,
+    setValue,
+  ]);
 
   const onSubmit = (values: FarmFormValues) => {
     const payload = valuesToPayload(values);
@@ -513,8 +515,7 @@ export default function FarmUpsertForm({
                 />
               </div>
               <p className="text-xs leading-snug text-[hsl(150,8%,42%)]">
-                (1 ha = 10.000
-                m²).
+                (1 ha = 10.000 m²).
               </p>
             </div>
 
@@ -526,8 +527,9 @@ export default function FarmUpsertForm({
                 requiredLevel="ward"
               />
               <p className="text-xs text-[hsl(150,8%,42%)]">
-                Sau khi chọn đủ tỉnh / quận-huyện / phường-xã và nhập số nhà/đường,
-                hệ thống tự tìm tọa độ (VietMap, sau đó dự phòng geocode khác nếu cần).
+                Sau khi chọn đủ tỉnh / quận-huyện / phường-xã và nhập số
+                nhà/đường, hệ thống tự tìm tọa độ (VietMap, sau đó dự phòng
+                geocode khác nếu cần).
               </p>
             </div>
 
@@ -554,8 +556,8 @@ export default function FarmUpsertForm({
             <input type="hidden" {...register("longitude")} />
             {(errors.latitude || errors.longitude) && (
               <p className="text-sm text-red-600">
-                Cần tọa độ hợp lệ. Chọn đủ tỉnh / quận-huyện / phường-xã và nhập địa chỉ;
-                nếu vẫn thiếu, kiểm tra mạng hoặc cấu hình geocode.
+                Cần tọa độ hợp lệ. Chọn đủ tỉnh / quận-huyện / phường-xã và nhập
+                địa chỉ; nếu vẫn thiếu, kiểm tra mạng hoặc cấu hình geocode.
               </p>
             )}
 
@@ -565,9 +567,7 @@ export default function FarmUpsertForm({
                 disabled={isPending}
                 className={`${farmButtonClass} w-full sm:w-auto sm:min-w-48`}
               >
-                {isPending && (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                )}
+                {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 {isPending ? pendingLabel : submitLabel}
               </Button>
             </div>
@@ -577,4 +577,3 @@ export default function FarmUpsertForm({
     </div>
   );
 }
-
