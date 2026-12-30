@@ -14,7 +14,7 @@ export function proxy(request: NextRequest) {
 /**
  * Các path PUBLIC (không cần login) — không đưa vào matcher:
  * - "/" (landing), "/login", "/register"
- * - "/marketplace", "/shop/:id", "/product/:id", "/forum", "/trace", "/trace/:code"
+ * - "/marketplace", "/shop/:id", "/product/:id", "/forum", "/trace", "/trace/:code", "/trends"
  *
  * Các path còn lại dưới đây bắt buộc login. Role check được thực hiện ở từng
  * layout.tsx tương ứng (vd `(protected)/farmer/layout.tsx`).

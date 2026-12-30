@@ -304,7 +304,7 @@ export default function PublicShopPage() {
                       <ProductRatingBadge
                         averageRating={product.averageRating}
                         reviewCount={product.reviewCount}
-                        size="xs"
+                        size="sm"
                       />
                       <p className="text-primary font-bold text-sm">
                         {formatPrice(product.price)}đ
@@ -313,7 +313,7 @@ export default function PublicShopPage() {
                         </span>
                       </p>
                       {(product.saleUnit || product.stockQty != null) && (
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                           {product.saleUnit && (
                             <span className="font-medium text-foreground/80">
                               {product.saleUnit.shortCode ?? product.saleUnit.code}

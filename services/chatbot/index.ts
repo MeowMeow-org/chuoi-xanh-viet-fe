@@ -5,4 +5,6 @@ export {
   type ChatbotMarketResult,
   type ChatbotDiagnoseResult,
   type ConversationTurn,
+  type GuestChatStatus,
+  type GuestChatResult,
 } from "./chatbotService";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
@@ -26,8 +26,10 @@ import {
   ShieldCheck,
   Inbox,
   CircleUser,
+  TrendingUp,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { GuestChatPanel } from "@/components/chatbot/GuestChatPanel";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { NotificationsPopover } from "@/components/notifications/NotificationsPopover";
 import { useLogoutMutation } from "@/hooks/useAuth";
 import { useChatUnreadBadge } from "@/hooks/useChatUnread";
@@ -35,6 +37,9 @@ import { useNotificationUnreadCount } from "@/hooks/useNotifications";
 import { useAuthStore } from "@/store/useAuthStore";
 import { selectCartCount, useCartStore } from "@/store/useCartStore";
 import { cn } from "@/lib/utils";
+
+/** Đặt NEXT_PUBLIC_AI_ENABLED=0 lúc build để ẩn các mục cần AI (Hỏi AI, Xu hướng) khi AI chưa sẵn sàng. */
+const AI_ENABLED = process.env.NEXT_PUBLIC_AI_ENABLED !== "0";
 
 type NavItem = {
   to: string;
@@ -48,6 +53,9 @@ const navItems: NavItem[] = [
   { to: "/", label: "Trang chủ", icon: Home, publicHome: true },
   { to: "/marketplace", label: "Chợ", icon: Store },
   { to: "/forum", label: "Diễn đàn", icon: Users },
+  ...(AI_ENABLED
+    ? [{ to: "/trends", label: "Xu hướng", icon: TrendingUp }]
+    : []),
 ];
 
 type MobileNavItem = {
@@ -139,6 +147,8 @@ export default function ConsumerLayout({
   children: React.ReactNode;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
+  const closeAi = useCallback(() => setAiOpen(false), []);
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -256,8 +266,10 @@ export default function ConsumerLayout({
                   <Link
                     key={item.to}
                     href={to}
+                    aria-label={item.label}
+                    title={item.label}
                     className={cn(
-                      "flex min-w-28 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm leading-none transition-colors",
+                      "flex items-center xl:min-w-28 justify-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm leading-none transition-colors",
                       active
                         ? "bg-[hsl(142,71%,45%)]/18 font-semibold shadow-[inset_0_0_0_1px_hsl(142,50%,80%)]"
                         : "font-medium text-[hsl(150,6%,38%)] hover:bg-[hsl(120,10%,92%)] hover:text-[hsl(150,10%,18%)]",
@@ -269,7 +281,12 @@ export default function ConsumerLayout({
                         active && "text-[hsl(142,71%,34%)]",
                       )}
                     />
-                    <span className={active ? "text-[hsl(142,71%,34%)]" : ""}>
+                    <span
+                      className={cn(
+                        "hidden lg:inline",
+                        active && "text-[hsl(142,71%,34%)]",
+                      )}
+                    >
                       {item.label}
                     </span>
                   </Link>
@@ -280,7 +297,7 @@ export default function ConsumerLayout({
           <div className="flex items-center gap-1">
             <Link
               href="/trace"
-              className="hidden sm:inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-primary/40 bg-primary/5 px-3 text-sm font-semibold text-primary transition hover:bg-primary/10"
+              className="hidden xl:inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-primary/40 bg-primary/5 px-3 text-sm font-semibold text-primary transition hover:bg-primary/10"
               title="Tra cứu nguồn gốc bằng mã lô (CXV-xxx)"
             >
               <QrCode className="h-4 w-4" />
@@ -288,12 +305,25 @@ export default function ConsumerLayout({
             </Link>
             <Link
               href="/trace"
-              className="inline-flex sm:hidden h-9 w-9 items-center justify-center rounded-lg border border-primary/40 bg-primary/5 text-primary transition hover:bg-primary/10"
+              className="inline-flex xl:hidden h-9 w-9 items-center justify-center rounded-lg border border-primary/40 bg-primary/5 text-primary transition hover:bg-primary/10"
               title="Tra cứu nguồn gốc"
               aria-label="Tra cứu nguồn gốc"
             >
               <QrCode className="h-4 w-4" />
             </Link>
+            {AI_ENABLED && isGuest && (
+              <button
+                type="button"
+                onClick={() => setAiOpen((open) => !open)}
+                aria-expanded={aiOpen}
+                aria-label="Hỏi AI"
+                title="Hỏi thử trợ lý AI, không cần đăng nhập"
+                className="ml-1 hidden h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 text-sm font-semibold text-foreground transition hover:bg-accent md:inline-flex"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span className="hidden lg:inline">Hỏi AI</span>
+              </button>
+            )}
             <div className="hidden md:flex items-center gap-1">
               {isConsumer && (
                 <>
@@ -358,13 +388,13 @@ export default function ConsumerLayout({
                 <div className="ml-2 flex items-center gap-2">
                   <Link
                     href={withNext("/login")}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm font-semibold text-foreground hover:bg-accent"
+                    className={cn(buttonVariants({ variant: "outline", size: "lg" }), "bg-white")}
                   >
                     <LogIn className="h-4 w-4" /> Đăng nhập
                   </Link>
                   <Link
                     href="/register"
-                    className="inline-flex h-9 items-center rounded-lg bg-[hsl(142,71%,45%)] px-3 text-sm font-semibold text-white! transition hover:bg-[hsl(142,71%,40%)]"
+                    className={cn(buttonVariants({ size: "lg" }), "text-white!")}
                   >
                     Đăng ký
                   </Link>
@@ -613,6 +643,18 @@ export default function ConsumerLayout({
         )}
       >
         <div className="flex w-full justify-around overflow-x-auto py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {/* Topbar điện thoại đã kín chỗ nên nút hỏi AI của khách nằm ở thanh dưới. */}
+          {AI_ENABLED && isGuest && (
+            <button
+              type="button"
+              onClick={() => setAiOpen(true)}
+              aria-expanded={aiOpen}
+              className="order-1 flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-xs font-medium leading-tight text-muted-foreground transition-colors hover:bg-[hsl(120,12%,96%)]"
+            >
+              <MessageCircle className="h-5 w-5 shrink-0" />
+              Hỏi AI
+            </button>
+          )}
           {mobileNav.map((item) => {
             const active = isActive(item.to);
             const Icon = item.icon;
@@ -632,6 +674,7 @@ export default function ConsumerLayout({
                   }
                 }}
                 className={cn(
+                  item.to === "/login" && "order-2",
                   "relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-xs leading-tight transition-colors",
                   active
                     ? "bg-[hsl(142,71%,45%)]/18 text-[hsl(142,71%,30%)] shadow-[inset_0_0_0_1px_hsl(142,50%,80%)]"
@@ -664,6 +707,10 @@ export default function ConsumerLayout({
           })}
         </div>
       </nav>
+
+      {isGuest && aiOpen && (
+        <GuestChatPanel onClose={closeAi} loginHref={withNext("/login")} />
+      )}
     </div>
   );
 }

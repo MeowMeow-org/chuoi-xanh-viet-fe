@@ -206,7 +206,7 @@ export default function ConsumerOrdersPage() {
                                 <h4 className="font-bold text-sm md:text-lg leading-tight line-clamp-1">
                                   {order.shop?.name ?? "Gian hàng"}
                                 </h4>
-                                <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground mt-0.5">
+                                <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-0.5">
                                   <Calendar className="h-2.5 w-2.5" />
                                   {new Date(order.createdAt).toLocaleDateString("vi-VN")}
                                   <span className="hidden sm:inline">{new Date(order.createdAt).toLocaleTimeString("vi-VN")}</span>
@@ -215,7 +215,7 @@ export default function ConsumerOrdersPage() {
                             </div>
 
                             <div className="flex flex-col items-end gap-1.5 text-right shrink-0">
-                              <Badge className={cn("px-2 py-0.5 md:px-3 md:py-1 text-[9px] md:text-xs font-semibold rounded-full", status.color)}>
+                              <Badge className={cn("px-2 py-0.5 md:px-3 md:py-1 text-xs font-semibold rounded-full", status.color)}>
                                 <StatusIcon className="h-2.5 w-2.5 md:h-3 md:w-3 mr-1 md:mr-1.5" />
                                 {status.label}
                               </Badge>
@@ -248,7 +248,7 @@ export default function ConsumerOrdersPage() {
                               <div className="flex-1 min-w-0 flex flex-col justify-between py-0.5">
                                 <div>
                                   <h5 className="font-semibold text-xs md:text-sm line-clamp-1">{item.product.name}</h5>
-                                  <p className="text-[10px] md:text-xs text-muted-foreground mt-0.5">
+                                  <p className="text-xs text-muted-foreground mt-0.5">
                                     Số lượng: <span className="font-medium text-foreground">{formatNumber(item.qty)}</span>
                                   </p>
                                 </div>
@@ -266,7 +266,7 @@ export default function ConsumerOrdersPage() {
                                           <Button
                                             size="sm"
                                             variant="ghost"
-                                            className="h-6 px-1.5 md:h-7 md:px-2 text-xs md:text-xs hover:bg-primary/5 hover:text-primary"
+                                            className="h-6 px-1.5 md:h-7 md:px-2 text-xs hover:bg-primary/5 hover:text-primary"
                                             onClick={() => {
                                               setReviewTarget({ order, item });
                                               setReviewOpen(true);
@@ -279,7 +279,7 @@ export default function ConsumerOrdersPage() {
                                         <Button
                                           size="sm"
                                           variant="secondary"
-                                          className="h-6 gap-1 md:h-7 text-xs md:text-xs font-medium bg-primary/10 text-primary hover:bg-primary/20 border-none rounded-lg"
+                                          className="h-6 gap-1 md:h-7 text-xs font-medium bg-primary/10 text-primary hover:bg-primary/20 border-none rounded-lg"
                                           onClick={() => {
                                             setReviewTarget({ order, item });
                                             setReviewOpen(true);
@@ -310,7 +310,7 @@ export default function ConsumerOrdersPage() {
                               <span>
                                 {paymentLabel[order.paymentMethod] ?? order.paymentMethod}
                                 <span className={cn(
-                                  "ml-2 px-1.5 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-tight",
+                                  "ml-2 px-1.5 py-0.5 rounded-sm text-xs font-bold",
                                   order.paymentStatus === 'paid' ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30" : "bg-amber-100 text-amber-700 dark:bg-amber-900/30"
                                 )}>
                                   {paymentStatusLabel[order.paymentStatus] ?? order.paymentStatus}
@@ -321,12 +321,12 @@ export default function ConsumerOrdersPage() {
 
                           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                             <div className="space-y-1">
-                              <span className="text-[10px] md:text-xs text-muted-foreground">Tổng thanh toán</span>
+                              <span className="text-xs text-muted-foreground">Tổng thanh toán</span>
                               <div className="flex flex-wrap items-baseline gap-1 md:gap-1.5">
-                                <span className="text-xl md:text-2xl font-black text-primary leading-none">
+                                <span className="text-xl md:text-2xl font-semibold text-primary leading-none">
                                   {total.toLocaleString("vi-VN")}đ
                                 </span>
-                                <span className="text-[9px] md:text-[10px] text-muted-foreground italic whitespace-nowrap">
+                                <span className="text-xs text-muted-foreground italic whitespace-nowrap">
                                   (Phí: {SHIPPING_FEE.toLocaleString("vi-VN")}đ)
                                 </span>
                               </div>
@@ -337,7 +337,7 @@ export default function ConsumerOrdersPage() {
                                 <Button
                                   size="sm"
                                   variant="ghost"
-                                  className="h-8 md:h-10 px-3 md:px-4 text-xs md:text-xs font-semibold text-rose-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg"
+                                  className="h-8 md:h-10 px-3 md:px-4 text-xs font-semibold text-rose-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg"
                                   disabled={cancelMutation.isPending}
                                   onClick={() => cancelMutation.mutate(order.id)}
                                 >

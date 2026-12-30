@@ -349,7 +349,7 @@ export default function ConsumerCheckoutPage() {
                     <div className="p-1.5 bg-primary/5 rounded-lg border border-primary/10">
                       <MapPin className="h-3.5 w-3.5 md:h-4 md:w-4 text-primary" />
                     </div>
-                    <h2 className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em]">
+                    <h2 className="text-xs font-semibold">
                       Thông tin nhận hàng
                     </h2>
                   </div>
@@ -359,7 +359,7 @@ export default function ConsumerCheckoutPage() {
                         <div className="space-y-2.5">
                           <Label
                             htmlFor="name"
-                            className="text-[11px] font-black uppercase tracking-wider pl-1"
+                            className="text-xs font-semibold pl-1"
                           >
                             Người nhận hàng
                           </Label>
@@ -377,7 +377,7 @@ export default function ConsumerCheckoutPage() {
                         <div className="space-y-2.5">
                           <Label
                             htmlFor="phone"
-                            className="text-[11px] font-black uppercase tracking-wider pl-1"
+                            className="text-xs font-semibold pl-1"
                           >
                             Số điện thoại
                           </Label>
@@ -394,7 +394,7 @@ export default function ConsumerCheckoutPage() {
                         </div>
                       </div>
                       <div className="space-y-2.5">
-                        <Label className="text-[11px] font-black uppercase tracking-wider pl-1">
+                        <Label className="text-xs font-semibold pl-1">
                           Địa chỉ giao hàng
                         </Label>
                         <AddressPicker
@@ -411,7 +411,7 @@ export default function ConsumerCheckoutPage() {
                           onChange={(e) => setAddressDetail(e.target.value)}
                         />
                         {composedShippingAddress && (
-                          <p className="text-[11px] text-muted-foreground italic pl-1">
+                          <p className="text-xs text-muted-foreground italic pl-1">
                             Địa chỉ hiển thị: {composedShippingAddress}
                           </p>
                         )}
@@ -419,7 +419,7 @@ export default function ConsumerCheckoutPage() {
                       <div className="space-y-2.5 pt-2">
                         <Label
                           htmlFor="note"
-                          className="text-[11px] font-black uppercase tracking-wider pl-1"
+                          className="text-xs font-semibold pl-1"
                         >
                           Ghi chú (tùy chọn)
                         </Label>
@@ -444,7 +444,7 @@ export default function ConsumerCheckoutPage() {
                     <div className="p-1.5 bg-primary/5 rounded-lg border border-primary/10">
                       <CreditCard className="h-3.5 w-3.5 md:h-4 md:w-4 text-primary" />
                     </div>
-                    <h2 className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em]">
+                    <h2 className="text-xs font-semibold">
                       Phương thức thanh toán
                     </h2>
                   </div>
@@ -475,14 +475,14 @@ export default function ConsumerCheckoutPage() {
                         <div className="flex-1 space-y-0.5">
                           <p
                             className={cn(
-                              "text-base font-extrabold tracking-tight",
+                              "text-base font-semibold tracking-tight",
                               payment === m.id ? "text-primary" : "text-foreground/80"
                             )}
                           >
                             {m.label}
                           </p>
                           {m.hint && (
-                            <p className="text-[11px] text-muted-foreground/80 font-medium italic">
+                            <p className="text-xs text-muted-foreground/80 font-medium italic">
                               {m.hint}
                             </p>
                           )}
@@ -521,7 +521,7 @@ export default function ConsumerCheckoutPage() {
                     <div className="p-1.5 bg-primary/5 rounded-lg border border-primary/10">
                       <ShoppingBag className="h-3.5 w-3.5 md:h-4 md:w-4 text-primary" />
                     </div>
-                    <h2 className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em]">
+                    <h2 className="text-xs font-semibold">
                       Tóm tắt đơn hàng
                     </h2>
                   </div>
@@ -534,11 +534,11 @@ export default function ConsumerCheckoutPage() {
                               <div className="flex items-center justify-between pb-2.5 md:pb-3 border-b border-border/40">
                                 <div className="flex items-center gap-2">
                                   <Store className="h-3 w-3 md:h-3.5 md:w-3.5 text-primary opacity-60" />
-                                  <span className="font-extrabold text-[10px] md:text-xs uppercase tracking-widest">
+                                  <span className="font-semibold text-xs">
                                     {group.shopName}
                                   </span>
                                 </div>
-                                <span className="text-[8px] md:text-[9px] font-black italic text-muted-foreground bg-muted p-1 px-1.5 md:px-2 rounded-md">
+                                <span className="text-xs font-semibold italic text-muted-foreground bg-muted p-1 px-1.5 md:px-2 rounded-md">
                                   {group.items.length} SẢN PHẨM
                                 </span>
                               </div>
@@ -563,10 +563,10 @@ export default function ConsumerCheckoutPage() {
                                         {item.productName}
                                       </p>
                                       <div className="flex justify-between items-center mt-0.5">
-                                        <p className="text-[9px] md:text-[10px] text-muted-foreground font-bold">
+                                        <p className="text-xs text-muted-foreground font-bold">
                                           SL: {item.quantity}
                                         </p>
-                                        <p className="font-extrabold text-xs md:text-sm text-foreground/80">
+                                        <p className="font-semibold text-xs md:text-sm text-foreground/80">
                                           {(item.price * item.quantity).toLocaleString("vi-VN")} đ
                                         </p>
                                       </div>
@@ -581,13 +581,13 @@ export default function ConsumerCheckoutPage() {
 
                       <div className="bg-primary/[0.04] p-6 md:p-10 space-y-4 md:space-y-5 border-t border-primary/10">
                         <div className="space-y-3">
-                          <div className="flex justify-between text-[10px] md:text-xs text-muted-foreground font-black uppercase opacity-60">
+                          <div className="flex justify-between text-xs text-muted-foreground font-semibold opacity-60">
                             <span>Giá trị hàng hóa</span>
                             <span className="text-foreground/70">
                               {subtotal.toLocaleString("vi-VN")} đ
                             </span>
                           </div>
-                          <div className="flex justify-between text-[10px] md:text-xs text-muted-foreground font-black uppercase opacity-60">
+                          <div className="flex justify-between text-xs text-muted-foreground font-semibold opacity-60">
                             <span>Vận chuyển ({groups.length} kiện)</span>
                             <span className="text-foreground/70">
                               {shippingFee.toLocaleString("vi-VN")} đ
@@ -597,10 +597,10 @@ export default function ConsumerCheckoutPage() {
                         <div className="h-px bg-primary/10 my-2" />
                         <div className="space-y-2">
                           <div className="flex justify-between items-end">
-                            <span className="text-xs md:text-sm font-black uppercase text-primary">
+                            <span className="text-xs md:text-sm font-semibold text-primary">
                               Tổng đơn hàng
                             </span>
-                            <span className="text-2xl md:text-4xl font-black text-primary tracking-tighter leading-none">
+                            <span className="text-2xl md:text-4xl font-semibold text-primary tracking-tighter leading-none">
                               {(subtotal + shippingFee).toLocaleString("vi-VN")}
                             </span>
                           </div>
@@ -625,7 +625,7 @@ export default function ConsumerCheckoutPage() {
                             </div>
                           )}
                         </Button>
-                        <p className="text-[10px] font-bold text-center mt-4 uppercase italic">
+                        <p className="text-xs font-bold text-center mt-4 italic">
                           An toàn - Bảo mật - Chất lượng nông sản
                         </p>
                       </div>
@@ -660,7 +660,7 @@ export default function ConsumerCheckoutPage() {
             </div>
 
             <div className="space-y-4">
-              <h1 className="text-4xl font-black tracking-tight">Cảm ơn bạn!</h1>
+              <h1 className="text-4xl font-semibold tracking-tight">Cảm ơn bạn!</h1>
               <p className="text-muted-foreground text-sm max-w-xs mx-auto leading-relaxed italic">
                 Đơn hàng của bạn đã được chuyển đến nhà vườn. Chúc bạn có những phút giây trọn vẹn
                 với nông sản Việt tươi ngon.
@@ -707,7 +707,7 @@ export default function ConsumerCheckoutPage() {
               </div>
             </div>
             <div className="mt-8 text-center space-y-2">
-              <h3 className="text-xl font-black uppercase tracking-widest text-primary">
+              <h3 className="text-xl font-semibold text-primary">
                 Đang kết nối nhà vườn
               </h3>
               <p className="text-muted-foreground text-sm font-medium italic">

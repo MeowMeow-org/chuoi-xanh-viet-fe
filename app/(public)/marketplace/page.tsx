@@ -14,7 +14,6 @@ import {
   MapPin,
   Search,
   SlidersHorizontal,
-  ArrowUpDown,
   ChevronDown,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -51,11 +50,16 @@ function parseVnPriceInput(s: string): number | undefined {
   return Number.isFinite(n) && n >= 0 ? n : undefined;
 }
 
-/** Nút chọn: cùng kiểu với bộ lọc diễn đàn (viền + nền xanh nhạt khi đang chọn). */
-const chipClass = (active: boolean) =>
-  active
-    ? 'border-primary bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary'
-    : 'bg-white';
+const VIEWS = [
+  { value: 'products', label: 'Sản phẩm' },
+  { value: 'shops', label: 'Gian hàng' },
+] as const;
+
+const SORT_OPTIONS: { value: PublicProductSort; label: string }[] = [
+  { value: 'newest', label: 'Mới nhất' },
+  { value: 'price_asc', label: 'Giá thấp đến cao' },
+  { value: 'price_desc', label: 'Giá cao đến thấp' },
+];
 
 export default function MarketplacePage() {
   const [search, setSearch] = useState('');
@@ -161,6 +165,13 @@ export default function MarketplacePage() {
   const isFetching =
     view === 'products' ? productsQuery.isFetching : shopsQuery.isFetching;
 
+  const total =
+    view === 'products'
+      ? productsQuery.data?.meta.total
+      : shopsQuery.data?.meta.total;
+  const hasFilter =
+    location.provinceCode != null || minPriceStr !== '' || maxPriceStr !== '';
+
   const goToPage = (p: number) => {
     setPage(p);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -193,13 +204,12 @@ export default function MarketplacePage() {
   return (
     <ConsumerLayout>
       <div className='container space-y-4 py-6 pb-20 md:pb-8'>
-        <PageHeader
-          title='Chợ nông sản'
-          description='Sản phẩm bán trực tiếp từ nông hộ và hợp tác xã'
-        />
-
-        <div className='flex flex-col gap-3 md:flex-row md:items-center'>
-          <div className='relative flex-1'>
+        <div className='grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:items-center'>
+          <PageHeader
+            title='Chợ nông sản'
+            description='Sản phẩm bán trực tiếp từ nông hộ và hợp tác xã'
+          />
+          <div className='relative'>
             <Search
               className='absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground'
               aria-hidden
@@ -207,8 +217,8 @@ export default function MarketplacePage() {
             <Input
               type='search'
               aria-label='Tìm sản phẩm, gian hàng'
-              placeholder='Tìm sản phẩm, gian hàng...'
-              className='my-0 h-11 rounded-lg bg-white pl-10'
+              placeholder='Tìm sản phẩm, gian hàng'
+              className='my-0 h-11 rounded-lg bg-white pl-10 pr-3 md:text-base'
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
@@ -216,33 +226,68 @@ export default function MarketplacePage() {
               }}
             />
           </div>
-          <div className='flex gap-2' role='group' aria-label='Xem theo'>
-            {(
-              [
-                { value: 'products', label: 'Sản phẩm' },
-                { value: 'shops', label: 'Gian hàng' },
-              ] as const
-            ).map(({ value, label }) => (
-              <Button
+        </div>
+
+        {/* Xem gì (bên trái) và xếp thế nào (bên phải) chung một hàng */}
+        <div className='flex items-end justify-between gap-3 border-b'>
+          <div className='flex gap-5' role='group' aria-label='Xem theo'>
+            {VIEWS.map(({ value, label }) => (
+              <button
                 key={value}
-                variant='outline'
+                type='button'
                 aria-pressed={view === value}
-                className={cn('h-11 flex-1 px-4 md:flex-none', chipClass(view === value))}
+                className={cn(
+                  '-mb-px min-h-11 border-b-2 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  view === value
+                    ? 'border-primary font-semibold text-foreground'
+                    : 'border-transparent font-medium text-muted-foreground hover:text-foreground',
+                )}
                 onClick={() => {
                   setView(value);
                   setPage(1);
                 }}
               >
                 {label}
-              </Button>
+                {view === value && total !== undefined && (
+                  <span className='ml-1.5 font-normal tabular-nums text-muted-foreground'>
+                    {total}
+                  </span>
+                )}
+              </button>
             ))}
           </div>
+          {view === 'products' && (
+            <label className='relative flex items-center text-sm'>
+              <span className='hidden text-muted-foreground sm:inline'>
+                Sắp xếp
+              </span>
+              <select
+                aria-label='Sắp xếp sản phẩm'
+                value={sort}
+                onChange={(e) => {
+                  setSort(e.target.value as PublicProductSort);
+                  setPage(1);
+                }}
+                className='min-h-11 cursor-pointer appearance-none rounded-md bg-transparent pl-2 pr-6 text-right font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring'
+              >
+                {SORT_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className='pointer-events-none absolute right-0 h-4 w-4 text-muted-foreground'
+                aria-hidden
+              />
+            </label>
+          )}
         </div>
 
         {/* Two-column layout */}
-        <div className='flex flex-col gap-4 md:flex-row md:items-start md:gap-5'>
+        <div className='flex flex-col gap-4 md:flex-row md:items-start md:gap-8'>
           {/* Filter sidebar */}
-          <aside className='md:w-55 md:shrink-0'>
+          <aside className='md:w-48 md:shrink-0'>
             {/* Mobile toggle */}
             <button
               type='button'
@@ -265,27 +310,11 @@ export default function MarketplacePage() {
             {/* Filter panel */}
             <div
               className={cn(
-                'rounded-xl border border-border bg-white shadow-sm md:sticky md:top-20',
+                'rounded-xl border border-border bg-white px-4 md:sticky md:top-20 md:rounded-none md:border-0 md:bg-transparent md:px-0',
                 mobileFilterOpen ? 'mt-2 block md:mt-0' : 'hidden md:block',
               )}
             >
-              <div className='flex items-center justify-between border-b border-border px-4 py-3'>
-                <div className='flex items-center gap-2 text-sm font-semibold'>
-                  <SlidersHorizontal className='h-4 w-4' />
-                  Bộ lọc
-                </div>
-                <Button
-                  type='button'
-                  variant='ghost'
-                  size='sm'
-                  className='h-7 px-2 text-xs text-muted-foreground'
-                  onClick={resetFilters}
-                >
-                  Đặt lại
-                </Button>
-              </div>
-
-              <div className='divide-y divide-border px-4'>
+              <div className='divide-y divide-border md:-mt-3'>
                 <MarketplaceLocationFilters
                   key={locationFilterKey}
                   onChange={handleLocationChange}
@@ -293,8 +322,8 @@ export default function MarketplacePage() {
 
                 {view === 'products' && (
                   <div className='py-3'>
-                    <p className='mb-2.5 text-sm font-medium text-foreground'>
-                      Khoảng giá
+                    <p className='mb-2 text-sm font-semibold text-foreground'>
+                      Khoảng giá (đồng)
                     </p>
                     <div className='flex items-center gap-2'>
                       <Input
@@ -323,9 +352,19 @@ export default function MarketplacePage() {
                         className='my-0 h-9 rounded-lg px-3 py-2 text-sm'
                       />
                     </div>
-                    <p className='mt-1.5 text-xs text-muted-foreground'>
-                      Đơn vị: đồng (đ)
-                    </p>
+                  </div>
+                )}
+                {hasFilter && (
+                  <div className='py-3'>
+                    <Button
+                      type='button'
+                      variant='outline'
+                      size='lg'
+                      className='w-full bg-white'
+                      onClick={resetFilters}
+                    >
+                      Xóa bộ lọc
+                    </Button>
                   </div>
                 )}
               </div>
@@ -334,36 +373,6 @@ export default function MarketplacePage() {
 
           {/* Main content */}
           <div className='min-w-0 flex-1 space-y-4'>
-            {/* Sort tabs + mini pagination */}
-            {view === 'products' && (
-              <div className='flex flex-wrap items-center gap-2'>
-                <span className='flex shrink-0 items-center gap-1 text-sm text-muted-foreground'>
-                  <ArrowUpDown className='h-3.5 w-3.5' />
-                  Sắp xếp theo
-                </span>
-                {(
-                  [
-                    { value: 'newest', label: 'Mới nhất' },
-                    { value: 'price_asc', label: 'Giá tăng dần' },
-                    { value: 'price_desc', label: 'Giá giảm dần' },
-                  ] as const
-                ).map(({ value, label }) => (
-                  <Button
-                    key={value}
-                    variant='outline'
-                    aria-pressed={sort === value}
-                    onClick={() => {
-                      setSort(value as PublicProductSort);
-                      setPage(1);
-                    }}
-                    className={cn('h-9 px-3 text-sm', chipClass(sort === value))}
-                  >
-                    {label}
-                  </Button>
-                ))}
-              </div>
-            )}
-
             {/* Products */}
             {view === 'products' && (
               <>
@@ -406,7 +415,7 @@ export default function MarketplacePage() {
                             href={`/product/${product.id}`}
                           >
                             <Card className='h-full overflow-hidden transition-colors hover:border-primary/40'>
-                              <div className='relative flex aspect-square items-center justify-center overflow-hidden bg-muted/50'>
+                              <div className='relative flex aspect-4/3 items-center justify-center overflow-hidden bg-muted/50'>
                                 <ProductImage
                                   src={product.imageUrl}
                                   alt={product.name}
@@ -430,40 +439,41 @@ export default function MarketplacePage() {
                                   </div>
                                 )}
                               </div>
-                              <CardContent className='space-y-1.5 p-3'>
-                                <p className='line-clamp-1 text-sm font-semibold'>
+                              <CardContent className='space-y-1 p-3'>
+                                <p className='line-clamp-2 text-sm font-medium leading-snug'>
                                   {product.name}
                                 </p>
-                                <p className='line-clamp-1 text-xs text-muted-foreground'>
-                                  {product.shop?.name}
+                                <p className='tabular-nums'>
+                                  <span className='text-base font-bold text-[hsl(142,71%,28%)]'>
+                                    {formatPrice(product.price)}đ
+                                  </span>
+                                  <span className='text-xs text-muted-foreground'>
+                                    /{product.unit ?? 'đơn vị'}
+                                  </span>
                                 </p>
-                                <ProductRatingBadge
-                                  averageRating={product.averageRating}
-                                  reviewCount={product.reviewCount}
-                                  size='sm'
-                                  className='block'
-                                />
-                                {product.shop?.farm?.province && (
-                                  <div className='flex items-center gap-1 text-xs text-muted-foreground'>
-                                    <MapPin className='h-3 w-3 shrink-0' aria-hidden />
-                                    <span className='truncate'>
-                                      {[product.shop.farm.district, product.shop.farm.province]
-                                        .filter(Boolean)
-                                        .join(', ')}
-                                    </span>
-                                  </div>
+                                {Boolean(product.reviewCount) && (
+                                  <ProductRatingBadge
+                                    averageRating={product.averageRating}
+                                    reviewCount={product.reviewCount}
+                                    size='sm'
+                                  />
                                 )}
-                                <p className='text-sm font-bold text-primary'>
-                                  {formatPrice(product.price)}đ/
-                                  {product.unit ?? 'đơn vị'}
+                                <p className='flex items-center gap-1 pt-1 text-xs text-foreground/80'>
+                                  <span className='truncate'>{product.shop?.name}</span>
+                                  {product.shop?.isVerified && (
+                                    <ShieldCheck
+                                      className='h-3.5 w-3.5 shrink-0 text-[hsl(142,71%,32%)]'
+                                      role='img'
+                                      aria-label='Gian hàng đã xác minh'
+                                    />
+                                  )}
                                 </p>
-                                {product.shop?.isVerified && (
-                                  <Badge
-                                    variant='secondary'
-                                    className='gap-1'
-                                  >
-                                    <ShieldCheck className='h-3 w-3' /> Đã xác minh
-                                  </Badge>
+                                {product.shop?.farm?.province && (
+                                  <p className='truncate text-xs text-muted-foreground'>
+                                    {[product.shop.farm.district, product.shop.farm.province]
+                                      .filter(Boolean)
+                                      .join(', ')}
+                                  </p>
                                 )}
                               </CardContent>
                             </Card>

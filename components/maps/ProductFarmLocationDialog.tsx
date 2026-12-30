@@ -196,14 +196,14 @@ export default function ProductFarmLocationDialog({
 
           {hasCoords && directionsMode && userOrigin ? (
             <div className="flex w-full items-center gap-2">
-              <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+              <span className="text-xs font-semibold text-muted-foreground">
                 Phương tiện
               </span>
               <Button
                 type="button"
                 variant={vehicle === "motorcycle" ? "default" : "outline"}
                 size="sm"
-                className="h-8 rounded-full text-[10px] font-bold uppercase tracking-wide"
+                className="h-8 rounded-full text-xs font-bold"
                 onClick={() => setVehicle("motorcycle")}
               >
                 Xe máy
@@ -212,7 +212,7 @@ export default function ProductFarmLocationDialog({
                 type="button"
                 variant={vehicle === "car" ? "default" : "outline"}
                 size="sm"
-                className="h-8 rounded-full text-[10px] font-bold uppercase tracking-wide"
+                className="h-8 rounded-full text-xs font-bold"
                 onClick={() => setVehicle("car")}
               >
                 Ô tô
@@ -252,7 +252,7 @@ export default function ProductFarmLocationDialog({
           {hasCoords && !directionsMode ? (
             <Button
               type="button"
-              className="h-10 rounded-full font-bold uppercase tracking-wide text-[10px] gap-2"
+              className="h-10 rounded-full font-bold text-xs gap-2"
               onClick={requestDirections}
               disabled={geoLoading}
             >
@@ -268,7 +268,7 @@ export default function ProductFarmLocationDialog({
             <Button
               type="button"
               variant="outline"
-              className="h-10 rounded-full font-bold uppercase tracking-wide text-[10px]"
+              className="h-10 rounded-full font-bold text-xs"
               onClick={backToPinOnly}
             >
               Chỉ xem vị trí trại
@@ -280,7 +280,7 @@ export default function ProductFarmLocationDialog({
             rel="noopener noreferrer"
             className={cn(
               buttonVariants({ variant: "outline" }),
-              "h-10 rounded-full font-bold uppercase tracking-wide text-[10px] gap-2 no-underline",
+              "h-10 rounded-full font-bold text-xs gap-2 no-underline",
             )}
           >
             <ExternalLink className="size-3.5" aria-hidden />

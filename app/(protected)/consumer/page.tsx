@@ -272,7 +272,7 @@ export default function ConsumerHomePage() {
                   <span className="text-lg md:text-2xl font-extrabold text-foreground leading-none">
                     {value}
                   </span>
-                  <span className="text-[11px] md:text-xs text-muted-foreground font-medium text-center">
+                  <span className="text-xs md:text-xs text-muted-foreground font-medium text-center">
                     {label}
                   </span>
                 </div>
@@ -365,7 +365,7 @@ export default function ConsumerHomePage() {
                           )}
                           {product.shop?.isVerified && (
                             <div className="absolute top-2 left-2">
-                              <span className="inline-flex items-center gap-1 rounded-full bg-white/90 backdrop-blur-sm border border-primary/20 px-2 py-0.5 text-[10px] font-semibold text-primary shadow-sm">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-white/90 backdrop-blur-sm border border-primary/20 px-2 py-0.5 text-xs font-semibold text-primary shadow-sm">
                                 <ShieldCheck className="h-2.5 w-2.5" />
                                 Xác minh
                               </span>
@@ -382,11 +382,11 @@ export default function ConsumerHomePage() {
                           <ProductRatingBadge
                             averageRating={product.averageRating}
                             reviewCount={product.reviewCount}
-                            size="xs"
+                            size="sm"
                             className="block"
                           />
                           {product.shop?.farm?.province && (
-                            <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                            <div className="flex items-center gap-1 text-xs text-muted-foreground">
                               <MapPin className="h-3 w-3 shrink-0" />
                               <span className="truncate">
                                 {product.shop.farm.district
@@ -490,12 +490,12 @@ export default function ConsumerHomePage() {
                           <ProductRatingBadge
                             averageRating={shop.average_rating}
                             reviewCount={shop.review_count}
-                            size="xs"
+                            size="sm"
                             className="block"
                           />
 
                           {shop.farms?.province && (
-                            <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                            <div className="flex items-center gap-1 text-xs text-muted-foreground">
                               <MapPin className="h-3 w-3 shrink-0" />
                               <span className="truncate">
                                 {shop.farms.district
@@ -507,7 +507,7 @@ export default function ConsumerHomePage() {
                           )}
 
                           {shop.description && (
-                            <p className="text-[11px] text-muted-foreground line-clamp-2 leading-relaxed">
+                            <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
                               {shop.description}
                             </p>
                           )}
@@ -518,7 +518,7 @@ export default function ConsumerHomePage() {
                                 <Badge
                                   key={c}
                                   variant="secondary"
-                                  className="text-[10px] px-1.5 py-0"
+                                  className="text-xs px-1.5 py-0"
                                 >
                                   {c}
                                 </Badge>
@@ -526,7 +526,7 @@ export default function ConsumerHomePage() {
                             </div>
                           )}
 
-                          <p className="text-[11px] font-semibold text-primary group-hover:underline pt-0.5">
+                          <p className="text-xs font-semibold text-primary group-hover:underline pt-0.5">
                             Xem gian hàng →
                           </p>
                         </CardContent>

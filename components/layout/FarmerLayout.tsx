@@ -180,6 +180,7 @@ export default function FarmerLayout({
                   className="flex cursor-default select-none items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none transition-colors hover:bg-[hsl(120,10%,94%)] focus-visible:ring-2 focus-visible:ring-[hsl(142,71%,45%)] focus-visible:ring-offset-2"
                   tabIndex={0}
                   aria-haspopup="menu"
+                  aria-label={`Tài khoản ${user?.fullName ?? ""}`}
                 >
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[hsl(142,71%,45%)]/15">
                     {user?.avatarUrl ? (
@@ -193,7 +194,7 @@ export default function FarmerLayout({
                       <User className="h-4 w-4 text-[hsl(142,71%,35%)]" />
                     )}
                   </span>
-                  <span className="max-w-40 truncate font-semibold text-[hsl(150,10%,22%)]">
+                  <span className="hidden max-w-40 truncate font-semibold 2xl:inline text-[hsl(150,10%,22%)]">
                     {user?.fullName ?? "Farmer"}
                   </span>
                 </div>

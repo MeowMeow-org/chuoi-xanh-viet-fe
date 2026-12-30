@@ -136,7 +136,8 @@ type Props = {
   className?: string;
 };
 
-const INITIAL_SHOW = 15;
+/** 6 thành phố trực thuộc trung ương đứng đầu danh sách; tỉnh khác chọn trong hộp thoại. */
+const INITIAL_SHOW = 6;
 
 export function MarketplaceLocationFilters({ onChange, className }: Props) {
   const [provinceCode, setProvinceCode] = useState<number | null>(null);
@@ -305,7 +306,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
   return (
     <div className={cn('space-y-0', className)}>
       <div className='py-3'>
-        <p className='mb-2.5 text-sm font-medium text-foreground'>
+        <p className='mb-2 text-sm font-semibold text-foreground'>
           Nơi bán
         </p>
 
@@ -314,10 +315,10 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
             <Loader2 className='h-3.5 w-3.5 animate-spin' /> Đang tải...
           </div>
         ) : (
-          <div className='space-y-2'>
+          <div className='space-y-0.5'>
             {provinceCode != null &&
               !visibleProvinces.some((p) => p.code === provinceCode) && (
-                <label className='flex cursor-pointer select-none items-center gap-2.5 text-sm font-medium text-primary'>
+                <label className='flex min-h-8 cursor-pointer select-none items-center gap-2.5 text-sm font-medium'>
                   <input
                     type='radio'
                     name='marketplace-province'
@@ -337,7 +338,10 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
             {visibleProvinces.map((p) => (
               <label
                 key={p.code}
-                className='flex cursor-pointer select-none items-center gap-2.5 text-sm hover:text-primary'
+                className={cn(
+                  'flex min-h-8 cursor-pointer select-none items-center gap-2.5 text-sm hover:text-primary',
+                  provinceCode === p.code && 'font-medium',
+                )}
               >
                 <input
                   type='radio'
@@ -365,9 +369,9 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
               <button
                 type='button'
                 onClick={openDialog}
-                className='text-xs text-muted-foreground hover:text-primary'
+                className='min-h-8 text-sm font-medium text-[hsl(142,71%,28%)] underline-offset-4 hover:underline'
               >
-                Khác &gt;
+                Chọn tỉnh thành khác
               </button>
             )}
           </div>
@@ -381,7 +385,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
 
       {provinceCode != null && (
         <div className='space-y-2 py-3'>
-          <p className='text-sm font-medium text-foreground'></p>
+          <p className='text-sm font-medium text-foreground'>Quận / Huyện</p>
           <RadioScrollList
             radioName='sidebar-district'
             items={districtsSorted}

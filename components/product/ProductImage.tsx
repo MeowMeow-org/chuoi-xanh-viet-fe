@@ -44,7 +44,7 @@ export function ProductImage({
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       onError={() => setFailedSrc(src)}
-      className={cn("h-full w-full object-cover", className)}
+      className={cn("h-full w-full bg-primary/5 object-cover", className)}
     />
   );
 }

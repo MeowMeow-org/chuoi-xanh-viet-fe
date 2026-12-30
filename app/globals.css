@@ -132,11 +132,14 @@ body {
   font-family: var(--font-sans), sans-serif;
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
+/* Phải nằm trong layer: để ngoài sẽ đè mất text-sm, font-medium… của mọi nút và ô nhập. */
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
 }
 
 ::selection {

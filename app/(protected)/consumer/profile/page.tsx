@@ -140,7 +140,7 @@ export default function ConsumerProfilePage() {
                         aria-readonly
                       />
                     </div>
-                    <p className="text-[11px] text-muted-foreground mt-1">
+                    <p className="text-xs text-muted-foreground mt-1">
                       Đổi email cần hỗ trợ từ quản trị hoặc luồng riêng.
                     </p>
                   </div>

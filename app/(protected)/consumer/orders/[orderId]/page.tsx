@@ -251,7 +251,7 @@ export default function ConsumerOrderDetailPage() {
             }
           />
           <div className="flex items-center gap-3">
-            <Badge className={cn("px-3 py-1 md:px-4 md:py-2 text-[10px] md:text-sm font-bold rounded-full border shadow-sm", status.color)}>
+            <Badge className={cn("px-3 py-1 md:px-4 md:py-2 text-xs md:text-sm font-bold rounded-full border shadow-sm", status.color)}>
               <StatusIcon className="h-3 w-3 md:h-4 md:w-4 mr-1.5 md:mr-2" />
               {status.label}
             </Badge>
@@ -274,7 +274,7 @@ export default function ConsumerOrderDetailPage() {
                   <div className="min-w-0">
                     <h3 className="font-bold text-sm md:text-lg truncate">{order.shop?.name ?? "Gian hàng"}</h3>
                     <div className="flex items-center gap-2 md:gap-3 mt-0.5 md:mt-1">
-                      <div className="flex items-center gap-1 text-[10px] md:text-xs text-muted-foreground font-medium">
+                      <div className="flex items-center gap-1 text-xs text-muted-foreground font-medium">
                         <Calendar className="h-2.5 w-2.5 md:h-3 md:w-3" />
                         {new Date(order.createdAt).toLocaleDateString("vi-VN")}
                       </div>
@@ -286,7 +286,7 @@ export default function ConsumerOrderDetailPage() {
                     href={`/shop/${order.shop.id}`}
                     className={cn(
                       buttonVariants({ variant: "secondary", size: "sm" }),
-                      "rounded-lg gap-1.5 md:gap-2 font-semibold text-xs md:text-xs h-8 md:h-9 px-3 md:px-4 shrink-0"
+                      "rounded-lg gap-1.5 md:gap-2 font-semibold text-xs h-8 md:h-9 px-3 md:px-4 shrink-0"
                     )}
                   >
                     Gian hàng
@@ -301,7 +301,7 @@ export default function ConsumerOrderDetailPage() {
                       <CreditCard className="h-4 w-4 text-muted-foreground" />
                     </div>
                     <div>
-                      <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider leading-none mb-1">Phương thức thanh toán</p>
+                      <p className="text-xs font-bold text-muted-foreground leading-none mb-1">Phương thức thanh toán</p>
                       <p className="text-sm font-medium">{paymentLabel[order.paymentMethod] ?? order.paymentMethod}</p>
                     </div>
                   </div>
@@ -310,7 +310,7 @@ export default function ConsumerOrderDetailPage() {
                       <ShoppingBag className="h-4 w-4 text-muted-foreground" />
                     </div>
                     <div>
-                      <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider leading-none mb-1">Trạng thái thanh toán</p>
+                      <p className="text-xs font-bold text-muted-foreground leading-none mb-1">Trạng thái thanh toán</p>
                       <p className={cn(
                         "text-sm font-bold",
                         order.paymentStatus === 'paid' ? "text-emerald-600" : "text-amber-600"
@@ -418,7 +418,7 @@ export default function ConsumerOrderDetailPage() {
                       <User className="h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground" />
                     </div>
                     <div className="space-y-0.5 md:space-y-1 min-w-0">
-                      <p className="text-[8px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest leading-none">Người nhận</p>
+                      <p className="text-xs font-bold text-muted-foreground leading-none">Người nhận</p>
                       <p className="text-sm md:text-base font-semibold truncate">{order.shippingName ?? "—"}</p>
                     </div>
                   </div>
@@ -427,7 +427,7 @@ export default function ConsumerOrderDetailPage() {
                       <Phone className="h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground" />
                     </div>
                     <div className="space-y-0.5 md:space-y-1 min-w-0">
-                      <p className="text-[8px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest leading-none">Số điện thoại</p>
+                      <p className="text-xs font-bold text-muted-foreground leading-none">Số điện thoại</p>
                       <p className="text-sm md:text-base font-semibold truncate">{order.shippingPhone ?? "—"}</p>
                     </div>
                   </div>
@@ -438,7 +438,7 @@ export default function ConsumerOrderDetailPage() {
                       <MapPin className="h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground" />
                     </div>
                     <div className="space-y-0.5 md:space-y-1">
-                      <p className="text-[8px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest leading-none">Địa chỉ nhận</p>
+                      <p className="text-xs font-bold text-muted-foreground leading-none">Địa chỉ nhận</p>
                       <p className="text-sm md:text-base font-semibold leading-relaxed line-clamp-3">{order.shippingAddress ?? "—"}</p>
                     </div>
                   </div>
@@ -448,7 +448,7 @@ export default function ConsumerOrderDetailPage() {
                         <MessageSquare className="h-3.5 w-3.5 md:h-4 md:w-4 text-muted-foreground" />
                       </div>
                       <div className="space-y-0.5 md:space-y-1">
-                        <p className="text-[8px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest leading-none">Ghi chú</p>
+                        <p className="text-xs font-bold text-muted-foreground leading-none">Ghi chú</p>
                         <p className="text-xs md:text-sm font-medium italic text-muted-foreground line-clamp-2">
                           <q className="font-[inherit] not-italic">{order.note}</q>
                         </p>
@@ -504,18 +504,18 @@ export default function ConsumerOrderDetailPage() {
                             {item.product.name}
                           </Link>
                           <div className="flex items-center gap-3">
-                            <div className="text-[10px] md:text-sm text-muted-foreground bg-muted px-2 py-0.5 rounded-md font-medium">
+                            <div className="text-xs md:text-sm text-muted-foreground bg-muted px-2 py-0.5 rounded-md font-medium">
                               {formatNumber(item.unitPrice)}đ × {formatNumber(item.qty)} {item.product.unit ?? ""}
                             </div>
                           </div>
                           <div className="sm:hidden mt-1">
-                            <span className="text-sm font-black text-primary">
+                            <span className="text-sm font-semibold text-primary">
                               {formatNumber(item.lineTotal)}đ
                             </span>
                           </div>
                         </div>
                         <div className="hidden sm:block text-right shrink-0">
-                          <span className="text-xl font-black text-primary">
+                          <span className="text-xl font-semibold text-primary">
                             {formatNumber(item.lineTotal)}đ
                           </span>
                         </div>
@@ -525,7 +525,7 @@ export default function ConsumerOrderDetailPage() {
                         <div className="mt-4 flex flex-wrap items-center gap-3 md:gap-4 sm:pl-28 lg:pl-[120px]">
                           {item.myReview ? (
                             <div className="flex items-center gap-2.5 md:gap-3 bg-emerald-50 dark:bg-emerald-950/20 px-3 md:px-4 py-1.5 md:py-2 rounded-full border border-emerald-100 dark:border-emerald-900/30">
-                              <span className="text-[8px] md:text-xs font-bold text-emerald-700 dark:text-emerald-400 shrink-0">Đánh giá của bạn:</span>
+                              <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 shrink-0">Đánh giá của bạn:</span>
                               <div className="scale-75 md:scale-100 origin-left">
                                 <OrderStarsDisplay rating={item.myReview.rating} />
                               </div>
@@ -534,7 +534,7 @@ export default function ConsumerOrderDetailPage() {
                                   setReviewTarget({ order, item });
                                   setReviewOpen(true);
                                 }}
-                                className="text-[10px] md:text-xs font-bold text-emerald-700 hover:underline border-l border-emerald-200 pl-2.5 md:pl-3 ml-1 shrink-0"
+                                className="text-xs font-bold text-emerald-700 hover:underline border-l border-emerald-200 pl-2.5 md:pl-3 ml-1 shrink-0"
                               >
                                 Sửa
                               </button>
@@ -543,7 +543,7 @@ export default function ConsumerOrderDetailPage() {
                             <Button
                               size="sm"
                               variant="secondary"
-                              className="gap-2 h-8 md:h-10 px-4 md:px-6 rounded-lg bg-primary/10 text-primary border-none hover:bg-primary/20 font-semibold text-xs md:text-xs"
+                              className="gap-2 h-8 md:h-10 px-4 md:px-6 rounded-lg bg-primary/10 text-primary border-none hover:bg-primary/20 font-semibold text-xs"
                               onClick={() => {
                                 setReviewTarget({ order, item });
                                 setReviewOpen(true);
@@ -570,10 +570,10 @@ export default function ConsumerOrderDetailPage() {
                 </div>
                 <div className="flex justify-between items-center pt-2">
                   <div className="flex flex-col">
-                    <span className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Tổng cộng</span>
-                    <span className="text-[10px] text-muted-foreground font-medium mt-0.5">Đã bao gồm các loại thuế phí</span>
+                    <span className="text-sm font-bold text-muted-foreground">Tổng cộng</span>
+                    <span className="text-xs text-muted-foreground font-medium mt-0.5">Đã bao gồm các loại thuế phí</span>
                   </div>
-                  <span className="text-2xl md:text-4xl font-black tracking-tighter text-primary">
+                  <span className="text-2xl md:text-4xl font-semibold tracking-tighter text-primary">
                     {total.toLocaleString("vi-VN")}đ
                   </span>
                 </div>

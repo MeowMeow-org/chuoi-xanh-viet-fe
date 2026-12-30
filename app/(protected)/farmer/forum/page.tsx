@@ -233,7 +233,7 @@ export default function FarmerForumPage() {
         <aside className="md:w-72 md:shrink-0">
           <button
             type="button"
-            className="flex w-full items-center justify-between rounded-lg border border-border bg-card/50 px-4 py-3 text-sm font-bold uppercase tracking-wide md:hidden"
+            className="flex w-full items-center justify-between min-h-11 rounded-xl border border-border bg-white px-4 py-3 text-sm font-semibold md:hidden"
             onClick={() => setMobileFilterOpen((open) => !open)}
           >
             <span className="flex items-center gap-2">
@@ -250,12 +250,12 @@ export default function FarmerForumPage() {
 
           <div
             className={cn(
-              "rounded-lg border border-border bg-card/50 md:sticky md:top-4",
+              "rounded-xl border border-border bg-white md:sticky md:top-20",
               mobileFilterOpen ? "mt-2 block md:mt-0" : "hidden md:block",
             )}
           >
             <div className="flex items-center justify-between border-b border-border px-4 py-3">
-              <div className="flex items-center gap-2 text-sm tracking-wide">
+              <div className="flex items-center gap-2 text-sm font-semibold">
                 <SlidersHorizontal className="h-4 w-4" />
                 Bộ lọc
               </div>

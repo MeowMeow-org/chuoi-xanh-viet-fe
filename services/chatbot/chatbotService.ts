@@ -32,9 +32,38 @@ export type ChatbotDiagnoseResult = {
   usage?: ChatbotUsage;
 };
 
+export type GuestChatStatus = {
+  enabled: boolean;
+  limit: number;
+  remaining: number;
+  messages: ConversationTurn[];
+};
+
+export type GuestChatResult = {
+  reply: string;
+  limit: number;
+  remaining: number;
+};
+
 const AI_TIMEOUT_MS = 120_000;
 
 export const chatbotService = {
+  /** Khách chưa đăng nhập: số câu hỏi thử còn lại hôm nay và các câu đã hỏi. */
+  guestStatus: async (): Promise<GuestChatStatus> => {
+    return axiosInstance.get<GuestChatStatus, GuestChatStatus>(
+      "/chatbot/guest",
+      { skipErrorToast: true },
+    );
+  },
+
+  askAsGuest: async (message: string): Promise<GuestChatResult> => {
+    return axiosInstance.post<GuestChatResult, GuestChatResult>(
+      "/chatbot/guest",
+      { message },
+      { timeout: AI_TIMEOUT_MS, skipErrorToast: true },
+    );
+  },
+
   chat: async (
     message: string,
     conversationHistory: ConversationTurn[] = [],

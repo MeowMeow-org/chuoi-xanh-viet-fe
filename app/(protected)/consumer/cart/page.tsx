@@ -60,7 +60,7 @@ export default function ConsumerCartPage() {
             <ShoppingBag className='h-10 w-10 text-primary/30' />
           </div>
           <div className='space-y-3'>
-            <h2 className='text-3xl font-extrabold tracking-tight'>Giỏ hàng của bạn đang trống</h2>
+            <h2 className='text-3xl font-semibold tracking-tight'>Giỏ hàng của bạn đang trống</h2>
             <p className='text-muted-foreground max-w-xs mx-auto text-sm leading-relaxed'>
               Khám phá chợ nông sản ngay để ủng hộ nông dân và nhận những thực phẩm tươi sạch nhất nhé!
             </p>
@@ -182,7 +182,7 @@ export default function ConsumerCartPage() {
                           <Store className='h-4 w-4 text-primary' />
                           <Link
                             href={`/shop/${group.shopId}`}
-                            className='font-extrabold text-sm hover:text-primary transition-colors'
+                            className='font-semibold text-sm hover:text-primary transition-colors'
                           >
                             {group.shopName}
                           </Link>
@@ -236,7 +236,7 @@ export default function ConsumerCartPage() {
                                 {item.productName}
                               </Link>
                               <div className='flex items-center gap-3 mt-1 md:mt-1.5'>
-                                <p className='text-xs md:text-sm text-primary font-black uppercase tracking-tighter'>
+                                <p className='text-xs md:text-sm text-primary font-semibold'>
                                   {item.price.toLocaleString('vi-VN')} đ
                                   <span className='text-muted-foreground font-normal ml-1 lowercase'>/ {item.unit}</span>
                                 </p>
@@ -251,7 +251,7 @@ export default function ConsumerCartPage() {
                                   >
                                     <Minus className='h-2.5 w-2.5' />
                                   </button>
-                                  <span className='w-6 text-center text-[10px] font-black'>
+                                  <span className='w-6 text-center text-xs font-semibold'>
                                     {item.quantity}
                                   </span>
                                   <button
@@ -263,7 +263,7 @@ export default function ConsumerCartPage() {
                                 </div>
                                 <button
                                   onClick={() => removeItem(item.productId)}
-                                  className='text-[8px] font-bold text-rose-500/60 hover:text-rose-500 uppercase tracking-widest'
+                                  className='text-xs font-bold text-rose-500/60 hover:text-rose-500'
                                 >
                                   Xóa
                                 </button>
@@ -279,7 +279,7 @@ export default function ConsumerCartPage() {
                                 >
                                   <Minus className='h-3.5 w-3.5' />
                                 </button>
-                                <span className='w-10 text-center text-sm font-black'>
+                                <span className='w-10 text-center text-sm font-semibold'>
                                   {item.quantity}
                                 </span>
                                 <button
@@ -291,12 +291,12 @@ export default function ConsumerCartPage() {
                               </div>
 
                               <div className='flex flex-col items-end min-w-[120px]'>
-                                <p className='text-xl font-black text-foreground tracking-tight'>
+                                <p className='text-xl font-semibold text-foreground tracking-tight'>
                                   {(item.price * item.quantity).toLocaleString('vi-VN')} đ
                                 </p>
                                 <button
                                   onClick={() => removeItem(item.productId)}
-                                  className='flex items-center gap-1.5 mt-1.5 text-[10px] font-bold text-muted-foreground/60 hover:text-rose-500 transition-colors uppercase tracking-widest'
+                                  className='flex items-center gap-1.5 mt-1.5 text-xs font-bold text-muted-foreground/60 hover:text-rose-500 transition-colors'
                                 >
                                   <Trash2 className='h-3 w-3' /> Xóa
                                 </button>
@@ -304,7 +304,7 @@ export default function ConsumerCartPage() {
                             </div>
 
                             <div className='sm:hidden flex flex-col items-end shrink-0'>
-                              <p className='text-sm font-black text-foreground tracking-tight'>
+                              <p className='text-sm font-semibold text-foreground tracking-tight'>
                                 {(item.price * item.quantity).toLocaleString('vi-VN')} đ
                               </p>
                             </div>
@@ -338,7 +338,7 @@ export default function ConsumerCartPage() {
                 className='absolute bottom-full left-0 right-0 bg-background border border-border/50 rounded-[1.5rem] shadow-[0_-20px_50px_rgba(0,0,0,0.05)] p-5 md:p-8 space-y-5 md:space-y-6 mx-4 mb-4'
               >
                 <div className='flex items-center justify-between'>
-                  <h3 className='text-lg md:text-xl font-black italic'>Chi tiết thanh toán</h3>
+                  <h3 className='text-lg md:text-xl font-semibold italic'>Chi tiết thanh toán</h3>
                   <button onClick={() => setIsSummaryExpand(false)} className='p-2 bg-muted rounded-full hover:bg-muted/80 transition-colors'>
                     <X className='h-4 w-4 text-muted-foreground' />
                   </button>
@@ -346,26 +346,26 @@ export default function ConsumerCartPage() {
                 <div className='space-y-4 md:space-y-5'>
                   <div className='flex justify-between items-center px-1'>
                     <span className='text-muted-foreground font-medium text-xs md:text-sm'>Tiền hàng ({selectedQty} sản phẩm)</span>
-                    <span className='font-extrabold text-sm md:text-base'>{selectedSubtotal.toLocaleString('vi-VN')} đ</span>
+                    <span className='font-semibold text-sm md:text-base'>{selectedSubtotal.toLocaleString('vi-VN')} đ</span>
                   </div>
                   <div className='flex justify-between items-center px-1'>
                     <div className='space-y-0.5'>
                       <span className='text-muted-foreground font-medium text-xs md:text-sm block'>
                         Phí vận chuyển
                       </span>
-                      <span className='text-[9px] text-muted-foreground/60 font-bold uppercase tracking-widest'>
+                      <span className='text-xs text-muted-foreground/60 font-bold'>
                         {selectedGroups.length} kiện từ {selectedGroups.length} nhà vườn
                       </span>
                     </div>
-                    <span className='font-extrabold text-primary text-sm md:text-base'>+ {selectedShippingFee.toLocaleString('vi-VN')} đ</span>
+                    <span className='font-semibold text-primary text-sm md:text-base'>+ {selectedShippingFee.toLocaleString('vi-VN')} đ</span>
                   </div>
                   <div className='h-px bg-dashed-border bg-border/40 my-1' />
                   <div className='flex justify-between items-center px-1'>
                     <div className='space-y-0.5'>
-                      <span className='text-base md:text-lg font-black text-primary uppercase'>Tổng thanh toán</span>
-                      <p className='text-[10px] text-muted-foreground italic font-medium'>Đã bao gồm thuế và phí dịch vụ</p>
+                      <span className='text-base md:text-lg font-semibold text-primary'>Tổng thanh toán</span>
+                      <p className='text-xs text-muted-foreground italic font-medium'>Đã bao gồm thuế và phí dịch vụ</p>
                     </div>
-                    <span className='text-2xl md:text-4xl font-black text-primary tracking-tighter'>
+                    <span className='text-2xl md:text-4xl font-semibold text-primary tracking-tighter'>
                       {selectedTotal.toLocaleString('vi-VN')}đ
                     </span>
                   </div>
@@ -374,8 +374,8 @@ export default function ConsumerCartPage() {
                 {selectedGroups.length > 1 && (
                   <div className='bg-primary/[0.02] p-4 rounded-2xl border border-primary/10 flex gap-3 items-center'>
                     <Info className='h-4 w-4 text-primary shrink-0' />
-                    <p className='text-[10px] md:text-xs text-primary/80 font-medium leading-relaxed italic'>
-                      Đơn hàng được gửi trực tiếp từ <span className='font-black'>{selectedGroups.length} nhà vườn</span> để đảm bảo độ tươi ngon nhất.
+                    <p className='text-xs text-primary/80 font-medium leading-relaxed italic'>
+                      Đơn hàng được gửi trực tiếp từ <span className='font-semibold'>{selectedGroups.length} nhà vườn</span> để đảm bảo độ tươi ngon nhất.
                     </p>
                   </div>
                 )}
@@ -400,15 +400,15 @@ export default function ConsumerCartPage() {
                   {!isAllSelected && !isNoneSelected && <Minus className='h-3.5 w-3.5 md:h-4 md:w-4 text-white stroke-[3px]' />}
                 </div>
                 <div className='flex flex-col'>
-                  <span className='text-xs md:text-sm font-black uppercase tracking-tight text-foreground/80'>Tất cả</span>
-                  <p className='hidden sm:block text-[10px] text-muted-foreground font-bold tracking-widest'>{items.length} món</p>
+                  <span className='text-xs md:text-sm font-semibold text-foreground/80'>Tất cả</span>
+                  <p className='hidden sm:block text-xs text-muted-foreground font-bold tracking-widest'>{items.length} món</p>
                 </div>
               </label>
 
               {!isNoneSelected && (
                 <button
                   onClick={() => removeItems(selectedProductIds)}
-                  className='text-[9px] md:text-[10px] font-black text-rose-500/80 hover:text-rose-600 transition-colors uppercase tracking-widest sm:border-l sm:border-border/40 sm:pl-8 flex items-center'
+                  className='text-xs font-semibold text-rose-500/80 hover:text-rose-600 transition-colors sm:border-l sm:border-border/40 sm:pl-8 flex items-center'
                 >
                   XÓA <span className='hidden sm:inline ml-1'>({selectedItems.length})</span>
                 </button>
@@ -421,14 +421,14 @@ export default function ConsumerCartPage() {
                 onClick={() => setIsSummaryExpand(!isSummaryExpand)}
               >
                 <div className='flex items-center gap-1 opacity-60 hover:opacity-100 transition-opacity'>
-                  <span className='text-[8px] md:text-[10px] font-black uppercase tracking-widest'>Chi tiết</span>
+                  <span className='text-xs font-semibold'>Chi tiết</span>
                   <ChevronUp className={cn('h-3 md:h-3.5 w-3 md:w-3.5 text-primary transition-transform duration-500', isSummaryExpand ? 'rotate-180' : 'rotate-0')} />
                 </div>
                 <div className='flex items-baseline gap-0.5'>
-                  <span className='text-xl md:text-3xl font-black text-primary tracking-tighter'>
+                  <span className='text-xl md:text-3xl font-semibold text-primary tracking-tighter'>
                     {selectedTotal.toLocaleString('vi-VN')}
                   </span>
-                  <span className='text-[10px] md:text-sm font-black text-primary tracking-tighter'>đ</span>
+                  <span className='text-xs md:text-sm font-semibold text-primary tracking-tighter'>đ</span>
                 </div>
               </div>
 

@@ -36,6 +36,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { formatRelativeTimeVN, formatDateTimeVN } from "@/lib/formatDateTimeVN";
 
+/** Hình lá (nền xanh nhạt) thay cho icon ảnh vỡ của trình duyệt khi ảnh không tải được. */
+const IMAGE_FALLBACK = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="#f0f7f2"/><g transform="translate(104 104) scale(2)" fill="none" stroke="#a9d9ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></g></svg>',
+)}`;
+
 const roleMeta: Record<string, { label: string }> = {
   farmer: { label: "Nông hộ" },
   consumer: { label: "Người mua" },
@@ -378,6 +383,7 @@ export function ForumPostCard({
                           <Image
                             src={img.url}
                             alt="Ảnh hiện có"
+                            fallback={IMAGE_FALLBACK}
                             width={256}
                             height={256}
                             className="h-full w-full object-cover"
@@ -431,6 +437,7 @@ export function ForumPostCard({
                     key={img.id}
                     src={img.url}
                     alt="Ảnh bài viết"
+                    fallback={IMAGE_FALLBACK}
                     width={256}
                     height={256}
                     className="h-64 w-64 overflow-hidden rounded-md border bg-muted object-cover"

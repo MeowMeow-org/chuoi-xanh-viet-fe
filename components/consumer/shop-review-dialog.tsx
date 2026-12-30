@@ -184,7 +184,7 @@ function ProductReviewDialogBody({
 
       <div className="space-y-8 py-6">
         <div className="space-y-4">
-          <Label className="text-sm font-bold uppercase tracking-widest text-center block text-muted-foreground">
+          <Label className="text-sm font-bold text-center block text-muted-foreground">
             Bạn đánh giá mấy sao?
           </Label>
           <StarInput value={reviewRating} onChange={setReviewRating} />
@@ -226,7 +226,7 @@ function ProductReviewDialogBody({
               </button>
             )}
           </div>
-          <div className="flex justify-between items-center text-[11px]">
+          <div className="flex justify-between items-center text-xs">
             <p className="text-muted-foreground italic">Phản hồi của bạn rất quan trọng với chúng tôi</p>
             <p className={cn(
               "font-medium",

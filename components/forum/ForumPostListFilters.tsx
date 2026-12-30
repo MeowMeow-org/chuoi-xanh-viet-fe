@@ -26,12 +26,13 @@ function FilterChip({
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={active}
       className={cn(
-        "rounded-md border px-3 py-1.5 text-xs font-medium transition-colors",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+        "min-h-8 rounded-lg border px-3 text-sm transition-colors",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         active
-          ? "border-primary bg-primary/12 text-primary shadow-sm ring-1 ring-primary/25"
-          : "border-border bg-background text-foreground hover:border-primary/35 hover:bg-muted/60",
+          ? "border-primary bg-primary/10 font-semibold text-[hsl(142,71%,28%)]"
+          : "border-border bg-white font-medium hover:bg-muted",
       )}
     >
       {children}
@@ -66,9 +67,9 @@ export function ForumPostListFilters({
       <div className={cn("space-y-1.5", searchClassName)}>
         <label
           htmlFor={searchId}
-          className="text-sm font-medium text-foreground"
+          className="text-sm font-semibold text-foreground"
         >
-          Tìm kiếm bài viết
+          Tìm bài viết
         </label>
         <div className="relative">
           <Search
@@ -78,11 +79,11 @@ export function ForumPostListFilters({
           <Input
             id={searchId}
             type="search"
-            placeholder="Kiếm theo từ khóa"
+            placeholder="Nhập từ khóa"
             value={searchDraft}
             onChange={(e) => onSearchDraftChange(e.target.value)}
             maxLength={200}
-            className="h-11 w-full border-2 bg-background pl-9 pr-3 shadow-sm"
+            className="my-0 mt-1.5 h-11 w-full rounded-lg bg-white pl-9 pr-3"
             autoComplete="off"
           />
         </div>
@@ -116,12 +117,13 @@ export function ForumPostListFilters({
 
       {viewMode && onViewModeChange && (
         <div className="space-y-1.5">
-          <p className="text-sm font-medium text-foreground">Kiểu hiển thị</p>
+          <p className="text-sm font-semibold text-foreground">Kiểu hiển thị</p>
           <div className="inline-flex items-center rounded-md border border-border bg-muted/30 p-1">
             <button
               type="button"
               onClick={() => onViewModeChange("list")}
-              aria-label="Dạng danh sách"
+              aria-label="Dạng danh sách gọn"
+              aria-pressed={viewMode === "list"}
               className={cn(
                 "flex h-8 w-9 items-center justify-center rounded-sm transition-colors",
                 viewMode === "list"
@@ -134,7 +136,8 @@ export function ForumPostListFilters({
             <button
               type="button"
               onClick={() => onViewModeChange("current")}
-              aria-label="Dạng hiện tại"
+              aria-label="Dạng đầy đủ"
+              aria-pressed={viewMode === "current"}
               className={cn(
                 "flex h-8 w-9 items-center justify-center rounded-sm transition-colors",
                 viewMode === "current"
