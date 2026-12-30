@@ -1,0 +1,28 @@
+# Chạy FE trên VPS từ image GHCR, không build tại chỗ.
+# Port dự án: 5500 FE | 5501 BE | 5502 PostgreSQL | 5503 dự phòng (chỉ mở ở 127.0.0.1).
+# Cập nhật: docker compose pull && docker compose up -d
+# Quay lại bản cũ: đặt IMAGE_TAG=<commit sha đầy đủ> trong .env rồi chạy lại lệnh trên.
+name: chuoi-xanh-viet-fe
+
+services:
+  web:
+    image: ghcr.io/meowmeow-org/chuoi-xanh-viet-fe:${IMAGE_TAG:-latest}
+    container_name: chuoi-xanh-viet-fe
+    restart: unless-stopped
+    mem_limit: 512m
+    ports:
+      - "127.0.0.1:5500:3000"
+    environment:
+      VIETMAP_TILE_API_KEY: ${VIETMAP_TILE_API_KEY:-}
+      VIETMAP_GEOCODE_API_KEY: ${VIETMAP_GEOCODE_API_KEY:-}
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    networks: [chuoi-xanh-net]
+
+networks:
+  chuoi-xanh-net:
+    name: chuoi-xanh-net

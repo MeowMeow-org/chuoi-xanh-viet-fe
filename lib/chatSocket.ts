@@ -5,8 +5,10 @@ let socketSingleton: Socket | null = null;
 
 function resolveSocketBaseUrl() {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "";
-  if (!apiUrl) return "";
-  return apiUrl.replace(/\/v1\/api\/?$/, "");
+  const base = apiUrl.replace(/\/v1\/api\/?$/, "");
+  // API cùng domain (NEXT_PUBLIC_API_URL=/v1/api) → io("") không hợp lệ, dùng origin hiện tại.
+  if (!base && typeof window !== "undefined") return window.location.origin;
+  return base;
 }
 
 export function getChatSocket() {
