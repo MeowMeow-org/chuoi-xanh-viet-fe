@@ -13,7 +13,7 @@ export const traceService = {
     );
   },
 
-  /** Tra cứu không cần đăng nhập (trang /truy-xuat). */
+  /** Tra cứu không cần đăng nhập (trang /trace). */
   resolvePublic: async (code: string): Promise<TraceResolveResult> => {
     return axiosInstance.get<TraceResolveResult, TraceResolveResult>(
       `/trace/public/resolve/${encodeURIComponent(code)}`,

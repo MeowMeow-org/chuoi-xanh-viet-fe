@@ -305,7 +305,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
   return (
     <div className={cn('space-y-0', className)}>
       <div className='py-3'>
-        <p className='mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground'>
+        <p className='mb-2.5 text-sm font-medium text-foreground'>
           Nơi bán
         </p>
 
@@ -381,7 +381,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
 
       {provinceCode != null && (
         <div className='space-y-2 py-3'>
-          <p className='text-[11px] font-semibold uppercase tracking-wider text-muted-foreground'></p>
+          <p className='text-sm font-medium text-foreground'></p>
           <RadioScrollList
             radioName='sidebar-district'
             items={districtsSorted}
@@ -397,7 +397,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
 
           {districtCode != null && (
             <>
-              <p className='pt-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground'>
+              <p className='pt-1 text-sm font-medium text-foreground'>
                 Phường / Xã
               </p>
               <RadioScrollList
@@ -461,7 +461,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
                     data-letter={letter}
                     className='mb-3'
                   >
-                    <p className='sticky top-0 bg-background py-1 text-[11px] font-bold uppercase tracking-widest text-muted-foreground'>
+                    <p className='sticky top-0 bg-background py-1 text-sm font-semibold text-foreground'>
                       {letter}
                     </p>
                     <div className='grid grid-cols-2 gap-x-4 gap-y-0.5'>
@@ -507,7 +507,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
               {dialogProvinceCode != null && (
                 <div className='mt-2 space-y-3 border-t pt-3'>
                   <div className='space-y-1.5'>
-                    <p className='text-[11px] font-semibold uppercase tracking-wider text-muted-foreground'>
+                    <p className='text-sm font-medium text-foreground'>
                       Quận / Huyện
                     </p>
                     <RadioScrollList
@@ -527,7 +527,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
 
                   {dialogDistrictCode != null && (
                     <div className='space-y-1.5'>
-                      <p className='text-[11px] font-semibold uppercase tracking-wider text-muted-foreground'>
+                      <p className='text-sm font-medium text-foreground'>
                         Phường / Xã
                       </p>
                       <RadioScrollList

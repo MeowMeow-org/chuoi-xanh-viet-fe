@@ -15,11 +15,11 @@ import {
   QrCode,
   Loader2,
   MessageSquare,
-  Sparkles,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
 import { toast } from "@/components/ui/toast";
+import { ProductImage } from "@/components/product/ProductImage";
 import { ProductRatingBadge } from "@/components/product/product-rating-badge";
 import { CertificateBadge } from "@/components/certificate/CertificateBadge";
 import { shopService } from "@/services/shop/shopService";
@@ -151,7 +151,7 @@ export default function PublicShopPage() {
 
   return (
     <ConsumerLayout>
-      <div className="container py-4 pb-20 md:pb-8 max-w-5xl space-y-4">
+      <div className="container py-6 pb-20 md:pb-8 space-y-4">
         <Card>
           <CardContent className="p-5 space-y-3">
             <div className="flex items-start gap-4">
@@ -168,7 +168,7 @@ export default function PublicShopPage() {
                 )}
               </div>
               <div className="flex-1 min-w-0 space-y-1">
-                <h1 className="font-bold text-lg">{shop.name}</h1>
+                <h1 className="text-2xl font-bold tracking-tight text-foreground">{shop.name}</h1>
                 <ProductRatingBadge
                   averageRating={shop.average_rating}
                   reviewCount={shop.review_count}
@@ -217,7 +217,7 @@ export default function PublicShopPage() {
                 <MessageSquare className="h-3.5 w-3.5" />
                 Nhắn nông hộ
               </Button>
-              <Link href="/truy-xuat">
+              <Link href="/trace">
                 <Button variant="outline" size="sm" className="gap-1">
                   <QrCode className="h-3.5 w-3.5" /> Truy xuất
                 </Button>
@@ -279,29 +279,19 @@ export default function PublicShopPage() {
             <div className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 ${productsQuery.isFetching ? "opacity-50" : ""}`}>
               {products.map((product) => (
                 <Link key={product.id} href={`/product/${product.id}`}>
-                  <Card className="group hover:shadow-md hover:-translate-y-0.5 hover:border-primary/40 transition-all duration-200 h-full overflow-hidden">
+                  <Card className="h-full overflow-hidden transition-colors hover:border-primary/40">
                     <div className="aspect-square bg-muted/50 overflow-hidden relative">
-                      {product.imageUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={product.imageUrl}
-                          alt={product.name}
-                          className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div className="h-full w-full flex items-center justify-center bg-primary/5">
-                          <Leaf className="h-10 w-10 text-primary/30" />
-                        </div>
-                      )}
+                      <ProductImage
+                        src={product.imageUrl}
+                        alt={product.name}
+                      />
                       {typeof product.rankScore === "number" &&
                         product.rankScore >= 0.55 && (
                           <div className="absolute left-2 top-2">
                             <Badge
                               variant="secondary"
-                              className="gap-0.5 bg-amber-500/95 text-white border-0 text-[10px] px-1.5 py-0 shadow-sm"
+                              className="border-amber-200 bg-amber-50 text-amber-800"
                             >
-                              <Sparkles className="h-3 w-3" />
                               Nổi bật
                             </Badge>
                           </div>

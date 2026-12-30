@@ -14,7 +14,7 @@ const footerLinks = [
   { href: '/', label: 'Trang chủ' },
   { href: '/marketplace', label: 'Chợ nông sản' },
   { href: '/forum', label: 'Diễn đàn' },
-  { href: '/truy-xuat', label: 'Truy xuất nguồn gốc' },
+  { href: '/trace', label: 'Truy xuất nguồn gốc' },
 ];
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {

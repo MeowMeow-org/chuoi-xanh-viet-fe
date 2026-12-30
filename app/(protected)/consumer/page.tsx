@@ -211,7 +211,7 @@ export default function ConsumerHomePage() {
                       </span>
                     </Button>
                   </Link>
-                  <Link href="/truy-xuat" className="min-w-0 shrink">
+                  <Link href="/trace" className="min-w-0 shrink">
                     <Button
                       size="lg"
                       variant="outline"

@@ -278,7 +278,7 @@ export default function HomeClient() {
               </p>
 
               <Link
-                href='/truy-xuat'
+                href='/trace'
                 className='mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[hsl(142,55%,36%)] transition hover:text-[hsl(142,55%,30%)]'
               >
                 <QrCode className='h-3.5 w-3.5' />

@@ -47,7 +47,7 @@ export const Pagination = ({
 
   return (
     <nav
-      aria-label="Pagination"
+      aria-label="Phân trang"
       className={cn("flex items-center justify-center gap-2", className)}
     >
       <Button
@@ -55,7 +55,7 @@ export const Pagination = ({
         size="icon"
         onClick={() => onPageChange(currentPage - 1)}
         disabled={!hasPreviousPage}
-        aria-label="Go to previous page"
+        aria-label="Trang trước"
       >
         <ChevronLeftIcon className="size-4" />
       </Button>
@@ -72,6 +72,7 @@ export const Pagination = ({
               variant={pageItem === currentPage ? "default" : "outline"}
               size="icon"
               onClick={() => onPageChange(pageItem)}
+              aria-label={`Trang ${pageItem}`}
               aria-current={pageItem === currentPage ? "page" : undefined}
             >
               {pageItem}
@@ -85,7 +86,7 @@ export const Pagination = ({
         size="icon"
         onClick={() => onPageChange(currentPage + 1)}
         disabled={!hasNextPage}
-        aria-label="Go to next page"
+        aria-label="Trang sau"
       >
         <ChevronRightIcon className="size-4" />
       </Button>

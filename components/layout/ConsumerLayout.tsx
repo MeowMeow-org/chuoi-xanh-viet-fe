@@ -99,7 +99,7 @@ const mobileNavAdmin: MobileNavItem[] = [
   { to: "/admin", label: "Quản trị", icon: LayoutDashboard },
   { to: "/marketplace", label: "Chợ", icon: Store },
   { to: "/forum", label: "Diễn đàn", icon: Users },
-  { to: "/truy-xuat", label: "Tra cứu", icon: QrCode },
+  { to: "/trace", label: "Tra cứu", icon: QrCode },
   { to: "/", label: "Trang chủ", icon: Leaf },
 ];
 
@@ -279,7 +279,7 @@ export default function ConsumerLayout({
 
           <div className="flex items-center gap-1">
             <Link
-              href="/truy-xuat"
+              href="/trace"
               className="hidden sm:inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-primary/40 bg-primary/5 px-3 text-sm font-semibold text-primary transition hover:bg-primary/10"
               title="Tra cứu nguồn gốc bằng mã lô (CXV-xxx)"
             >
@@ -287,7 +287,7 @@ export default function ConsumerLayout({
               Tra cứu
             </Link>
             <Link
-              href="/truy-xuat"
+              href="/trace"
               className="inline-flex sm:hidden h-9 w-9 items-center justify-center rounded-lg border border-primary/40 bg-primary/5 text-primary transition hover:bg-primary/10"
               title="Tra cứu nguồn gốc"
               aria-label="Tra cứu nguồn gốc"

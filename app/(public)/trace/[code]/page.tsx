@@ -2,37 +2,34 @@
 
 import { use } from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowLeft, Loader2 } from "lucide-react";
+import { AlertTriangle, Loader2 } from "lucide-react";
 
 import ConsumerLayout from "@/components/layout/ConsumerLayout";
-import { PageHeader } from "@/components/shared/PageHeader";
 import TraceSeasonView from "@/components/trace/TraceSeasonView";
-import { traceErrorMessage } from "@/components/trace/traceErrorMessage";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { useTraceResolveQuery } from "@/hooks/useTrace";
+import { BackLink } from "@/components/shared/BackLink";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { traceErrorMessage } from "@/components/trace/traceErrorMessage";
 
-export default function TraceCodePage({
+export default function PublicTraceResultPage({
   params,
 }: {
   params: Promise<{ code: string }>;
 }) {
   const { code } = use(params);
   const decodedCode = decodeURIComponent(code);
-  const { data: resolved, isLoading, isError, error } =
-    useTraceResolveQuery(decodedCode);
+  const { data: resolved, isLoading, isError, error } = useTraceResolveQuery(
+    decodedCode,
+    { publicAccess: true },
+  );
 
   return (
     <ConsumerLayout>
-      <div className="container mx-auto max-w-2xl space-y-4 py-6 pb-20 md:pb-10">
-        <Link
-          href="/truy-xuat"
-          className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "-ml-2 gap-1.5")}
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Nhập mã khác
-        </Link>
+      <div className="container space-y-4 py-6 pb-20 md:pb-8">
+        <BackLink href="/trace">Nhập mã khác</BackLink>
 
         <PageHeader
           title="Truy xuất sản phẩm"
@@ -45,8 +42,7 @@ export default function TraceCodePage({
 
         {isLoading && (
           <div className="flex items-center justify-center py-12 text-sm text-muted-foreground">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Đang tìm sản
-            phẩm...
+            <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Đang tìm sản phẩm...
           </div>
         )}
 
@@ -61,7 +57,7 @@ export default function TraceCodePage({
                 </p>
               </div>
               <Link
-                href="/truy-xuat"
+                href="/trace"
                 className={cn(buttonVariants({ variant: "outline", size: "lg" }), "inline-flex px-4")}
               >
                 Nhập mã khác
@@ -71,7 +67,7 @@ export default function TraceCodePage({
         )}
 
         {!isLoading && resolved && (
-          <TraceSeasonView seasonId={resolved.seasonId} />
+          <TraceSeasonView seasonId={resolved.seasonId} publicAccess />
         )}
       </div>
     </ConsumerLayout>
