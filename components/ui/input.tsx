@@ -15,7 +15,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
               "min-h-11 rounded-lg border-[hsl(142,20%,88%)] bg-[hsl(120,25%,98%)] px-3 py-2.5 text-sm text-foreground file:me-3 file:inline-flex file:h-9 file:cursor-pointer file:rounded-md file:border-0 file:bg-primary file:px-4 file:text-sm file:font-semibold file:text-primary-foreground file:shadow-sm file:transition-colors hover:file:bg-primary/90 active:file:bg-primary/85 disabled:bg-input/50 dark:border-input dark:bg-input/30 dark:disabled:bg-input/80",
             )
           : cn(
-              "h-8 rounded-sm border-input bg-transparent px-2.5 py-1 text-base text-foreground placeholder:text-muted-foreground disabled:bg-input/50 dark:bg-input/30 dark:disabled:bg-input/80",
+              "h-9 max-md:min-h-10 rounded-lg border-input bg-transparent px-2.5 py-1 text-base text-foreground placeholder:text-muted-foreground disabled:bg-input/50 dark:bg-input/30 dark:disabled:bg-input/80",
             ),
         className,
       )}

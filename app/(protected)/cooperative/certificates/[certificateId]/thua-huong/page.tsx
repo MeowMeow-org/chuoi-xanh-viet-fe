@@ -159,7 +159,7 @@ export default function CoopCertThuaHuongPage() {
     !certsQuery.isLoading && certificateId && cert == null;
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+    <div className="container space-y-6 py-6 pb-24 md:pb-10">
       <div className="flex flex-wrap items-start gap-4">
         <Link
           href="/cooperative/certificates"

@@ -7,11 +7,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Package } from "lucide-react";
 import { ErrorState } from "@/components/shared/ErrorState";
+import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { ListSkeleton } from "@/components/shared/Skeletons";
 import { toast } from "@/components/ui/toast";
 import { orderService } from "@/services/order/orderService";
 import type { Order, OrderStatus } from "@/services/order";
+import { ProductImage } from "@/components/product/ProductImage";
 
 const statusMap: Record<OrderStatus, { label: string; color: string }> = {
   pending: { label: "Chờ xác nhận", color: "bg-yellow-100 text-yellow-800" },
@@ -106,23 +108,28 @@ export default function FarmerOrdersPage() {
   const orders: Order[] = data?.items ?? [];
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+    <div className="container space-y-4 py-6 pb-24 md:pb-10">
       <PageHeader
         title="Đơn hàng gian hàng"
         description="Đơn từ khách mua tại các gian hàng của bạn."
       />
 
-      <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+      <div className="no-scrollbar flex gap-2 overflow-x-auto border-b">
         {tabs.map((t) => (
-          <Button
+          <button
             key={t.label}
-            size="sm"
-            variant={activeTab === t.status ? "default" : "outline"}
-            className="shrink-0 text-xs"
+            type="button"
+            aria-pressed={activeTab === t.status}
+            className={cn(
+              "-mb-px min-h-10 shrink-0 cursor-pointer whitespace-nowrap border-b-2 px-3 text-sm font-medium transition-colors",
+              activeTab === t.status
+                ? "border-primary text-primary"
+                : "border-transparent text-muted-foreground hover:text-foreground",
+            )}
             onClick={() => setActiveTab(t.status)}
           >
             {t.label}
-          </Button>
+          </button>
         ))}
       </div>
 
@@ -195,12 +202,10 @@ export default function FarmerOrdersPage() {
                       >
                         <div className="h-10 w-10 shrink-0 overflow-hidden rounded-md bg-muted/50">
                           {item.product.imageUrl ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
+                            <ProductImage
                               src={item.product.imageUrl}
                               alt={item.product.name}
                               className="h-full w-full object-cover"
-                              loading="lazy"
                             />
                           ) : null}
                         </div>

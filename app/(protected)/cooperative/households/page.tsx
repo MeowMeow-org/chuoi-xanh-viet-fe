@@ -40,7 +40,7 @@ export default function CooperativeHouseholdsPage() {
   );
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+    <div className="container space-y-4 py-6 pb-24 md:pb-10">
       <PageHeader
         title="Nông hộ trong HTX"
         description="Danh sách hộ đã được duyệt và gắn với hợp tác xã."

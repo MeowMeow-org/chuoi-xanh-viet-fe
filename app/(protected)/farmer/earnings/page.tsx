@@ -287,7 +287,7 @@ export default function FarmerEarningsPage() {
   }, [effectiveWeekInput]);
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+    <div className="container space-y-6 py-6 pb-24 md:pb-10">
       <PageHeader
         id="onboarding-earnings-header"
         title="Lợi nhuận"

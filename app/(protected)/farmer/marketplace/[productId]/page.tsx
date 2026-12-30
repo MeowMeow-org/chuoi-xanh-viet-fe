@@ -14,6 +14,7 @@ import { useMyShopsQuery } from "@/hooks/useFarmerShop";
 import { cn } from "@/lib/utils";
 import { ProductRatingBadge } from "@/components/product/product-rating-badge";
 import { shopService } from "@/services/shop/shopService";
+import { ProductImage } from "@/components/product/ProductImage";
 
 function formatPrice(v: number | string) {
   const n = typeof v === "string" ? Number(v) : v;
@@ -40,7 +41,7 @@ export default function FarmerProductDetailPage({
 
   if (productQuery.isLoading) {
     return (
-      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+      <div className="container space-y-4 py-6 pb-24 md:pb-10 *:max-w-2xl">
         <BlockSkeleton label="Đang tải sản phẩm" />
       </div>
     );
@@ -48,7 +49,7 @@ export default function FarmerProductDetailPage({
 
   if (productQuery.isError || !productQuery.data) {
     return (
-      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl text-center">
+      <div className="container space-y-4 py-6 pb-24 md:pb-10 *:max-w-2xl text-center">
         <p className="text-muted-foreground">Không tìm thấy sản phẩm</p>
         <Link
           href="/farmer/marketplace"
@@ -68,7 +69,7 @@ export default function FarmerProductDetailPage({
 
   if (!isMine) {
     return (
-      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+      <div className="container space-y-4 py-6 pb-24 md:pb-10 *:max-w-2xl">
         <p className="text-sm text-amber-800">
           Sản phẩm này không thuộc gian hàng của bạn.
         </p>
@@ -83,13 +84,12 @@ export default function FarmerProductDetailPage({
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+    <div className="container space-y-4 py-6 pb-24 md:pb-10 *:max-w-2xl">
       <BackLink href="/farmer/marketplace">Gian hàng</BackLink>
 
       <div className="relative overflow-hidden rounded-xl bg-muted">
         {p.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <ProductImage
             src={p.imageUrl}
             alt=""
             className="max-h-72 w-full object-cover"

@@ -136,7 +136,7 @@ export default function FarmerForumPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-5 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 [&_button]:cursor-pointer [&_button:disabled]:cursor-not-allowed">
+    <div className="container space-y-5 py-6 pb-24 md:pb-10 [&_button]:cursor-pointer [&_button:disabled]:cursor-not-allowed">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight text-foreground">Diễn đàn kỹ thuật</h1>
 

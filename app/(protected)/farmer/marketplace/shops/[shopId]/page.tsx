@@ -24,6 +24,7 @@ import type { PublicProduct } from "@/services/shop";
 import { cn } from "@/lib/utils";
 import { BackLink } from "@/components/shared/BackLink";
 import { BlockSkeleton, ListSkeleton } from "@/components/shared/Skeletons";
+import { ProductImage } from "@/components/product/ProductImage";
 
 type ShopTab = "manage" | "orders" | "reviews";
 
@@ -70,7 +71,7 @@ export default function FarmerShopDetailPage({
   const products: PublicProduct[] = productsPage?.items ?? [];
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+    <div className="container space-y-6 py-6 pb-24 md:pb-10">
       <BackLink href="/farmer/marketplace">Gian hàng của tôi</BackLink>
 
       {loading && (
@@ -104,7 +105,7 @@ export default function FarmerShopDetailPage({
                   <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-muted">
                     {shop.avatar_url ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
+                      <ProductImage
                         src={shop.avatar_url}
                         alt={shop.farms?.name ?? shop.name}
                         className="h-full w-full object-cover"
@@ -275,7 +276,7 @@ export default function FarmerShopDetailPage({
                         <div className="relative h-32 overflow-hidden bg-muted">
                           {p.imageUrl ? (
                             /* eslint-disable-next-line @next/next/no-img-element */
-                            <img
+                            <ProductImage
                               src={p.imageUrl}
                               alt=""
                               className="absolute inset-0 h-full w-full object-cover"

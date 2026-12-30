@@ -134,7 +134,7 @@ export default function FarmerNewShopPage() {
   const nameCount = shopName.length;
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-5 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+    <div className="container space-y-5 py-6 pb-24 md:pb-10 *:max-w-2xl">
       <PageHeader
         back="/farmer/marketplace"
         backLabel="Quay lại danh sách gian hàng"

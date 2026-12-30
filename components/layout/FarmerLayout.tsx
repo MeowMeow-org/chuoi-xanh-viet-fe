@@ -88,7 +88,7 @@ export default function FarmerLayout({
           id="onboarding-farmer-header"
           className="sticky top-0 z-50 border-b border-[hsl(142,14%,88%)] bg-white/95 backdrop-blur supports-backdrop-filter:bg-white/80"
         >
-          <div className="relative mx-auto grid h-14 w-full max-w-screen-2xl grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6 lg:px-10">
+          <div className="container relative grid h-14 grid-cols-[1fr_auto_1fr] items-center">
             <Link
               href="/farmer"
               className="flex w-max shrink-0 items-center gap-2 justify-self-start pl-9 md:pl-0"
@@ -113,6 +113,8 @@ export default function FarmerLayout({
                   <Link
                     key={item.href}
                     href={item.href}
+                    aria-label={item.label}
+                    title={item.label}
                     className={`flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm leading-none transition-colors ${active
                       ? "bg-[hsl(142,71%,45%)]/18 font-semibold shadow-[inset_0_0_0_1px_hsl(142,50%,80%)]"
                       : "text-[hsl(150,6%,38%)] font-medium hover:bg-[hsl(120,10%,92%)] hover:text-[hsl(150,10%,18%)]"
@@ -122,7 +124,7 @@ export default function FarmerLayout({
                       className={`h-4 w-4 ${active ? "text-[hsl(142,71%,34%)]" : ""}`}
                     />
                     <span
-                      className={active ? "text-[hsl(142,71%,34%)]" : ""}
+                      className={`hidden xl:inline ${active ? "text-[hsl(142,71%,34%)]" : ""}`}
                     >
                       {item.label}
                     </span>
@@ -194,15 +196,15 @@ export default function FarmerLayout({
                       <User className="h-4 w-4 text-[hsl(142,71%,35%)]" />
                     )}
                   </span>
-                  <span className="hidden max-w-40 truncate font-semibold 2xl:inline text-[hsl(150,10%,22%)]">
-                    {user?.fullName ?? "Farmer"}
-                  </span>
                 </div>
                 <div
                   className="pointer-events-none invisible absolute right-0 top-full z-60 pt-1 opacity-0 transition-opacity duration-150 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100"
                   role="menu"
                 >
                   <div className="w-52 rounded-lg border border-[hsl(142,14%,88%)] bg-white py-1 shadow-lg">
+                    <p className="truncate border-b px-3 py-2 text-sm font-semibold text-[hsl(150,10%,22%)]">
+                      {user?.fullName ?? "Nông hộ"}
+                    </p>
                     <Link
                       href="/farmer/profile"
                       role="menuitem"
@@ -340,7 +342,7 @@ export default function FarmerLayout({
                   )}
                 </span>
                 <div>
-                  <p className="font-semibold">{user?.fullName ?? "Farmer"}</p>
+                  <p className="font-semibold">{user?.fullName ?? "Nông hộ"}</p>
                   <p className="text-sm text-[hsl(150,7%,45%)]">Vai trò: farmer</p>
                 </div>
               </div>

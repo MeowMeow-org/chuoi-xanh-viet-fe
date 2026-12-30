@@ -18,7 +18,7 @@ export function ProductRatingBadge({
   emptyLabel?: string;
 }) {
   const count = reviewCount ?? 0;
-  const textSize = size === "xs" ? "text-[10px]" : "text-xs";
+  const textSize = size === "xs" ? "text-xs" : "text-xs";
   const starClass = size === "xs" ? "h-3 w-3" : "h-3.5 w-3.5";
 
   if (!count || averageRating == null) {

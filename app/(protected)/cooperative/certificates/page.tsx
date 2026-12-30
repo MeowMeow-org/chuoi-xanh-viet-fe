@@ -108,7 +108,7 @@ export default function CooperativeCertificatesPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+    <div className="container space-y-6 py-6 pb-24 md:pb-10">
       <PageHeader
         title="Chứng chỉ HTX"
         description="Quản lý chứng chỉ cấp cho HTX và danh sách nông hộ được thừa hưởng chứng chỉ. Đồng thời duyệt hồ sơ chứng chỉ do nông hộ thành viên tự nộp."

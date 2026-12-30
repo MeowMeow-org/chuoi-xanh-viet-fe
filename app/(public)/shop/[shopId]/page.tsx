@@ -157,8 +157,7 @@ export default function PublicShopPage() {
             <div className="flex items-start gap-4">
               <div className="relative h-16 w-16 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 overflow-hidden">
                 {shop.avatar_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <ProductImage
                     src={shop.avatar_url}
                     alt={shop.name}
                     className="h-full w-full object-cover"

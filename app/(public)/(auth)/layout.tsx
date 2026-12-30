@@ -54,7 +54,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <div className='absolute inset-0 bg-black/30' />
         </div>
 
-        <div className='relative z-10 mx-auto flex w-full max-w-6xl items-center justify-end px-4 py-8 sm:px-8'>
+        <div className='relative z-10 container flex items-center justify-end py-8'>
           {/* Left branding — desktop only */}
           <div className='mr-12 hidden flex-1 flex-col gap-6 text-white lg:flex'>
             <div>

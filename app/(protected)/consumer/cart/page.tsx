@@ -14,7 +14,7 @@ import {
   ChevronUp,
   Package,
   Info,
-  CheckCircle2,
+  Check,
   AlertCircle,
   X
 } from 'lucide-react';
@@ -22,6 +22,7 @@ import { groupCartByShop, useCartStore } from '@/store/useCartStore';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
 import { PageHeader } from "@/components/shared/PageHeader";
+import { ProductImage } from "@/components/product/ProductImage";
 
 const SHIPPING_FEE_PER_SHOP = 15000;
 
@@ -54,18 +55,18 @@ export default function ConsumerCartPage() {
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
-          className='container py-32 text-center space-y-8 max-w-lg mx-auto'
+          className='container py-20 text-center space-y-5'
         >
           <div className='bg-primary/[0.03] w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-2 border border-primary/5'>
             <ShoppingBag className='h-10 w-10 text-primary/30' />
           </div>
           <div className='space-y-3'>
-            <h2 className='text-3xl font-semibold tracking-tight'>Giỏ hàng của bạn đang trống</h2>
+            <h1 className='text-2xl font-bold tracking-tight'>Giỏ hàng của bạn đang trống</h1>
             <p className='text-muted-foreground max-w-xs mx-auto text-sm leading-relaxed'>
               Khám phá chợ nông sản ngay để ủng hộ nông dân và nhận những thực phẩm tươi sạch nhất nhé!
             </p>
           </div>
-          <Link href='/marketplace' className={cn(buttonVariants({ variant: 'default' }), "rounded-lg px-10 h-12 font-semibold shadow-md shadow-primary/10 hover:shadow-lg transition-all")}>
+          <Link href='/marketplace' className={cn(buttonVariants({ variant: 'default' }), "px-6")}>
             Khám phá chợ ngay
           </Link>
         </motion.div>
@@ -122,7 +123,7 @@ export default function ConsumerCartPage() {
 
   return (
     <ConsumerLayout>
-      <div className='container py-6 pb-40 space-y-8 max-w-4xl mx-auto'>
+      <div className='container py-6 pb-40 space-y-6'>
         <div className='flex flex-col gap-3'>
           <PageHeader
             title='Giỏ hàng'
@@ -142,7 +143,7 @@ export default function ConsumerCartPage() {
           )}
         </div>
 
-        <div className='grid gap-10'>
+        <div className='grid gap-4'>
           <AnimatePresence mode='popLayout'>
             {groups.map((group, index) => {
               const groupItemIds = group.items.map((i) => i.productId);
@@ -163,21 +164,25 @@ export default function ConsumerCartPage() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.05 }}
-                  className='space-y-4'
+                  className='rounded-xl border bg-card shadow-sm'
                 >
-                  <div className='flex items-center justify-between px-2 bg-muted/40 rounded-xl p-2.5 border border-transparent hover:border-border/50 transition-colors'>
+                  <div className='flex items-center justify-between border-b px-3 py-3 md:px-4'>
                     <div className='flex items-center gap-4'>
-                      <label className='flex items-center gap-3 cursor-pointer select-none'>
-                        <div
+                      <div className='flex items-center gap-3'>
+                        <button
+                          type="button"
+                          role="checkbox"
+                          aria-checked={allShopSelected ? true : someShopSelected ? "mixed" : false}
+                          aria-label={`Chọn tất cả sản phẩm của ${group.shopName}`}
                           onClick={() => handleToggleShop(groupItemIds)}
                           className={cn(
-                            "w-5 h-5 rounded-md border transition-all flex items-center justify-center",
-                            allShopSelected ? "bg-primary border-primary" : someShopSelected ? "bg-primary/40 border-primary" : "border-muted-foreground/20 bg-background"
+                            "relative flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border transition-colors after:absolute after:-inset-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                            someShopSelected ? "bg-primary border-primary" : "border-muted-foreground/50 bg-background hover:border-primary"
                           )}
                         >
-                          {allShopSelected && <CheckCircle2 className='h-3.5 w-3.5 text-white' />}
+                          {allShopSelected && <Check className='h-3.5 w-3.5 text-white stroke-[3px]' />}
                           {someShopSelected && !allShopSelected && <Minus className='h-3 w-3 text-white stroke-[3px]' />}
-                        </div>
+                        </button>
                         <div className='flex items-center gap-2 group'>
                           <Store className='h-4 w-4 text-primary' />
                           <Link
@@ -187,11 +192,11 @@ export default function ConsumerCartPage() {
                             {group.shopName}
                           </Link>
                         </div>
-                      </label>
+                      </div>
                     </div>
                   </div>
 
-                  <div className='grid gap-2 border-l border-border/50 ml-2 md:ml-4.5 pl-3 md:pl-6'>
+                  <div className='divide-y'>
                     <AnimatePresence mode='popLayout'>
                       {group.items.map((item) => (
                         <motion.div
@@ -201,25 +206,27 @@ export default function ConsumerCartPage() {
                           animate={{ opacity: 1, x: 0 }}
                           exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.2 } }}
                         >
-                          <div className='p-2 md:p-4 flex items-center gap-3 md:gap-5 transition-all'>
-                            <div
+                          <div className='flex items-center gap-3 px-3 py-4 md:gap-5 md:px-4'>
+                            <button
+                              type="button"
+                              role="checkbox"
+                              aria-checked={selectedProductIds.includes(item.productId)}
+                              aria-label={`Chọn ${item.productName}`}
                               onClick={() => toggleSelectItem(item.productId)}
                               className={cn(
-                                "w-5 h-5 rounded-full border transition-all flex items-center justify-center cursor-pointer shrink-0",
-                                selectedProductIds.includes(item.productId) ? "bg-primary border-primary" : "border-muted-foreground/20 bg-background hover:border-primary/50"
+                                "relative flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border transition-colors after:absolute after:-inset-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                                selectedProductIds.includes(item.productId) ? "bg-primary border-primary" : "border-muted-foreground/50 bg-background hover:border-primary"
                               )}
                             >
-                              {selectedProductIds.includes(item.productId) && <CheckCircle2 className='h-3.5 w-3.5 text-white stroke-[3px]' />}
-                            </div>
+                              {selectedProductIds.includes(item.productId) && <Check className='h-3.5 w-3.5 text-white stroke-[3px]' />}
+                            </button>
 
-                            <div className='relative h-16 w-16 md:h-20 md:w-20 rounded-xl md:rounded-2xl bg-muted border border-border/40 overflow-hidden shrink-0 group'>
+                            <div className='relative h-16 w-16 md:h-20 md:w-20 rounded-lg bg-muted border border-border overflow-hidden shrink-0 group'>
                               {item.imageUrl ? (
-                                // eslint-disable-next-line @next/next/no-img-element -- remote product URLs
-                                <img
+                                <ProductImage
                                   src={item.imageUrl}
                                   alt={item.productName}
                                   className='h-full w-full object-cover group-hover:scale-105 transition-transform duration-700'
-                                  loading='lazy'
                                 />
                               ) : (
                                 <div className='h-full w-full flex items-center justify-center'>
@@ -231,7 +238,7 @@ export default function ConsumerCartPage() {
                             <div className='flex-1 min-w-0 py-1'>
                               <Link
                                 href={`/product/${item.productId}`}
-                                className='font-bold text-sm md:text-lg hover:text-primary transition-colors line-clamp-1 block'
+                                className='font-semibold text-sm md:text-base hover:text-primary transition-colors line-clamp-1 block'
                               >
                                 {item.productName}
                               </Link>
@@ -242,28 +249,28 @@ export default function ConsumerCartPage() {
                                 </p>
                               </div>
 
-                              <div className='flex items-center gap-4 mt-3 sm:hidden'>
-                                <div className='flex items-center border border-border/50 rounded-full h-7 p-0.5 bg-muted/20'>
+                              <div className='mt-2 flex items-center gap-3 sm:hidden'>
+                                <div className='flex items-center border border-border rounded-lg h-10 bg-background'>
                                   <button
-                                    onClick={() => updateQuantity(item.productId, -1)}
-                                    className='h-5.5 w-5.5 flex items-center justify-center rounded-full hover:bg-background transition-all text-muted-foreground hover:text-foreground disabled:opacity-20'
+                                    type='button' aria-label={`Giảm số lượng ${item.productName}`} onClick={() => updateQuantity(item.productId, -1)}
+                                    className='h-9 w-9 flex items-center justify-center rounded-md hover:bg-muted transition-all text-muted-foreground hover:text-foreground disabled:opacity-20'
                                     disabled={item.quantity <= 1}
                                   >
-                                    <Minus className='h-2.5 w-2.5' />
+                                    <Minus className='h-3.5 w-3.5' />
                                   </button>
-                                  <span className='w-6 text-center text-xs font-semibold'>
+                                  <span className='w-6 text-center text-sm font-semibold'>
                                     {item.quantity}
                                   </span>
                                   <button
-                                    onClick={() => updateQuantity(item.productId, 1)}
-                                    className='h-5.5 w-5.5 flex items-center justify-center rounded-full hover:bg-background transition-all text-muted-foreground hover:text-foreground'
+                                    type='button' aria-label={`Tăng số lượng ${item.productName}`} onClick={() => updateQuantity(item.productId, 1)}
+                                    className='h-9 w-9 flex items-center justify-center rounded-md hover:bg-muted transition-all text-muted-foreground hover:text-foreground'
                                   >
-                                    <Plus className='h-2.5 w-2.5' />
+                                    <Plus className='h-3.5 w-3.5' />
                                   </button>
                                 </div>
                                 <button
                                   onClick={() => removeItem(item.productId)}
-                                  className='text-xs font-bold text-rose-500/60 hover:text-rose-500'
+                                  className='min-h-9 px-1 text-sm font-medium text-destructive'
                                 >
                                   Xóa
                                 </button>
@@ -271,10 +278,10 @@ export default function ConsumerCartPage() {
                             </div>
 
                             <div className='hidden sm:flex items-center gap-6 shrink-0'>
-                              <div className='flex items-center border border-border/50 rounded-full h-10 p-1 bg-muted/20'>
+                              <div className='flex items-center border border-border rounded-lg h-10 p-1 bg-muted/20'>
                                 <button
-                                  onClick={() => updateQuantity(item.productId, -1)}
-                                  className='h-8 w-8 flex items-center justify-center rounded-full hover:bg-background transition-all text-muted-foreground hover:text-foreground disabled:opacity-20'
+                                  type='button' aria-label={`Giảm số lượng ${item.productName}`} onClick={() => updateQuantity(item.productId, -1)}
+                                  className='h-8 w-8 flex items-center justify-center rounded-md hover:bg-muted transition-all text-muted-foreground hover:text-foreground disabled:opacity-20'
                                   disabled={item.quantity <= 1}
                                 >
                                   <Minus className='h-3.5 w-3.5' />
@@ -283,20 +290,20 @@ export default function ConsumerCartPage() {
                                   {item.quantity}
                                 </span>
                                 <button
-                                  onClick={() => updateQuantity(item.productId, 1)}
-                                  className='h-8 w-8 flex items-center justify-center rounded-full hover:bg-background transition-all text-muted-foreground hover:text-foreground'
+                                  type='button' aria-label={`Tăng số lượng ${item.productName}`} onClick={() => updateQuantity(item.productId, 1)}
+                                  className='h-8 w-8 flex items-center justify-center rounded-md hover:bg-muted transition-all text-muted-foreground hover:text-foreground'
                                 >
                                   <Plus className='h-3.5 w-3.5' />
                                 </button>
                               </div>
 
                               <div className='flex flex-col items-end min-w-[120px]'>
-                                <p className='text-xl font-semibold text-foreground tracking-tight'>
+                                <p className='text-base font-semibold text-foreground'>
                                   {(item.price * item.quantity).toLocaleString('vi-VN')} đ
                                 </p>
                                 <button
                                   onClick={() => removeItem(item.productId)}
-                                  className='flex items-center gap-1.5 mt-1.5 text-xs font-bold text-muted-foreground/60 hover:text-rose-500 transition-colors'
+                                  className='flex items-center gap-1.5 mt-1.5 text-sm font-medium text-muted-foreground hover:text-destructive transition-colors'
                                 >
                                   <Trash2 className='h-3 w-3' /> Xóa
                                 </button>
@@ -314,7 +321,7 @@ export default function ConsumerCartPage() {
                     </AnimatePresence>
                   </div>
 
-                  <div className='flex items-center justify-between text-sm text-muted-foreground pt-4 px-2 border-t border-dashed border-border/60 mt-2'>
+                  <div className='flex items-center justify-between text-sm text-muted-foreground border-t px-3 py-3 md:px-4'>
                     <span>Tạm tính gian hàng</span>
                     <span className='text-foreground'>{groupSubtotal.toLocaleString('vi-VN')}đ</span>
                   </div>
@@ -326,8 +333,8 @@ export default function ConsumerCartPage() {
       </div>
 
       {/* Elegant Checkout Bar */}
-      <div className="fixed bottom-[56px] md:bottom-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-xl border-t border-border/10 shadow-[0_-8px_30px_rgb(0,0,0,0.04)]">
-        <div className='container max-w-5xl py-5 sm:py-7 relative'>
+      <div className="fixed bottom-14 md:bottom-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-xl border-t border-border/10 shadow-[0_-8px_30px_rgb(0,0,0,0.04)]">
+        <div className='container relative py-3'>
           {/* Refined Summary View */}
           <AnimatePresence>
             {isSummaryExpand && (
@@ -335,11 +342,11 @@ export default function ConsumerCartPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
-                className='absolute bottom-full left-0 right-0 bg-background border border-border/50 rounded-[1.5rem] shadow-[0_-20px_50px_rgba(0,0,0,0.05)] p-5 md:p-8 space-y-5 md:space-y-6 mx-4 mb-4'
+                className='absolute bottom-full left-0 right-0 bg-background border border-border/50 rounded-xl shadow-lg p-5 space-y-4 mx-4 mb-3 md:left-auto md:w-96 md:mx-6'
               >
                 <div className='flex items-center justify-between'>
-                  <h3 className='text-lg md:text-xl font-semibold italic'>Chi tiết thanh toán</h3>
-                  <button onClick={() => setIsSummaryExpand(false)} className='p-2 bg-muted rounded-full hover:bg-muted/80 transition-colors'>
+                  <h3 className='text-base font-semibold'>Chi tiết thanh toán</h3>
+                  <button type='button' aria-label='Đóng chi tiết' onClick={() => setIsSummaryExpand(false)} className='p-2 bg-muted rounded-full hover:bg-muted/80 transition-colors'>
                     <X className='h-4 w-4 text-muted-foreground' />
                   </button>
                 </div>
@@ -353,7 +360,7 @@ export default function ConsumerCartPage() {
                       <span className='text-muted-foreground font-medium text-xs md:text-sm block'>
                         Phí vận chuyển
                       </span>
-                      <span className='text-xs text-muted-foreground/60 font-bold'>
+                      <span className='text-xs text-muted-foreground'>
                         {selectedGroups.length} kiện từ {selectedGroups.length} nhà vườn
                       </span>
                     </div>
@@ -362,10 +369,10 @@ export default function ConsumerCartPage() {
                   <div className='h-px bg-dashed-border bg-border/40 my-1' />
                   <div className='flex justify-between items-center px-1'>
                     <div className='space-y-0.5'>
-                      <span className='text-base md:text-lg font-semibold text-primary'>Tổng thanh toán</span>
-                      <p className='text-xs text-muted-foreground italic font-medium'>Đã bao gồm thuế và phí dịch vụ</p>
+                      <span className='text-sm font-semibold'>Tổng thanh toán</span>
+                      <p className='text-xs text-muted-foreground'>Đã bao gồm thuế và phí dịch vụ</p>
                     </div>
-                    <span className='text-2xl md:text-4xl font-semibold text-primary tracking-tighter'>
+                    <span className='text-xl font-bold text-primary'>
                       {selectedTotal.toLocaleString('vi-VN')}đ
                     </span>
                   </div>
@@ -374,7 +381,7 @@ export default function ConsumerCartPage() {
                 {selectedGroups.length > 1 && (
                   <div className='bg-primary/[0.02] p-4 rounded-2xl border border-primary/10 flex gap-3 items-center'>
                     <Info className='h-4 w-4 text-primary shrink-0' />
-                    <p className='text-xs text-primary/80 font-medium leading-relaxed italic'>
+                    <p className='text-xs text-primary/80 font-medium leading-relaxed'>
                       Đơn hàng được gửi trực tiếp từ <span className='font-semibold'>{selectedGroups.length} nhà vườn</span> để đảm bảo độ tươi ngon nhất.
                     </p>
                   </div>
@@ -383,58 +390,59 @@ export default function ConsumerCartPage() {
             )}
           </AnimatePresence>
 
-          <div className='flex items-center justify-between gap-4'>
-            <div className='flex items-center gap-4 md:gap-8'>
-              <label className='flex items-center gap-2 md:gap-3 cursor-pointer select-none group'>
-                <div
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleToggleAll();
-                  }}
+          <div className='flex items-center justify-between gap-2'>
+            <div className='flex items-center gap-3 md:gap-8'>
+              <button
+                type="button"
+                role="checkbox"
+                aria-checked={isAllSelected ? true : !isNoneSelected ? "mixed" : false}
+                onClick={handleToggleAll}
+                className='flex min-h-10 cursor-pointer items-center gap-2 whitespace-nowrap rounded-md text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+              >
+                <span
                   className={cn(
-                    "w-5 h-5 md:w-6 md:h-6 rounded-lg border transition-all flex items-center justify-center",
-                    isAllSelected ? "bg-primary border-primary" : !isNoneSelected ? "bg-primary/30 border-primary" : "border-muted-foreground/20 bg-background group-hover:border-primary/50"
+                    "flex h-5 w-5 items-center justify-center rounded-[5px] border transition-colors",
+                    isNoneSelected ? "border-muted-foreground/50 bg-background" : "border-primary bg-primary"
                   )}
                 >
-                  {isAllSelected && <CheckCircle2 className='h-3.5 w-3.5 md:h-4 md:w-4 text-white stroke-[3px]' />}
-                  {!isAllSelected && !isNoneSelected && <Minus className='h-3.5 w-3.5 md:h-4 md:w-4 text-white stroke-[3px]' />}
-                </div>
-                <div className='flex flex-col'>
-                  <span className='text-xs md:text-sm font-semibold text-foreground/80'>Tất cả</span>
-                  <p className='hidden sm:block text-xs text-muted-foreground font-bold tracking-widest'>{items.length} món</p>
-                </div>
-              </label>
+                  {isAllSelected && <Check className='h-3.5 w-3.5 text-white stroke-[3px]' />}
+                  {!isAllSelected && !isNoneSelected && <Minus className='h-3 w-3 text-white stroke-[3px]' />}
+                </span>
+                Tất cả
+              </button>
 
               {!isNoneSelected && (
                 <button
                   onClick={() => removeItems(selectedProductIds)}
-                  className='text-xs font-semibold text-rose-500/80 hover:text-rose-600 transition-colors sm:border-l sm:border-border/40 sm:pl-8 flex items-center'
+                  className='flex min-h-10 cursor-pointer items-center text-sm font-medium text-destructive'
                 >
-                  XÓA <span className='hidden sm:inline ml-1'>({selectedItems.length})</span>
+                  Xóa <span className='hidden sm:inline ml-1'>({selectedItems.length})</span>
                 </button>
               )}
             </div>
 
-            <div className='flex items-center gap-4 md:gap-10 ml-auto'>
-              <div
-                className='flex flex-col items-end cursor-pointer select-none leading-tight'
+            <div className='flex items-center gap-3 md:gap-6 ml-auto'>
+              <button
+                type='button'
+                aria-expanded={isSummaryExpand}
+                className='flex cursor-pointer flex-col items-end leading-tight'
                 onClick={() => setIsSummaryExpand(!isSummaryExpand)}
               >
-                <div className='flex items-center gap-1 opacity-60 hover:opacity-100 transition-opacity'>
+                <div className='flex items-center gap-1 text-muted-foreground'>
                   <span className='text-xs font-semibold'>Chi tiết</span>
                   <ChevronUp className={cn('h-3 md:h-3.5 w-3 md:w-3.5 text-primary transition-transform duration-500', isSummaryExpand ? 'rotate-180' : 'rotate-0')} />
                 </div>
                 <div className='flex items-baseline gap-0.5'>
-                  <span className='text-xl md:text-3xl font-semibold text-primary tracking-tighter'>
+                  <span className='text-xl font-bold text-primary'>
                     {selectedTotal.toLocaleString('vi-VN')}
                   </span>
-                  <span className='text-xs md:text-sm font-semibold text-primary tracking-tighter'>đ</span>
+                  <span className='text-sm font-bold text-primary'>đ</span>
                 </div>
-              </div>
+              </button>
 
               <Button
                 size='lg'
-                className='h-10 md:h-14 px-5 md:px-16 rounded-lg font-semibold text-xs md:text-base shadow-lg shadow-primary/10 hover:shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all text-white disabled:opacity-40 disabled:scale-100'
+                className='h-10 px-4 md:px-10'
                 disabled={isNoneSelected}
                 onClick={handleCheckout}
               >

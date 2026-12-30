@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import ConsumerLayout from "@/components/layout/ConsumerLayout";
 import { Card } from "@/components/ui/card";
+import { roleLabel } from "@/lib/roleLabel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useChatConversationsQuery } from "@/hooks/useChatUnread";
@@ -262,7 +263,7 @@ function MessagesPageInner() {
                                   {unread > 99 ? "99+" : unread}
                                 </span>
                               )}
-                              <span className="text-[10px] text-muted-foreground">
+                              <span className="text-xs text-muted-foreground">
                                 {formatTime(timeIso)}
                               </span>
                             </div>
@@ -275,7 +276,7 @@ function MessagesPageInner() {
                                 : "text-muted-foreground",
                             )}
                           >
-                            <span className="capitalize">{peer.role}</span>
+                            {roleLabel(peer.role)}
                             {conv.lastMessagePreview?.trim()
                               ? ` · ${conv.lastMessagePreview}`
                               : ""}
@@ -313,8 +314,8 @@ function MessagesPageInner() {
                         {getPeer(selectedConversation, userId).fullName ??
                           "Người dùng"}
                       </p>
-                      <p className="text-[11px] text-muted-foreground capitalize">
-                        {getPeer(selectedConversation, userId).role}
+                      <p className="text-xs text-muted-foreground">
+                        {roleLabel(getPeer(selectedConversation, userId).role)}
                       </p>
                     </div>
                   </header>
@@ -349,7 +350,7 @@ function MessagesPageInner() {
                                 {msg.content}
                               </p>
                               <p
-                                className={`text-[10px] mt-0.5 ${
+                                className={`text-xs mt-0.5 ${
                                   mine
                                     ? "text-primary-foreground/70"
                                     : "text-muted-foreground"

@@ -199,7 +199,7 @@ export default function TraceSeasonView({
     <div className="space-y-4">
       {(headerTitle || headerSubtitle) && (
         <div>
-          {headerTitle && <h1 className="text-xl font-bold">{headerTitle}</h1>}
+          {headerTitle && <h1 className="text-2xl font-bold tracking-tight text-foreground">{headerTitle}</h1>}
           {headerSubtitle && (
             <p className="mt-1 text-sm text-muted-foreground">
               {headerSubtitle}
@@ -304,7 +304,7 @@ export default function TraceSeasonView({
                 <h3 className="text-base font-bold leading-tight">
                   Kiểm tra AI (tự động)
                 </h3>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Kết quả phân tích nhật ký đã lưu trên hệ thống — chỉ mang tính
                   tham khảo, không thay thế kiểm định chính thức.
                 </p>
@@ -345,7 +345,7 @@ export default function TraceSeasonView({
                     >
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-semibold">{v.title}</span>
-                        <Badge variant="secondary" className="text-[10px]">
+                        <Badge variant="secondary" className="text-xs">
                           {VIOLATION_SEVERITY_LABEL[v.severity] ?? v.severity}
                         </Badge>
                       </div>
@@ -368,7 +368,7 @@ export default function TraceSeasonView({
 
             {latestAiScan.summary ? (
               <div className="rounded-md border bg-background/80 p-3">
-                <p className="text-[11px] font-semibold text-muted-foreground">
+                <p className="text-xs font-semibold text-muted-foreground">
                   Nhận xét tổng hợp
                 </p>
                 <p className="mt-1 text-sm leading-relaxed">
@@ -544,14 +544,14 @@ function TimelineItem({
         <div className="mb-1 flex flex-wrap items-center gap-2">
           <span className="text-sm font-bold">{meta.label}</span>
           {isInspection && (
-            <Badge variant="outline" className="gap-1 text-[10px]">
+            <Badge variant="outline" className="gap-1 text-xs">
               <ClipboardCheck className="h-3 w-3" />
               HTX
             </Badge>
           )}
           {verdict && VERDICT_LABEL[verdict] && (
             <Badge
-              className={`border-0 text-[10px] ${VERDICT_LABEL[verdict].className}`}
+              className={`border-0 text-xs ${VERDICT_LABEL[verdict].className}`}
             >
               {VERDICT_LABEL[verdict].label}
             </Badge>

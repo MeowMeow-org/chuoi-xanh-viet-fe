@@ -344,7 +344,7 @@ export function NotificationsPopover({
                           ) : null}
                           <p
                             className={cn(
-                              "mt-1 text-[10px]",
+                              "mt-1 text-xs",
                               isCoop || isFarmer || isAdmin
                                 ? "text-[hsl(150,8%,48%)]"
                                 : "text-muted-foreground",
@@ -384,7 +384,7 @@ export function NotificationsPopover({
           >
             <span
               className={cn(
-                "text-[11px] tabular-nums",
+                "text-xs tabular-nums",
                 isCoop || isFarmer || isAdmin
                   ? "text-[hsl(150,7%,45%)]"
                   : "text-muted-foreground",
@@ -397,7 +397,7 @@ export function NotificationsPopover({
               variant="outline"
               size="sm"
               className={cn(
-                "h-7 text-[11px]",
+                "h-7 text-xs",
                 (isCoop || isFarmer || isAdmin) && "border-[hsl(142,71%,45%)]/40",
               )}
               disabled={unreadTotal === 0 || markAllMutation.isPending}

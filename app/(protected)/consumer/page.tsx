@@ -28,6 +28,7 @@ import { shopService } from "@/services/shop/shopService";
 import type { PublicProduct, ShopSummary } from "@/services/shop";
 import { getStoredMarketplaceProvinceForApi } from "@/lib/location/marketplaceRegions";
 import type { ConsumerFarmersMapDialogProps } from "@/components/maps/ConsumerFarmersMapDialog";
+import { ProductImage } from "@/components/product/ProductImage";
 
 const ConsumerFarmersMapDialog = dynamic<ConsumerFarmersMapDialogProps>(
   () => import("@/components/maps/ConsumerFarmersMapDialog"),
@@ -344,12 +345,10 @@ export default function ConsumerHomePage() {
                       <Card className="group hover:shadow-lg hover:-translate-y-0.5 hover:border-primary/40 transition-all duration-200 h-full overflow-hidden">
                         <div className="aspect-square bg-muted/50 overflow-hidden relative">
                           {product.imageUrl ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
+                            <ProductImage
                               src={product.imageUrl}
                               alt={product.name}
                               className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
-                              loading="lazy"
                             />
                           ) : (
                             <div className="h-full w-full flex items-center justify-center bg-primary/5">
@@ -461,12 +460,10 @@ export default function ConsumerHomePage() {
                           <div className="absolute -bottom-5 left-3">
                             <div className="h-12 w-12 rounded-xl border-2 border-white bg-white shadow-md overflow-hidden flex items-center justify-center">
                               {shop.avatar_url ? (
-                                // eslint-disable-next-line @next/next/no-img-element
-                                <img
+                                <ProductImage
                                   src={shop.avatar_url}
                                   alt={shop.name}
                                   className="h-full w-full object-cover"
-                                  loading="lazy"
                                 />
                               ) : (
                                 <div className="h-full w-full bg-primary/10 flex items-center justify-center">

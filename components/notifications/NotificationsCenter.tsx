@@ -69,13 +69,11 @@ export function NotificationsCenter({
   return (
     <div
       className={cn(
-        variant === "consumer"
-          ? "mx-auto w-full max-w-2xl space-y-4 px-4 py-4 pb-20 sm:px-6 md:max-w-3xl md:pb-8 lg:px-8"
-          : "mx-auto w-full max-w-6xl px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8",
+        "container py-6 pb-24 md:pb-10",
         className,
       )}
     >
-      <div className={cn("space-y-4", variant !== "consumer" && "max-w-3xl")}>
+      <div className="max-w-3xl space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h1
@@ -181,13 +179,13 @@ export function NotificationsCenter({
                 <CardContent
                   className={cn(
                     "flex items-start gap-3",
-                    isCoop || isFarmer ? "p-4" : "p-3",
+                    "p-4",
                   )}
                 >
                   <div
                     className={cn(
                       "flex shrink-0 items-center justify-center rounded-full",
-                      isCoop || isFarmer ? "h-10 w-10" : "h-9 w-9",
+                      "h-10 w-10",
                       !n.read
                         ? isCoop || isFarmer
                           ? "bg-[hsl(142,71%,45%)]/10"
@@ -243,7 +241,7 @@ export function NotificationsCenter({
                     </p>
                     <p
                       className={cn(
-                        "text-[10px]",
+                        "text-xs",
                         isCoop
                           ? "text-[hsl(150,8%,45%)]"
                           : "text-muted-foreground",

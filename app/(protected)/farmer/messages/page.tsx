@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, Loader2, MessageSquare, Send, User } from "lucide-react";
 
+import { roleLabel } from "@/lib/roleLabel";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -183,7 +184,7 @@ export default function FarmerMessagesPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+    <div className="container space-y-4 py-6 pb-24 md:pb-10">
       <PageHeader title="Tin nhắn" />
       <Card className="overflow-hidden">
         <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] h-[calc(100vh-220px)] min-h-[500px]">
@@ -271,7 +272,7 @@ export default function FarmerMessagesPage() {
                               : "text-muted-foreground",
                           )}
                         >
-                          <span className="capitalize">{peer.role}</span>
+                          {roleLabel(peer.role)}
                           {conv.lastMessagePreview?.trim()
                             ? ` · ${conv.lastMessagePreview}`
                             : ""}
@@ -305,8 +306,8 @@ export default function FarmerMessagesPage() {
                     <p className="font-semibold text-sm">
                       {getPeer(selectedConversation, userId).fullName ?? "Người dùng"}
                     </p>
-                    <p className="text-xs text-muted-foreground capitalize">
-                      {getPeer(selectedConversation, userId).role}
+                    <p className="text-xs text-muted-foreground">
+                      {roleLabel(getPeer(selectedConversation, userId).role)}
                     </p>
                   </div>
                 </header>

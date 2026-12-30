@@ -227,7 +227,7 @@ export default function AuthModal({ open, view, onClose, onChange, onLogin, onRe
                                             tabIndex={-1}
                                             onClick={() => setShowPassword((current) => !current)}
                                             aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
-                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-[hsl(150,5%,45%)] hover:text-[hsl(150,10%,20%)]"
+                                            className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-3 text-[hsl(150,5%,45%)] hover:text-[hsl(150,10%,20%)]"
                                         >
                                             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                                         </button>
@@ -312,7 +312,7 @@ export default function AuthModal({ open, view, onClose, onChange, onLogin, onRe
                                         tabIndex={-1}
                                         onClick={() => setShowRegisterPassword((current) => !current)}
                                         aria-label={showRegisterPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[hsl(150,5%,45%)] hover:text-[hsl(150,10%,20%)]"
+                                        className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-3 text-[hsl(150,5%,45%)] hover:text-[hsl(150,10%,20%)]"
                                     >
                                         {showRegisterPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                                     </button>
@@ -336,7 +336,7 @@ export default function AuthModal({ open, view, onClose, onChange, onLogin, onRe
                                         tabIndex={-1}
                                         onClick={() => setShowRegisterConfirmPassword((current) => !current)}
                                         aria-label={showRegisterConfirmPassword ? "Ẩn xác nhận mật khẩu" : "Hiện xác nhận mật khẩu"}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[hsl(150,5%,45%)] hover:text-[hsl(150,10%,20%)]"
+                                        className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-3 text-[hsl(150,5%,45%)] hover:text-[hsl(150,10%,20%)]"
                                     >
                                         {showRegisterConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                                     </button>

@@ -250,7 +250,7 @@ export default function ConsumerLayout({
             <span className="gradient-green flex items-center justify-center rounded-lg p-1.5">
               <Leaf className="h-5 w-5 text-white" />
             </span>
-            <span className="whitespace-nowrap text-lg font-bold leading-none text-[hsl(150,10%,22%)]">
+            <span className="whitespace-nowrap text-base font-bold leading-none text-[hsl(150,10%,22%)] max-[359px]:text-sm min-[400px]:text-lg">
               Chuỗi Xanh Việt
             </span>
           </Link>
@@ -305,25 +305,12 @@ export default function ConsumerLayout({
             </Link>
             <Link
               href="/trace"
-              className="inline-flex xl:hidden h-9 w-9 items-center justify-center rounded-lg border border-primary/40 bg-primary/5 text-primary transition hover:bg-primary/10"
+              className="inline-flex max-[374px]:hidden xl:hidden h-9 w-9 items-center justify-center rounded-lg border border-primary/40 bg-primary/5 text-primary transition hover:bg-primary/10"
               title="Tra cứu nguồn gốc"
               aria-label="Tra cứu nguồn gốc"
             >
               <QrCode className="h-4 w-4" />
             </Link>
-            {AI_ENABLED && isGuest && (
-              <button
-                type="button"
-                onClick={() => setAiOpen((open) => !open)}
-                aria-expanded={aiOpen}
-                aria-label="Hỏi AI"
-                title="Hỏi thử trợ lý AI, không cần đăng nhập"
-                className="ml-1 hidden h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 text-sm font-semibold text-foreground transition hover:bg-accent md:inline-flex"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span className="hidden lg:inline">Hỏi AI</span>
-              </button>
-            )}
             <div className="hidden md:flex items-center gap-1">
               {isConsumer && (
                 <>
@@ -524,7 +511,7 @@ export default function ConsumerLayout({
                     href={to}
                     onClick={() => setMenuOpen(false)}
                     className={cn(
-                      "flex items-center gap-3 rounded-none px-4 py-3 text-base font-medium transition-colors",
+                      "flex items-center gap-3 rounded-lg px-4 py-3 text-base font-medium transition-colors",
                       active
                         ? "bg-[hsl(142,71%,45%)] text-white"
                         : "text-muted-foreground hover:bg-[hsl(120,10%,92%)]",
@@ -535,6 +522,19 @@ export default function ConsumerLayout({
                   </Link>
                 );
               })}
+            <Link
+              href="/trace"
+              onClick={() => setMenuOpen(false)}
+              className={cn(
+                "flex items-center gap-3 rounded-lg px-4 py-3 text-base font-medium transition-colors",
+                isActive("/trace")
+                  ? "bg-[hsl(142,71%,45%)] text-white"
+                  : "text-muted-foreground hover:bg-[hsl(120,10%,92%)]",
+              )}
+            >
+              <QrCode className="h-5 w-5" />
+              Tra cứu
+            </Link>
             {isConsumer && (
               <div className="my-2 border-t pt-2">
                 {sideNav.map((item) => (
@@ -543,7 +543,7 @@ export default function ConsumerLayout({
                     href={item.to}
                     onClick={() => setMenuOpen(false)}
                     className={cn(
-                      "flex items-center gap-3 rounded-none px-4 py-3 text-base font-medium transition-colors",
+                      "flex items-center gap-3 rounded-lg px-4 py-3 text-base font-medium transition-colors",
                       isActive(item.to)
                         ? "bg-[hsl(142,71%,45%)] text-white"
                         : "text-muted-foreground hover:bg-[hsl(120,10%,92%)]",
@@ -555,7 +555,7 @@ export default function ConsumerLayout({
                       chatConversationsWithUnread > 0 && (
                         <span
                           className={cn(
-                            "ml-auto rounded-none px-1.5 py-0.5 text-[10px] font-medium tabular-nums",
+                            "ml-auto rounded-lg px-1.5 py-0.5 text-[10px] font-medium tabular-nums",
                             isActive(item.to)
                               ? "bg-white/20 text-white"
                               : "bg-destructive/15 text-destructive",
@@ -570,7 +570,7 @@ export default function ConsumerLayout({
                       unreadNotifs > 0 && (
                         <span
                           className={cn(
-                            "ml-auto rounded-none px-1.5 py-0.5 text-[10px] font-medium tabular-nums",
+                            "ml-auto rounded-lg px-1.5 py-0.5 text-[10px] font-medium tabular-nums",
                             isActive(item.to)
                               ? "bg-white/20 text-white"
                               : "bg-[hsl(142,71%,45%)]/15 text-[hsl(142,71%,34%)]",
@@ -586,7 +586,7 @@ export default function ConsumerLayout({
             {user && (
               <>
                 <div className="mt-2 flex items-center gap-3 border-t px-4 py-3 pt-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-none bg-primary/10">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                     <User className="h-5 w-5 text-primary" />
                   </div>
                   <div>
@@ -603,7 +603,7 @@ export default function ConsumerLayout({
                     logout();
                   }}
                   disabled={isLoggingOut}
-                  className="flex w-full items-center gap-3 rounded-none border-t px-4 py-3 text-left text-sm font-medium text-destructive transition-colors hover:bg-destructive/5 hover:text-destructive/80 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center gap-3 rounded-lg border-t px-4 py-3 text-left text-sm font-medium text-destructive transition-colors hover:bg-destructive/5 hover:text-destructive/80 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <LogOut className="h-5 w-5" />
                   {isLoggingOut ? "Đang đăng xuất..." : "Đăng xuất"}
@@ -615,14 +615,14 @@ export default function ConsumerLayout({
                 <Link
                   href={withNext("/login")}
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-none border px-3 py-2.5 text-sm font-semibold text-foreground hover:bg-accent"
+                  className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border px-2 py-2.5 text-sm font-semibold text-foreground hover:bg-accent"
                 >
                   <LogIn className="h-4 w-4" /> Đăng nhập
                 </Link>
                 <Link
                   href="/register"
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex items-center justify-center rounded-none bg-[hsl(142,71%,45%)] px-3 py-2.5 text-sm font-semibold text-white! transition hover:bg-[hsl(142,71%,40%)]"
+                  className="inline-flex items-center justify-center rounded-lg bg-[hsl(142,71%,45%)] px-3 py-2.5 text-sm font-semibold text-white! transition hover:bg-[hsl(142,71%,40%)]"
                 >
                   Đăng ký
                 </Link>
@@ -643,18 +643,6 @@ export default function ConsumerLayout({
         )}
       >
         <div className="flex w-full justify-around overflow-x-auto py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {/* Topbar điện thoại đã kín chỗ nên nút hỏi AI của khách nằm ở thanh dưới. */}
-          {AI_ENABLED && isGuest && (
-            <button
-              type="button"
-              onClick={() => setAiOpen(true)}
-              aria-expanded={aiOpen}
-              className="order-1 flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-xs font-medium leading-tight text-muted-foreground transition-colors hover:bg-[hsl(120,12%,96%)]"
-            >
-              <MessageCircle className="h-5 w-5 shrink-0" />
-              Hỏi AI
-            </button>
-          )}
           {mobileNav.map((item) => {
             const active = isActive(item.to);
             const Icon = item.icon;
@@ -674,7 +662,6 @@ export default function ConsumerLayout({
                   }
                 }}
                 className={cn(
-                  item.to === "/login" && "order-2",
                   "relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-xs leading-tight transition-colors",
                   active
                     ? "bg-[hsl(142,71%,45%)]/18 text-[hsl(142,71%,30%)] shadow-[inset_0_0_0_1px_hsl(142,50%,80%)]"
@@ -708,8 +695,30 @@ export default function ConsumerLayout({
         </div>
       </nav>
 
-      {isGuest && aiOpen && (
-        <GuestChatPanel onClose={closeAi} loginHref={withNext("/login")} />
+      {AI_ENABLED && isGuest && (
+        <>
+          <button
+            type="button"
+            onClick={() => setAiOpen((open) => !open)}
+            aria-expanded={aiOpen}
+            aria-label={aiOpen ? "Đóng khung hỏi AI" : "Hỏi AI"}
+            title={aiOpen ? "Đóng" : "Hỏi AI"}
+            className={cn(
+              "fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg transition-colors hover:bg-[hsl(142,71%,38%)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 md:bottom-6 md:right-6",
+              // Trang sản phẩm trên điện thoại có thêm thanh mua hàng phía trên thanh điều hướng
+              pathname.startsWith("/product/") ? "bottom-36" : "bottom-20",
+            )}
+          >
+            {aiOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <MessageCircle className="h-6 w-6" />
+            )}
+          </button>
+          {aiOpen && (
+            <GuestChatPanel onClose={closeAi} loginHref={withNext("/login")} />
+          )}
+        </>
       )}
     </div>
   );

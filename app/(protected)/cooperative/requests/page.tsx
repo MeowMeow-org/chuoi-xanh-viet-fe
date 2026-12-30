@@ -49,7 +49,7 @@ export default function CooperativeRequestsPage() {
   const isBusy = isApproving || isRejecting;
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+    <div className="container space-y-4 py-6 pb-24 md:pb-10">
       <PageHeader
         title="Yêu cầu tham gia"
         description="Duyệt hoặc từ chối hồ sơ nông hộ đăng ký vào HTX. Có thể thêm ghi chú gửi kèm thông báo cho nông hộ."

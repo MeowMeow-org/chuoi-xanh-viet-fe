@@ -107,7 +107,7 @@ export default function FarmerPage() {
   ] as const;
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+    <div className="container space-y-6 py-6 pb-24 md:pb-10">
       <PageHeader
         title="Tổng quan"
         description="Xem nhanh nông trại, gian hàng, đơn từ khách và sản phẩm đang đăng bán."

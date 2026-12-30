@@ -104,7 +104,7 @@ export function GuestChatPanel({ onClose, loginHref }: GuestChatPanelProps) {
     <section
       role="dialog"
       aria-labelledby="guest-chat-title"
-      className="fixed inset-x-0 bottom-0 top-14 z-60 flex flex-col border bg-card text-card-foreground shadow-lg md:inset-x-auto md:bottom-auto md:right-4 md:top-16 md:h-[min(34rem,calc(100dvh-5rem))] md:w-96 md:rounded-xl"
+      className="fixed inset-x-0 bottom-0 top-14 z-60 flex flex-col border bg-card text-card-foreground shadow-lg md:inset-x-auto md:bottom-24 md:right-6 md:top-auto md:h-[min(34rem,calc(100dvh-10.5rem))] md:w-96 md:rounded-xl"
     >
       <header className="flex items-start justify-between gap-2 border-b px-4 py-3">
         <div className="min-w-0">

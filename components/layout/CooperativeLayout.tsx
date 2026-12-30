@@ -73,7 +73,7 @@ export default function CooperativeLayout({
   return (
     <div className="flex min-h-screen flex-col bg-[hsl(120,20%,98%)] text-[hsl(150,10%,15%)]">
       <header className="sticky top-0 z-50 border-b border-[hsl(142,14%,88%)] bg-white/95 backdrop-blur supports-backdrop-filter:bg-white/80">
-        <div className="relative mx-auto grid h-14 w-full max-w-screen-2xl grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6 lg:px-10">
+        <div className="container relative grid h-14 grid-cols-[1fr_auto_1fr] items-center">
           <Link
             href="/cooperative"
             className="flex w-max shrink-0 items-center gap-2 justify-self-start pl-9 md:pl-0"
@@ -95,6 +95,8 @@ export default function CooperativeLayout({
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-label={item.label}
+                  title={item.label}
                   className={cn(
                     "flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm leading-none transition-colors",
                     active
@@ -108,7 +110,7 @@ export default function CooperativeLayout({
                       active && "text-[hsl(142,71%,34%)]",
                     )}
                   />
-                  <span className={active ? "text-[hsl(142,71%,34%)]" : ""}>
+                  <span className={cn("hidden lg:inline", active && "text-[hsl(142,71%,34%)]")}>
                     {item.label}
                   </span>
                 </Link>
@@ -129,11 +131,12 @@ export default function CooperativeLayout({
                 className="flex cursor-default select-none items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none transition-colors hover:bg-[hsl(120,10%,94%)] focus-visible:ring-2 focus-visible:ring-[hsl(142,71%,45%)] focus-visible:ring-offset-2"
                 tabIndex={0}
                 aria-haspopup="menu"
+                aria-label={`Tài khoản ${displayName}`}
               >
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[hsl(142,71%,45%)]/15">
                   <User className="h-4 w-4 text-[hsl(142,71%,35%)]" />
                 </span>
-                <span className="max-w-40 truncate font-semibold text-[hsl(150,10%,22%)]">
+                <span className="hidden max-w-40 truncate font-semibold xl:inline text-[hsl(150,10%,22%)]">
                   {displayName}
                 </span>
               </div>

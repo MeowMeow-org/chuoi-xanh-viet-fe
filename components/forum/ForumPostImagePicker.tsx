@@ -99,7 +99,7 @@ export function ForumPostImagePicker({
               onClick={() => inputRef.current?.click()}
             >
               <ImagePlus className="h-6 w-6" />
-              <span className="text-[10px] font-medium">Thêm ảnh</span>
+              <span className="text-xs font-medium">Thêm ảnh</span>
             </Button>
           </>
         )}

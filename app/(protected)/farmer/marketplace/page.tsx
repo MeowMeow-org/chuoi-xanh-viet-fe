@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { ErrorState } from "@/components/shared/ErrorState";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { ListSkeleton } from "@/components/shared/Skeletons";
+import { ProductImage } from "@/components/product/ProductImage";
 
 export default function FarmerMarketplacePage() {
   const {
@@ -44,7 +45,7 @@ export default function FarmerMarketplacePage() {
   const canOpenMore = farmsWithoutShop.length > 0;
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+    <div className="container space-y-6 py-6 pb-24 md:pb-10">
       <PageHeader
         id="onboarding-mp-header"
         title="Gian hàng của tôi"
@@ -138,7 +139,7 @@ export default function FarmerMarketplacePage() {
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full border bg-muted">
                     {s.avatar_url ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
+                      <ProductImage
                         src={s.avatar_url}
                         alt={s.farms?.name ?? s.name}
                         className="h-full w-full object-cover"

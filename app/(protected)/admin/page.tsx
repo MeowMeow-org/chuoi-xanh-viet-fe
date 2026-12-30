@@ -26,7 +26,7 @@ export default function AdminPage() {
   const { data, isLoading, isError, refetch } = useAdminDashboardSummaryQuery();
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+    <div className="container space-y-6 py-6 pb-24 md:pb-10">
         <PageHeader
           title="Tổng quan"
           description="Số liệu cập nhật từ hệ thống: người dùng, đơn hàng và hoạt động vận hành."
@@ -48,7 +48,7 @@ export default function AdminPage() {
               href="/admin/audit-logs"
               className="font-medium text-[hsl(142,71%,38%)] underline-offset-2 hover:underline"
             >
-              Audit logs
+              Nhật ký hệ thống
             </Link>
         </p>
 

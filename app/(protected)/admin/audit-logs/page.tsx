@@ -49,9 +49,9 @@ export default function AdminAuditLogsPage() {
   const meta = query.data?.meta;
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+    <div className="container space-y-4 py-6 pb-24 md:pb-10">
         <PageHeader
-          title="Audit Logs"
+          title="Nhật ký hệ thống"
           description="Theo dõi hành vi quan trọng trên toàn hệ thống: ai thao tác gì, trên thực thể nào, tại thời điểm nào."
         />
 
@@ -69,7 +69,7 @@ export default function AdminAuditLogsPage() {
               />
             </div>
             <div className="space-y-1.5">
-              <Label>Module</Label>
+              <Label>Phân hệ</Label>
               <Input
                 value={module}
                 onChange={(e) => {
@@ -122,7 +122,7 @@ export default function AdminAuditLogsPage() {
                     </span>
                   </div>
                   <p className="text-sm">
-                    Actor:{" "}
+                    Người thực hiện:{" "}
                     <b>{log.actor?.full_name ?? log.actor_user_id ?? "system"}</b>
                   </p>
                   <p className="text-xs text-muted-foreground">

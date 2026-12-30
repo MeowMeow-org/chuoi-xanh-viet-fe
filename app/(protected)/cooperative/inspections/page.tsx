@@ -94,7 +94,7 @@ export default function CooperativeInspectionsPage() {
   // Trường hợp chưa chọn farm
   if (!selectedFarmId) {
     return (
-      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+      <div className="container space-y-4 py-6 pb-24 md:pb-10">
         <PageHeader
           title="Kiểm tra nông hộ"
           description="Chọn nông hộ để xem và ghi lại kết quả kiểm tra (inspection) cho từng mùa vụ. Inspection sẽ được gộp vào hash khi mùa vụ được neo lên blockchain."
@@ -184,7 +184,7 @@ function FarmInspectionsPanel({
   const { data, isLoading } = useManagedFarmSeasonsQuery(farmId);
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+    <div className="container space-y-4 py-6 pb-24 md:pb-10">
       <PageHeader
         back={onBack}
         backLabel="Quay lại danh sách nông hộ"

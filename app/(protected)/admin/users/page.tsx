@@ -88,7 +88,7 @@ export default function AdminUsersPage() {
   const meta = listQuery.data?.meta;
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+    <div className="container space-y-4 py-6 pb-24 md:pb-10">
         <PageHeader
           title="Người dùng"
           description="Tìm kiếm, lọc theo vai trò và trạng thái. Chỉ có thể đổi giữa hoạt động và đã khóa; không thể khóa quản trị viên cuối cùng đang hoạt động."
@@ -109,7 +109,7 @@ export default function AdminUsersPage() {
                   placeholder="Ví dụ: 09… hoặc tên"
                   className="max-w-md"
                 />
-                <Button type="button" variant="secondary" onClick={() => applySearch()}>
+                <Button type="button" size="lg" className="my-2" onClick={() => applySearch()}>
                   <Search className="mr-1 h-4 w-4" />
                   Tìm
                 </Button>
@@ -206,6 +206,7 @@ export default function AdminUsersPage() {
                         <Badge
                           variant="secondary"
                           className={cn(
+                            "whitespace-nowrap",
                             u.status === "active" && "bg-emerald-50 text-emerald-800",
                             u.status === "suspended" && "bg-red-50 text-red-800",
                             u.status === "pending" && "bg-amber-50 text-amber-900",

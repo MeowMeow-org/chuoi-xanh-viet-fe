@@ -149,14 +149,14 @@ export default function HomeClient() {
           className='pointer-events-none select-none absolute -right-4 bottom-4 -rotate-8 opacity-[0.05] blur-[0.5px]'
         />
 
-        <div className='mx-auto max-w-7xl px-4 pb-20 pt-14 sm:px-6 lg:px-8 lg:pb-28 lg:pt-20'>
+        <div className='container pb-20 pt-14 lg:pb-28 lg:pt-20'>
           <div className='grid items-start gap-14 lg:grid-cols-[1fr_400px] lg:gap-20'>
             {/* Left */}
             <FadeIn
               from='left'
               className='flex flex-col gap-7 lg:pt-6'
             >
-              <p className='text-[11px] font-semibold uppercase tracking-[0.18em] text-[hsl(142,45%,40%)]'>
+              <p className='text-xs font-semibold uppercase tracking-[0.18em] text-[hsl(142,45%,40%)]'>
                 WebDev Adventure 2026 · Nhóm Meow Meow
               </p>
 
@@ -202,11 +202,11 @@ export default function HomeClient() {
                     <p className='text-[13px] font-semibold text-[hsl(150,10%,18%)]'>
                       Nhật ký canh tác
                     </p>
-                    <p className='text-[11px] text-[hsl(150,5%,54%)]'>
+                    <p className='text-xs text-[hsl(150,5%,54%)]'>
                       Lô CXV-2412 · Cà phê Arabica
                     </p>
                   </div>
-                  <span className='flex items-center gap-1.5 rounded-full bg-[hsl(142,38%,93%)] px-2.5 py-1 text-[11px] font-semibold text-[hsl(142,52%,31%)]'>
+                  <span className='flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-[hsl(142,38%,93%)] px-2.5 py-1 text-xs font-semibold text-[hsl(142,52%,31%)]'>
                     <span className='h-1.5 w-1.5 rounded-full bg-[hsl(142,62%,41%)]' />
                     Đang canh tác
                   </span>
@@ -227,11 +227,11 @@ export default function HomeClient() {
                           <p className='truncate text-[13px] font-semibold text-[hsl(150,10%,17%)]'>
                             {entry.action}
                           </p>
-                          <span className='shrink-0 rounded-full bg-[hsl(142,32%,93%)] px-2 py-0.5 text-[10px] font-semibold text-[hsl(142,52%,31%)]'>
+                          <span className='shrink-0 rounded-full bg-[hsl(142,32%,93%)] px-2 py-0.5 text-xs font-semibold text-[hsl(142,52%,31%)]'>
                             {entry.badge}
                           </span>
                         </div>
-                        <div className='mt-0.5 flex items-center gap-1.5 text-[11px] text-[hsl(150,5%,54%)]'>
+                        <div className='mt-0.5 flex items-center gap-1.5 text-xs text-[hsl(150,5%,54%)]'>
                           <span>{entry.date}</span>
                           <span className='text-[hsl(150,5%,72%)]'>·</span>
                           <MapPin className='h-2.5 w-2.5 shrink-0' />
@@ -251,7 +251,7 @@ export default function HomeClient() {
                     <p className='text-[12px] font-semibold text-[hsl(150,10%,18%)]'>
                       Xác minh trên Sepolia
                     </p>
-                    <p className='text-[11px] tabular-nums text-[hsl(150,5%,52%)]'>
+                    <p className='text-xs tabular-nums text-[hsl(150,5%,52%)]'>
                       Hash 0x7f3a…c92d · Neo 28/04/2026
                     </p>
                   </div>
@@ -324,7 +324,7 @@ export default function HomeClient() {
         <div className='mx-auto max-w-5xl'>
           <FadeIn className='grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16'>
             <div>
-              <p className='text-[11px] font-semibold uppercase tracking-[0.16em] text-[hsl(142,45%,40%)]'>
+              <p className='text-xs font-semibold uppercase tracking-[0.16em] text-[hsl(142,45%,40%)]'>
                 Bắt đầu miễn phí
               </p>
               <h2 className='mt-3 text-2xl font-extrabold tracking-tight text-[hsl(150,10%,11%)] md:text-3xl'>

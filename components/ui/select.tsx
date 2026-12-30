@@ -2,12 +2,12 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-const Select = ({ children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) => {
+const Select = ({ children, className, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) => {
     return (
         <select
             className={cn(
-                "flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
-                props.className,
+                "flex h-9 max-md:min-h-10 w-full items-center justify-between rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+                className,
             )}
             {...props}
         >
@@ -19,7 +19,7 @@ const Select = ({ children, ...props }: React.SelectHTMLAttributes<HTMLSelectEle
 const SelectTrigger = ({ className, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) => (
     <select
         className={cn(
-            "flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+            "flex h-9 max-md:min-h-10 w-full items-center justify-between rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
             className,
         )}
         {...props}

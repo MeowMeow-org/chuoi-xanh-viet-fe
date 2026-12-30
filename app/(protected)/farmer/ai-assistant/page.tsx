@@ -426,6 +426,7 @@ export default function FarmerAIAssistantPage() {
         className="flex-1 overflow-y-scroll pr-1 [scrollbar-gutter:stable] [scrollbar-color:hsl(142_20%_70%)_hsl(120_20%_95%)] [scrollbar-width:thin] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[hsl(142,20%,70%)] [&::-webkit-scrollbar-track]:bg-[hsl(120,20%,95%)] [&::-webkit-scrollbar]:w-2"
       >
         <div className="mx-auto max-w-2xl space-y-3 px-4 py-4 sm:px-6">
+          <h1 className="sr-only">Trợ lý AI</h1>
           {messages.map((msg, index) => (
             <div
               key={msg.id}

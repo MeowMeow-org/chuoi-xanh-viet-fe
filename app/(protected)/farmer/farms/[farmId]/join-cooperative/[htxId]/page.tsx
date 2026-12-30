@@ -60,7 +60,7 @@ export default function JoinCooperativeConfirmPage() {
 
   if (farmsLoading) {
     return (
-      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+      <div className="container space-y-4 py-6 pb-24 md:pb-10 *:max-w-2xl">
         <ListSkeleton rows={3} avatar label="Đang tải" />
       </div>
     );
@@ -68,7 +68,7 @@ export default function JoinCooperativeConfirmPage() {
 
   if (!farm) {
     return (
-      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+      <div className="container space-y-4 py-6 pb-24 md:pb-10 *:max-w-2xl">
         <p className="text-sm text-muted-foreground">
           Không tìm thấy nông trại này hoặc bạn không có quyền truy cập (kiểm tra
           lại đường dẫn / tài khoản nông dân).
@@ -86,7 +86,7 @@ export default function JoinCooperativeConfirmPage() {
 
   if (htxLoading) {
     return (
-      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+      <div className="container space-y-4 py-6 pb-24 md:pb-10 *:max-w-2xl">
         <ListSkeleton rows={3} avatar label="Đang tải" />
       </div>
     );
@@ -94,7 +94,7 @@ export default function JoinCooperativeConfirmPage() {
 
   if (htxError) {
     return (
-      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+      <div className="container space-y-4 py-6 pb-24 md:pb-10 *:max-w-2xl">
         <p className="text-sm text-muted-foreground">
           Không tải được danh sách hợp tác xã. Kiểm tra kết nối mạng và API
           backend.
@@ -111,7 +111,7 @@ export default function JoinCooperativeConfirmPage() {
 
   if (!selectedHtx) {
     return (
-      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+      <div className="container space-y-4 py-6 pb-24 md:pb-10 *:max-w-2xl">
         <p className="text-sm text-muted-foreground">
           Không tìm thấy hợp tác xã này trong danh sách khả dụng (có thể đã ngừng
           hoạt động, hoặc mã không còn hợp lệ).
@@ -127,7 +127,7 @@ export default function JoinCooperativeConfirmPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+    <div className="container space-y-4 py-6 pb-24 md:pb-10 *:max-w-2xl">
       <BackLink href={`/farmer/farms/${farmId}/join-cooperative`}>Chọn HTX khác</BackLink>
 
       <Card>

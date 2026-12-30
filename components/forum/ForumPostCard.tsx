@@ -238,7 +238,7 @@ export function ForumPostCard({
                     <div className="text-sm font-medium text-foreground truncate" title={post.author.fullName}>
                       {post.author.fullName}
                     </div>
-                    <Badge className="h-5 shrink-0 border border-border bg-white text-[10px] text-foreground hover:bg-white">
+                    <Badge className="h-5 shrink-0 border border-border bg-white text-xs text-foreground hover:bg-white">
                       {authorRole.label}
                     </Badge>
                   </div>
@@ -268,7 +268,7 @@ export function ForumPostCard({
                   <Badge
                     key={slug}
                     variant="secondary"
-                    className="rounded-sm border border-border/70 bg-muted/50 px-1.5 py-1 text-[10px] font-medium leading-none text-foreground/75 shadow-none hover:bg-muted/70"
+                    className="rounded-sm border border-border/70 bg-muted/50 px-1.5 py-1 text-xs font-medium leading-none text-foreground/75 shadow-none hover:bg-muted/70"
                   >
                     {forumSlugToLabel(slug)}
                   </Badge>
@@ -509,7 +509,7 @@ export function ForumPostCard({
                           {comment.author.fullName}
                         </span>
                       </span>
-                      <Badge className="h-4 shrink-0 border border-border bg-white text-[10px] hover:bg-white">
+                      <Badge className="h-4 shrink-0 border border-border bg-white text-xs hover:bg-white">
                         {cr.label}
                       </Badge>
                       <span className="shrink-0 text-muted-foreground">

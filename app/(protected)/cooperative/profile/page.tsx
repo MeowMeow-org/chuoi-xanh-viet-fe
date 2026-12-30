@@ -231,7 +231,7 @@ export default function CooperativeProfilePage() {
   const hydrateKey = useMemo(() => cooperativeProfileHydrateKey(user), [user]);
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+    <div className="container py-6 pb-24 md:pb-10">
       <div className="max-w-3xl space-y-4">
       <PageHeader
         title="Hồ sơ HTX"

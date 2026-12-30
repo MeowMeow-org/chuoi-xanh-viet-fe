@@ -376,9 +376,19 @@ body {
   max-width: 1280px;
 }
 
-@media (max-width: 640px) {
+/* Khung trang dùng chung cho header và nội dung của mọi vai trò. */
+@media (min-width: 768px) {
   .container {
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* iOS tự phóng to trang khi chạm vào ô nhập có chữ dưới 16px. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px;
   }
 }

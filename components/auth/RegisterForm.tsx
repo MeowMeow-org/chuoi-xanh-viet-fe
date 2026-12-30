@@ -50,7 +50,7 @@ export default function RegisterForm() {
       onSubmit={handleSubmit(onSubmit)}
     >
       <div>
-        <h1 className='text-3xl font-extrabold leading-tight text-[hsl(150,16%,12%)]'>
+        <h1 className='text-2xl font-extrabold leading-tight text-[hsl(150,16%,12%)]'>
           Tạo tài khoản mới.
         </h1>
         <p
@@ -151,7 +151,7 @@ export default function RegisterForm() {
               tabIndex={-1}
               onClick={() => setShowPassword((current) => !current)}
               aria-label={showPassword ? 'Hiện mật khẩu' : 'Ẩn mật khẩu'}
-              className='absolute right-3 top-1/2 -translate-y-1/2 text-[hsl(150,8%,40%)] hover:text-[hsl(150,14%,20%)]'
+              className='absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-3 text-[hsl(150,8%,40%)] hover:text-[hsl(150,14%,20%)]'
             >
               {showPassword ? (
                 <Eye className='h-4 w-4' />
@@ -182,7 +182,7 @@ export default function RegisterForm() {
                   ? 'Hiện xác nhận mật khẩu'
                   : 'Ẩn xác nhận mật khẩu'
               }
-              className='absolute right-3 top-1/2 -translate-y-1/2 text-[hsl(150,8%,40%)] hover:text-[hsl(150,14%,20%)]'
+              className='absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-3 text-[hsl(150,8%,40%)] hover:text-[hsl(150,14%,20%)]'
             >
               {showConfirmPassword ? (
                 <Eye className='h-4 w-4' />

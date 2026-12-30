@@ -26,7 +26,7 @@ export default function EditFarmPage() {
 
   if (isLoading && !farm) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-8">
+      <div className="container py-6 pb-24 md:pb-10">
         <p className="text-sm text-muted-foreground">Đang tải nông trại...</p>
       </div>
     );
@@ -34,7 +34,7 @@ export default function EditFarmPage() {
 
   if (!farm) {
     return (
-      <div className="mx-auto max-w-3xl space-y-4 px-4 py-8">
+      <div className="container space-y-4 py-6 pb-24 md:pb-10">
         <Link
           href="/farmer/farms"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"

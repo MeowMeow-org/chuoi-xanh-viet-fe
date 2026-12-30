@@ -30,7 +30,7 @@ export function ProductImage({
         )}
       >
         <Leaf
-          className={cn("h-10 w-10 text-primary/30", iconClassName)}
+          className={cn("h-10 max-h-1/2 w-10 max-w-1/2 text-primary/30", iconClassName)}
           aria-hidden
         />
       </div>

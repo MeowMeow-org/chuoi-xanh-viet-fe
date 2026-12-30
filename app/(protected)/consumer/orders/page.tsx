@@ -30,6 +30,7 @@ import { toast } from "@/components/ui/toast";
 import { orderService } from "@/services/order/orderService";
 import type { Order, OrderStatus } from "@/services/order";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { ProductImage } from "@/components/product/ProductImage";
 
 const statusMap: Record<OrderStatus, { label: string; color: string; icon: LucideIcon }> = {
   pending: {
@@ -124,16 +125,18 @@ export default function ConsumerOrdersPage() {
           description="Quản lý và theo dõi trạng thái các đơn hàng của bạn"
         />
 
-        <div className="relative sticky top-0 z-10 bg-background/80 backdrop-blur-md py-2 border-b">
+        <div className="sticky top-14 z-10 border-b bg-background">
           <div className="flex gap-2 overflow-x-auto no-scrollbar scroll-smooth">
             {tabs.map((t) => {
               const isActive = activeTab === t.status;
               return (
                 <button
                   key={t.label}
+                  type="button"
+                  aria-pressed={isActive}
                   onClick={() => setActiveTab(t.status)}
                   className={cn(
-                    "relative px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap",
+                    "relative min-h-10 cursor-pointer whitespace-nowrap px-3 text-sm font-medium transition-colors",
                     isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
                   )}
                 >
@@ -160,13 +163,11 @@ export default function ConsumerOrdersPage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center py-24 border-2 border-dashed rounded-3xl bg-muted/5"
+            className="py-12 text-center"
           >
-            <div className="bg-primary/5 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Package className="h-10 w-10 text-primary/40" />
-            </div>
-            <h3 className="text-xl font-semibold mb-2">Chưa có đơn hàng nào</h3>
-            <p className="text-muted-foreground max-w-xs mx-auto mb-8">
+            <Package className="mx-auto mb-3 h-12 w-12 text-muted-foreground" />
+            <h3 className="mb-1 text-base font-semibold">Chưa có đơn hàng nào</h3>
+            <p className="mx-auto mb-5 max-w-xs text-sm text-muted-foreground">
               Bạn chưa có đơn hàng nào trong mục này. Bắt đầu mua sắm ngay để ủng hộ nông dân nhé!
             </p>
             <Link
@@ -232,12 +233,10 @@ export default function ConsumerOrdersPage() {
                             >
                               <div className="relative h-16 w-16 md:h-20 md:w-20 rounded-lg md:rounded-xl bg-white dark:bg-muted overflow-hidden shrink-0 shadow-sm border border-border/50">
                                 {item.product.imageUrl ? (
-                                  // eslint-disable-next-line @next/next/no-img-element -- remote product URLs
-                                  <img
+                                  <ProductImage
                                     src={item.product.imageUrl}
                                     alt={item.product.name}
                                     className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-500"
-                                    loading="lazy"
                                   />
                                 ) : (
                                   <div className="h-full w-full flex items-center justify-center bg-muted/20">

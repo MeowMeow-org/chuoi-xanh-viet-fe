@@ -35,7 +35,7 @@ export default function FarmerDiaryDashboard() {
     ];
 
     return (
-        <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-4 pb-20 sm:px-6 md:pb-8 lg:px-8">
+        <div className="container space-y-6 py-4 pb-20 md:pb-8">
             <div className="gradient-green rounded-2xl p-5 text-primary-foreground">
                 <h1 className="text-xl font-bold">Xin chào, {currentFarmer.name}!</h1>
                 <p className="mt-1 text-sm opacity-90">

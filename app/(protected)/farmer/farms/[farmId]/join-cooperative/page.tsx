@@ -86,7 +86,7 @@ export default function JoinCooperativeListPage() {
 
   if (farmsLoading || !farm) {
     return (
-      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+      <div className="container space-y-4 py-6 pb-24 md:pb-10 *:max-w-2xl">
         <ListSkeleton rows={3} avatar label="Đang tải" />
       </div>
     );
@@ -97,7 +97,7 @@ export default function JoinCooperativeListPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+    <div className="container space-y-4 py-6 pb-24 md:pb-10 *:max-w-2xl">
       <BackLink href={`/farmer/farms/${farmId}/seasons`}>Quay lại mùa vụ</BackLink>
 
       <PageHeader

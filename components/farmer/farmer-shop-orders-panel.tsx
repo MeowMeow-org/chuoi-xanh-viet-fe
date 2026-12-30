@@ -20,6 +20,7 @@ import { toast } from "@/components/ui/toast";
 import { orderService } from "@/services/order/orderService";
 import type { Order, OrderStatus } from "@/services/order";
 import { ListSkeleton } from "@/components/shared/Skeletons";
+import { ProductImage } from "@/components/product/ProductImage";
 
 const statusMap: Record<OrderStatus, { label: string; color: string }> = {
   pending: { label: "Chờ xác nhận", color: "bg-amber-100 text-amber-900" },
@@ -247,12 +248,10 @@ export function FarmerShopOrdersPanel() {
                       >
                         <div className="h-10 w-10 shrink-0 overflow-hidden rounded-md bg-[hsl(120,15%,94%)]">
                           {item.product.imageUrl ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
+                            <ProductImage
                               src={item.product.imageUrl}
                               alt=""
                               className="h-full w-full object-cover"
-                              loading="lazy"
                             />
                           ) : null}
                         </div>

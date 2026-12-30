@@ -39,7 +39,7 @@ export default function CooperativeDashboardPage() {
   const failed = pendingQuery.isError || approvedQuery.isError;
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8">
+    <div className="container space-y-6 py-6 pb-24 md:pb-10">
       <PageHeader
         title="Tổng quan"
         description="Theo dõi nông hộ thuộc HTX và xử lý hồ sơ đăng ký chờ duyệt."

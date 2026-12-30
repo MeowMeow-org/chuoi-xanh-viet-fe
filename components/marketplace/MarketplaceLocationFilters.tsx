@@ -557,7 +557,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
                     key={l}
                     type='button'
                     onClick={() => scrollToLetter(l)}
-                    className='w-full py-0.5 text-center text-[10px] font-semibold leading-none text-muted-foreground hover:text-primary'
+                    className='w-full py-0.5 text-center text-xs font-semibold leading-none text-muted-foreground hover:text-primary'
                   >
                     {l}
                   </button>

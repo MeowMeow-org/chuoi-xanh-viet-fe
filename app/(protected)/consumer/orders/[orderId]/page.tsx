@@ -42,6 +42,7 @@ import { toast } from "@/components/ui/toast";
 import { orderService } from "@/services/order/orderService";
 import type { Order, OrderItem, OrderStatus } from "@/services/order";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { ProductImage } from "@/components/product/ProductImage";
 
 const statusMap: Record<OrderStatus, { label: string; color: string; icon: LucideIcon }> = {
   pending: {
@@ -483,12 +484,10 @@ export default function ConsumerOrderDetailPage() {
                       <div className="flex items-center gap-4 md:gap-6">
                         <div className="relative h-16 w-16 md:h-24 md:w-24 rounded-xl md:rounded-2xl bg-white dark:bg-muted overflow-hidden shrink-0 shadow-sm border border-border/50">
                           {item.product.imageUrl ? (
-                            // eslint-disable-next-line @next/next/no-img-element -- remote product URLs
-                            <img
+                            <ProductImage
                               src={item.product.imageUrl}
                               alt={item.product.name}
                               className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-500"
-                              loading="lazy"
                             />
                           ) : (
                             <div className="h-full w-full flex items-center justify-center">
@@ -634,7 +633,7 @@ export default function ConsumerOrderDetailPage() {
             <DialogTitle>Mã QR thanh toán</DialogTitle>
           </DialogHeader>
           {payosQrSrc && (
-            // eslint-disable-next-line @next/next/no-img-element -- data URL / PayOS payload
+            // eslint-disable-next-line @next/next/no-img-element -- ảnh QR từ PayOS
             <img
               src={payosQrSrc}
               alt="Mã QR PayOS"

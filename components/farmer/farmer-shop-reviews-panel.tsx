@@ -25,6 +25,7 @@ import { toast } from "@/components/ui/toast";
 import type { AiReviewSummary } from "@/services/review";
 import { reviewService } from "@/services/review/reviewService";
 import { cn } from "@/lib/utils";
+import { ProductImage } from "@/components/product/ProductImage";
 
 // ─── Star display ────────────────────────────────────────────────────────────
 
@@ -410,8 +411,7 @@ export function FarmerShopReviewsPanel({
                             className="inline-flex max-w-full items-center gap-2 rounded-md border border-[hsl(142,14%,88%)] bg-[hsl(120,22%,97%)] px-2 py-1 text-xs font-medium text-[hsl(150,10%,18%)] hover:bg-[hsl(120,18%,94%)]"
                           >
                             {r.product.imageUrl ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img
+                              <ProductImage
                                 src={r.product.imageUrl}
                                 alt=""
                                 className="h-7 w-7 shrink-0 rounded object-cover"

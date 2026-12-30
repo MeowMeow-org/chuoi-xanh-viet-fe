@@ -65,7 +65,7 @@ export default function LoginForm() {
             tabIndex={-1}
             onClick={() => setShowPassword((current) => !current)}
             aria-label={showPassword ? 'Hiện mật khẩu' : 'Ẩn mật khẩu'}
-            className='absolute right-3.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[hsl(150,8%,40%)] transition hover:bg-[hsl(120,20%,96%)] hover:text-[hsl(150,14%,20%)]'
+            className='absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-3 text-[hsl(150,8%,40%)] transition hover:bg-[hsl(120,20%,96%)] hover:text-[hsl(150,14%,20%)]'
           >
             {showPassword ? (
               <Eye className='h-4 w-4' />

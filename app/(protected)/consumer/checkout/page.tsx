@@ -16,13 +16,11 @@ import {
   type AddressPickerValue,
 } from "@/components/address/AddressPicker";
 import {
-  ShoppingBag,
   CreditCard,
   Banknote,
   Wallet,
   Store,
   Loader2,
-  MapPin,
   Phone,
   User,
   StickyNote,
@@ -40,6 +38,7 @@ import { orderService } from "@/services/order/orderService";
 import type { PaymentMethod } from "@/services/order";
 import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { ProductImage } from "@/components/product/ProductImage";
 
 const SHIPPING_FEE_PER_SHOP = 15000;
 
@@ -337,37 +336,30 @@ export default function ConsumerCheckoutPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="container py-6 pb-40 md:pb-12 space-y-6 md:space-y-8 max-w-4xl mx-auto"
+            className="container py-6 pb-40 md:pb-12 space-y-6"
           >
-            <PageHeader back title="Thanh toán" />
+            <PageHeader back="/consumer/cart" backLabel="Giỏ hàng" title="Thanh toán" />
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
-              <div className="lg:col-span-7 space-y-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+              <div className="lg:col-span-7 space-y-8">
                 {/* Delivery Info */}
-                <section className="space-y-5 md:space-y-6">
-                  <div className="flex items-center gap-3 px-2">
-                    <div className="p-1.5 bg-primary/5 rounded-lg border border-primary/10">
-                      <MapPin className="h-3.5 w-3.5 md:h-4 md:w-4 text-primary" />
-                    </div>
-                    <h2 className="text-xs font-semibold">
-                      Thông tin nhận hàng
-                    </h2>
-                  </div>
-                  <Card className="border border-border/40 shadow-sm rounded-3xl bg-card/50 overflow-hidden">
-                    <CardContent className="p-5 md:p-8 space-y-5 md:space-y-6">
+                <section className="space-y-3">
+                  <h2 className="text-base font-semibold">Thông tin nhận hàng</h2>
+                  <Card className="border border-border/40 shadow-sm rounded-xl bg-card/50 overflow-hidden">
+                    <CardContent className="p-4 md:p-6 space-y-5">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div className="space-y-2.5">
                           <Label
                             htmlFor="name"
-                            className="text-xs font-semibold pl-1"
+                            className="text-sm font-medium"
                           >
                             Người nhận hàng
                           </Label>
                           <div className="relative group">
-                            <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/30 group-focus-within:text-primary transition-colors" />
+                            <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                             <Input
                               id="name"
-                              className="rounded-2xl pl-11 border-border/80 focus-visible:ring-primary/10 h-11 md:h-12 bg-background font-medium text-sm md:text-base"
+                              className="rounded-lg pl-11 h-10 bg-background"
                               placeholder="Nhập họ tên..."
                               value={displayName}
                               onChange={(e) => setName(e.target.value)}
@@ -377,15 +369,15 @@ export default function ConsumerCheckoutPage() {
                         <div className="space-y-2.5">
                           <Label
                             htmlFor="phone"
-                            className="text-xs font-semibold pl-1"
+                            className="text-sm font-medium"
                           >
                             Số điện thoại
                           </Label>
                           <div className="relative group">
-                            <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/30 group-focus-within:text-primary transition-colors" />
+                            <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                             <Input
                               id="phone"
-                              className="rounded-2xl pl-11 border-border/80 focus-visible:ring-primary/10 h-11 md:h-12 bg-background font-medium text-sm md:text-base"
+                              className="rounded-lg pl-11 h-10 bg-background"
                               placeholder="Nhập số điện thoại..."
                               value={displayPhone}
                               onChange={(e) => setPhone(e.target.value)}
@@ -394,18 +386,18 @@ export default function ConsumerCheckoutPage() {
                         </div>
                       </div>
                       <div className="space-y-2.5">
-                        <Label className="text-xs font-semibold pl-1">
+                        <Label className="text-sm font-medium">
                           Địa chỉ giao hàng
                         </Label>
                         <AddressPicker
                           value={addressPicker}
                           onChange={setAddressPicker}
                           requiredLevel="ward"
-                          triggerClassName="rounded-2xl"
+                          triggerClassName="rounded-lg"
                         />
                         <Input
                           id="address-detail"
-                          className="rounded-2xl border-border/80 focus-visible:ring-primary/10 h-11 md:h-12 bg-background font-medium text-sm md:text-base"
+                          className="rounded-lg h-10 bg-background"
                           placeholder="Số nhà, đường (không cần ghi lại tỉnh/quận/xã)"
                           value={addressDetail}
                           onChange={(e) => setAddressDetail(e.target.value)}
@@ -419,15 +411,15 @@ export default function ConsumerCheckoutPage() {
                       <div className="space-y-2.5 pt-2">
                         <Label
                           htmlFor="note"
-                          className="text-xs font-semibold pl-1"
+                          className="text-sm font-medium"
                         >
                           Ghi chú (tùy chọn)
                         </Label>
                         <div className="relative group">
-                          <StickyNote className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground/30 group-focus-within:text-primary transition-colors" />
+                          <StickyNote className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                           <Input
                             id="note"
-                            className="rounded-2xl pl-11 border-border/80 focus-visible:ring-primary/10 h-11 md:h-12 bg-background font-medium text-sm md:text-base"
+                            className="rounded-lg pl-11 h-10 bg-background"
                             placeholder="Yêu cầu riêng về đóng gói hoặc giao hàng..."
                             value={note}
                             onChange={(e) => setNote(e.target.value)}
@@ -439,15 +431,8 @@ export default function ConsumerCheckoutPage() {
                 </section>
 
                 {/* Payment Method */}
-                <section className="space-y-5 md:space-y-6">
-                  <div className="flex items-center gap-3 px-2">
-                    <div className="p-1.5 bg-primary/5 rounded-lg border border-primary/10">
-                      <CreditCard className="h-3.5 w-3.5 md:h-4 md:w-4 text-primary" />
-                    </div>
-                    <h2 className="text-xs font-semibold">
-                      Phương thức thanh toán
-                    </h2>
-                  </div>
+                <section className="space-y-3">
+                  <h2 className="text-base font-semibold">Phương thức thanh toán</h2>
                   <div className="grid gap-2.5 md:gap-3.5">
                     {paymentMethods.map((m) => (
                       <button
@@ -455,7 +440,7 @@ export default function ConsumerCheckoutPage() {
                         disabled={mutation.isPending}
                         onClick={() => setPayment(m.id)}
                         className={cn(
-                          "group w-full flex items-center gap-4 md:gap-5 p-4 md:p-5 rounded-3xl border transition-all duration-500 text-left relative overflow-hidden",
+                          "group w-full flex items-center gap-4 p-4 rounded-xl border transition-colors text-left relative overflow-hidden",
                           payment === m.id
                             ? "border-primary bg-primary/[0.03] shadow-sm"
                             : "border-border/60 hover:border-primary/30 bg-card/40",
@@ -464,9 +449,9 @@ export default function ConsumerCheckoutPage() {
                       >
                         <div
                           className={cn(
-                            "p-3 rounded-2xl transition-all duration-500",
+                            "p-3 rounded-lg transition-colors",
                             payment === m.id
-                              ? "bg-primary text-white scale-110 shadow-lg shadow-primary/20"
+                              ? "bg-primary text-white "
                               : "bg-muted text-muted-foreground group-hover:bg-primary/5 group-hover:text-primary"
                           )}
                         >
@@ -482,7 +467,7 @@ export default function ConsumerCheckoutPage() {
                             {m.label}
                           </p>
                           {m.hint && (
-                            <p className="text-xs text-muted-foreground/80 font-medium italic">
+                            <p className="text-xs text-muted-foreground">
                               {m.hint}
                             </p>
                           )}
@@ -503,7 +488,7 @@ export default function ConsumerCheckoutPage() {
                   </div>
                   {payosBlocked && (
                     <p
-                      className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+                      className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
                       role="note"
                     >
                       Giỏ có <strong>{groups.length}</strong> gian hàng — PayOS chỉ tạo được một
@@ -514,20 +499,13 @@ export default function ConsumerCheckoutPage() {
                 </section>
               </div>
 
-              <div className="lg:col-span-5 space-y-10">
+              <div className="lg:col-span-5 space-y-8">
                 {/* Order Summary Card */}
-                <section className="space-y-5 md:space-y-6 sticky top-10">
-                  <div className="flex items-center gap-3 px-2">
-                    <div className="p-1.5 bg-primary/5 rounded-lg border border-primary/10">
-                      <ShoppingBag className="h-3.5 w-3.5 md:h-4 md:w-4 text-primary" />
-                    </div>
-                    <h2 className="text-xs font-semibold">
-                      Tóm tắt đơn hàng
-                    </h2>
-                  </div>
-                  <Card className="border border-border/40 shadow-sm rounded-[2rem] md:rounded-[2.5rem] overflow-hidden bg-card/60 backdrop-blur-sm">
+                <section className="space-y-3 lg:sticky lg:top-20">
+                  <h2 className="text-base font-semibold">Tóm tắt đơn hàng</h2>
+                  <Card className="border border-border/40 shadow-sm rounded-xl overflow-hidden bg-card/60 backdrop-blur-sm">
                     <CardContent className="p-0">
-                      <div className="max-h-[380px] overflow-y-auto p-5 md:p-8 space-y-6 md:space-y-8 scrollbar-hide">
+                      <div className="max-h-[380px] overflow-y-auto p-4 md:p-6 space-y-5 scrollbar-hide">
                         {groups.map((group) => {
                           return (
                             <div key={group.shopId} className="space-y-4 md:space-y-5">
@@ -538,8 +516,8 @@ export default function ConsumerCheckoutPage() {
                                     {group.shopName}
                                   </span>
                                 </div>
-                                <span className="text-xs font-semibold italic text-muted-foreground bg-muted p-1 px-1.5 md:px-2 rounded-md">
-                                  {group.items.length} SẢN PHẨM
+                                <span className="text-xs text-muted-foreground">
+                                  {group.items.length} sản phẩm
                                 </span>
                               </div>
                               <div className="space-y-3 md:space-y-4">
@@ -548,10 +526,9 @@ export default function ConsumerCheckoutPage() {
                                     key={item.productId}
                                     className="flex gap-3 md:gap-4 text-xs md:text-sm"
                                   >
-                                    <div className="h-10 w-10 md:h-12 md:w-12 rounded-xl md:rounded-2xl bg-muted border border-border/30 overflow-hidden shrink-0">
+                                    <div className="h-10 w-10 md:h-12 md:w-12 rounded-lg bg-muted border border-border/30 overflow-hidden shrink-0">
                                       {item.imageUrl && (
-                                        // eslint-disable-next-line @next/next/no-img-element -- remote product URLs
-                                        <img
+                                        <ProductImage
                                           src={item.imageUrl}
                                           alt={item.productName}
                                           className="h-full w-full object-cover"
@@ -579,15 +556,15 @@ export default function ConsumerCheckoutPage() {
                         })}
                       </div>
 
-                      <div className="bg-primary/[0.04] p-6 md:p-10 space-y-4 md:space-y-5 border-t border-primary/10">
+                      <div className="bg-primary/[0.04] p-4 md:p-6 space-y-3 border-t border-primary/10">
                         <div className="space-y-3">
-                          <div className="flex justify-between text-xs text-muted-foreground font-semibold opacity-60">
+                          <div className="flex justify-between text-sm text-muted-foreground">
                             <span>Giá trị hàng hóa</span>
                             <span className="text-foreground/70">
                               {subtotal.toLocaleString("vi-VN")} đ
                             </span>
                           </div>
-                          <div className="flex justify-between text-xs text-muted-foreground font-semibold opacity-60">
+                          <div className="flex justify-between text-sm text-muted-foreground">
                             <span>Vận chuyển ({groups.length} kiện)</span>
                             <span className="text-foreground/70">
                               {shippingFee.toLocaleString("vi-VN")} đ
@@ -597,19 +574,19 @@ export default function ConsumerCheckoutPage() {
                         <div className="h-px bg-primary/10 my-2" />
                         <div className="space-y-2">
                           <div className="flex justify-between items-end">
-                            <span className="text-xs md:text-sm font-semibold text-primary">
+                            <span className="text-sm font-semibold">
                               Tổng đơn hàng
                             </span>
-                            <span className="text-2xl md:text-4xl font-semibold text-primary tracking-tighter leading-none">
-                              {(subtotal + shippingFee).toLocaleString("vi-VN")}
+                            <span className="text-xl font-bold text-primary">
+                              {(subtotal + shippingFee).toLocaleString("vi-VN")} đ
                             </span>
                           </div>
                         </div>
                       </div>
 
-                      <div className="p-6 md:p-8 pt-0 bg-primary/[0.04]">
+                      <div className="p-4 md:p-6 pt-0!  bg-primary/[0.04]">
                         <Button
-                          className="w-full h-12 md:h-16 rounded-lg text-xs md:text-base font-semibold active:scale-[0.97] transition-all group"
+                          className="w-full h-11 group"
                           onClick={placeOrder}
                           disabled={mutation.isPending || payosBlocked}
                         >
@@ -625,7 +602,7 @@ export default function ConsumerCheckoutPage() {
                             </div>
                           )}
                         </Button>
-                        <p className="text-xs font-bold text-center mt-4 italic">
+                        <p className="mt-3 text-center text-xs text-muted-foreground">
                           An toàn - Bảo mật - Chất lượng nông sản
                         </p>
                       </div>
@@ -660,8 +637,8 @@ export default function ConsumerCheckoutPage() {
             </div>
 
             <div className="space-y-4">
-              <h1 className="text-4xl font-semibold tracking-tight">Cảm ơn bạn!</h1>
-              <p className="text-muted-foreground text-sm max-w-xs mx-auto leading-relaxed italic">
+              <h1 className="text-2xl font-bold tracking-tight">Cảm ơn bạn!</h1>
+              <p className="text-muted-foreground text-sm max-w-xs mx-auto leading-relaxed ">
                 Đơn hàng của bạn đã được chuyển đến nhà vườn. Chúc bạn có những phút giây trọn vẹn
                 với nông sản Việt tươi ngon.
               </p>
@@ -672,7 +649,7 @@ export default function ConsumerCheckoutPage() {
                 href="/consumer/orders"
                 className={cn(
                   buttonVariants({ variant: "default" }),
-                  "h-13 rounded-lg font-semibold px-10 shadow-md shadow-primary/10 transition-all hover:shadow-lg"
+                  "h-10 px-6"
                 )}
               >
                 Xem hành trình đơn hàng
@@ -681,7 +658,7 @@ export default function ConsumerCheckoutPage() {
                 href="/"
                 className={cn(
                   buttonVariants({ variant: "ghost" }),
-                  "h-13 rounded-lg font-semibold text-muted-foreground"
+                  "h-10"
                 )}
               >
                 Quay về trang chủ
@@ -710,7 +687,7 @@ export default function ConsumerCheckoutPage() {
               <h3 className="text-xl font-semibold text-primary">
                 Đang kết nối nhà vườn
               </h3>
-              <p className="text-muted-foreground text-sm font-medium italic">
+              <p className="text-muted-foreground text-sm font-medium ">
                 Vui lòng đợi trong giây lát, đơn hàng đang được xử lý...
               </p>
             </div>

@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { Loader2, MessageCircle, Phone, Sprout, User } from "lucide-react";
 import { toast } from "@/components/ui/toast";
 
+import { roleLabel, statusLabel } from "@/lib/roleLabel";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -41,14 +42,14 @@ export default function FarmerProfilePage() {
 
   if (isLoading || !me) {
     return (
-      <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+      <div className="container space-y-4 py-6 pb-24 md:pb-10 *:max-w-2xl">
         <BlockSkeleton label="Đang tải hồ sơ" />
       </div>
     );
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-6 pb-24 sm:px-6 md:pb-10 lg:px-8 *:max-w-2xl">
+    <div className="container space-y-6 py-6 pb-24 md:pb-10 *:max-w-2xl">
       <PageHeader title="Hồ sơ tài khoản" />
 
       <Card>
@@ -117,8 +118,8 @@ export default function FarmerProfilePage() {
           </div>
 
           <div className="text-xs text-muted-foreground">
-            Vai trò: <span className="font-medium">{me.role}</span> · Trạng
-            thái: {me.status}
+            Vai trò: <span className="font-medium">{roleLabel(me.role)}</span> · Trạng
+            thái: {statusLabel(me.status)}
           </div>
         </CardContent>
       </Card>
