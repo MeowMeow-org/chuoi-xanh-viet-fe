@@ -19,6 +19,17 @@ export function friendlyErrorMessage(status?: number): string {
   return "Đã có lỗi xảy ra, vui lòng thử lại.";
 }
 
+/** BE trả 422 dạng { message: "Validation Error", data: { field: "lý do" } } → lấy lý do cụ thể để hiển thị. */
+function validationErrorMessage(data: unknown): string {
+  const reasons =
+    data && typeof data === "object" ? Object.values(data) : [];
+  const reason = reasons.find(
+    (r): r is string =>
+      typeof r === "string" && r.trim() !== "" && r !== "Invalid value",
+  );
+  return reason ?? "Thông tin chưa hợp lệ, vui lòng kiểm tra lại.";
+}
+
 export const axiosInstance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
   timeout: 15000,
@@ -56,6 +67,15 @@ axiosInstance.interceptors.response.use(
   },
   async (error) => {
     const originalRequest = error.config;
+
+    // Request gửi lúc còn đăng nhập nhưng trả lỗi sau khi đã đăng xuất → bỏ qua, không toast / refresh token.
+    if (
+      originalRequest?.headers?.Authorization &&
+      !useAuthStore.getState().accessToken
+    ) {
+      return Promise.reject(error);
+    }
+
     const notAuthReqs = !originalRequest.url?.includes("/auth/");
     const is401 = error.response?.status === 401;
     const notRetriedYet = !originalRequest._retry;
@@ -112,8 +132,11 @@ axiosInstance.interceptors.response.use(
     }
 
     const status = error.response?.status;
+    const rawMessage = error.response?.data?.message;
     const message =
-      error.response?.data?.message ?? friendlyErrorMessage(status);
+      rawMessage === "Validation Error"
+        ? validationErrorMessage(error.response?.data?.data)
+        : (rawMessage ?? friendlyErrorMessage(status));
     if (
       status === 403 &&
       typeof message === "string" &&

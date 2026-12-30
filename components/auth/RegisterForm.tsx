@@ -7,6 +7,7 @@ import { Eye, EyeOff, Loader2 } from 'lucide-react';
 
 import { useRegisterMutation } from '@/hooks/useAuth';
 import { registerSchema, type RegisterFormData } from '@/schemas/authSchema';
+import { FieldError } from '@/components/ui/field-error';
 
 export default function RegisterForm() {
   const { mutate: registerUser, isPending } = useRegisterMutation();
@@ -21,7 +22,7 @@ export default function RegisterForm() {
   } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
     mode: 'onBlur',
-    reValidateMode: 'onBlur',
+    reValidateMode: 'onChange',
     defaultValues: {
       full_name: '',
       email: '',
@@ -45,6 +46,7 @@ export default function RegisterForm() {
   return (
     <form
       className='mt-4 space-y-4'
+      noValidate
       onSubmit={handleSubmit(onSubmit)}
     >
       <div>
@@ -95,57 +97,53 @@ export default function RegisterForm() {
               Người tiêu dùng
             </button>
           </div>
-          {errors.role && (
-            <p className='text-sm text-red-700'>{errors.role.message}</p>
-          )}
+          <FieldError message={errors.role?.message} />
         </div>
 
-        <div className='space-y-2'>
+        <div className='space-y-1.5'>
           <input
             type='text'
             placeholder='Họ và tên'
             autoComplete='name'
-            className='w-full rounded-xl border border-[hsl(142,20%,80%)] bg-white px-4 py-3 text-sm text-[hsl(150,16%,12%)] placeholder:text-[hsl(150,6%,55%)] outline-none focus:border-[hsl(142,71%,45%)] focus:ring-2 focus:ring-[hsl(142,71%,45%)]/20'
+            className='w-full rounded-xl border border-[hsl(142,20%,80%)] bg-white px-4 py-3 text-sm text-[hsl(150,16%,12%)] placeholder:text-[hsl(150,6%,55%)] outline-none focus:border-[hsl(142,71%,45%)] focus:ring-2 focus:ring-[hsl(142,71%,45%)]/20 aria-invalid:border-[hsl(0,72%,55%)] aria-invalid:bg-[hsl(0,80%,99%)] aria-invalid:focus:ring-[hsl(0,72%,55%)]/15'
+            aria-invalid={errors.full_name ? true : undefined}
             {...register('full_name')}
           />
-          {errors.full_name && (
-            <p className='text-sm text-red-700'>{errors.full_name.message}</p>
-          )}
+          <FieldError message={errors.full_name?.message} />
         </div>
 
-        <div className='space-y-2'>
+        <div className='space-y-1.5'>
           <input
             type='email'
             placeholder='Email'
             autoComplete='email'
-            className='w-full rounded-xl border border-[hsl(142,20%,80%)] bg-white px-4 py-3 text-sm text-[hsl(150,16%,12%)] placeholder:text-[hsl(150,6%,55%)] outline-none focus:border-[hsl(142,71%,45%)] focus:ring-2 focus:ring-[hsl(142,71%,45%)]/20'
+            className='w-full rounded-xl border border-[hsl(142,20%,80%)] bg-white px-4 py-3 text-sm text-[hsl(150,16%,12%)] placeholder:text-[hsl(150,6%,55%)] outline-none focus:border-[hsl(142,71%,45%)] focus:ring-2 focus:ring-[hsl(142,71%,45%)]/20 aria-invalid:border-[hsl(0,72%,55%)] aria-invalid:bg-[hsl(0,80%,99%)] aria-invalid:focus:ring-[hsl(0,72%,55%)]/15'
+            aria-invalid={errors.email ? true : undefined}
             {...register('email')}
           />
-          {errors.email && (
-            <p className='text-sm text-red-700'>{errors.email.message}</p>
-          )}
+          <FieldError message={errors.email?.message} />
         </div>
 
-        <div className='space-y-2'>
+        <div className='space-y-1.5'>
           <input
             type='tel'
             placeholder='Số điện thoại'
             autoComplete='tel'
-            className='w-full rounded-xl border border-[hsl(142,20%,80%)] bg-white px-4 py-3 text-sm text-[hsl(150,16%,12%)] placeholder:text-[hsl(150,6%,55%)] outline-none focus:border-[hsl(142,71%,45%)] focus:ring-2 focus:ring-[hsl(142,71%,45%)]/20'
+            className='w-full rounded-xl border border-[hsl(142,20%,80%)] bg-white px-4 py-3 text-sm text-[hsl(150,16%,12%)] placeholder:text-[hsl(150,6%,55%)] outline-none focus:border-[hsl(142,71%,45%)] focus:ring-2 focus:ring-[hsl(142,71%,45%)]/20 aria-invalid:border-[hsl(0,72%,55%)] aria-invalid:bg-[hsl(0,80%,99%)] aria-invalid:focus:ring-[hsl(0,72%,55%)]/15'
+            aria-invalid={errors.phone ? true : undefined}
             {...register('phone')}
           />
-          {errors.phone && (
-            <p className='text-sm text-red-700'>{errors.phone.message}</p>
-          )}
+          <FieldError message={errors.phone?.message} />
         </div>
 
-        <div className='space-y-2'>
+        <div className='space-y-1.5'>
           <div className='relative'>
             <input
               type={showPassword ? 'text' : 'password'}
               placeholder='Mật khẩu'
               autoComplete='new-password'
-              className='w-full rounded-xl border border-[hsl(142,20%,80%)] bg-white px-4 py-3 pr-11 text-sm text-[hsl(150,16%,12%)] placeholder:text-[hsl(150,6%,55%)] outline-none focus:border-[hsl(142,71%,45%)] focus:ring-2 focus:ring-[hsl(142,71%,45%)]/20'
+              className='w-full rounded-xl border border-[hsl(142,20%,80%)] bg-white px-4 py-3 pr-11 text-sm text-[hsl(150,16%,12%)] placeholder:text-[hsl(150,6%,55%)] outline-none focus:border-[hsl(142,71%,45%)] focus:ring-2 focus:ring-[hsl(142,71%,45%)]/20 aria-invalid:border-[hsl(0,72%,55%)] aria-invalid:bg-[hsl(0,80%,99%)] aria-invalid:focus:ring-[hsl(0,72%,55%)]/15'
+              aria-invalid={errors.password ? true : undefined}
               {...register('password')}
             />
             <button
@@ -162,18 +160,17 @@ export default function RegisterForm() {
               )}
             </button>
           </div>
-          {errors.password && (
-            <p className='text-sm text-red-700'>{errors.password.message}</p>
-          )}
+          <FieldError message={errors.password?.message} />
         </div>
 
-        <div className='space-y-2'>
+        <div className='space-y-1.5'>
           <div className='relative'>
             <input
               type={showConfirmPassword ? 'text' : 'password'}
               placeholder='Xác nhận mật khẩu'
               autoComplete='new-password'
-              className='w-full rounded-xl border border-[hsl(142,20%,80%)] bg-white px-4 py-3 pr-11 text-sm text-[hsl(150,16%,12%)] placeholder:text-[hsl(150,6%,55%)] outline-none focus:border-[hsl(142,71%,45%)] focus:ring-2 focus:ring-[hsl(142,71%,45%)]/20'
+              className='w-full rounded-xl border border-[hsl(142,20%,80%)] bg-white px-4 py-3 pr-11 text-sm text-[hsl(150,16%,12%)] placeholder:text-[hsl(150,6%,55%)] outline-none focus:border-[hsl(142,71%,45%)] focus:ring-2 focus:ring-[hsl(142,71%,45%)]/20 aria-invalid:border-[hsl(0,72%,55%)] aria-invalid:bg-[hsl(0,80%,99%)] aria-invalid:focus:ring-[hsl(0,72%,55%)]/15'
+              aria-invalid={errors.confirm_password ? true : undefined}
               {...register('confirm_password')}
             />
             <button
@@ -194,11 +191,7 @@ export default function RegisterForm() {
               )}
             </button>
           </div>
-          {errors.confirm_password && (
-            <p className='text-sm text-red-700'>
-              {errors.confirm_password.message}
-            </p>
-          )}
+          <FieldError message={errors.confirm_password?.message} />
         </div>
 
         <button

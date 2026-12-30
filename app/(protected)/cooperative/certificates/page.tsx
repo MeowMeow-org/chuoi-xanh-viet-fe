@@ -64,6 +64,7 @@ import {
   coopCertCreateSchema,
   type CoopCertCreateFormValues,
 } from "@/schemas/certificateSchema";
+import { FieldError } from "@/components/ui/field-error";
 
 function formatDate(value: string | null | undefined) {
   if (!value) return null;
@@ -429,7 +430,6 @@ function CoopCertCreateForm({
     }
   };
 
-  const errText = "text-sm text-destructive";
 
   return (
     <>
@@ -463,11 +463,7 @@ function CoopCertCreateForm({
               )}
             />
           </div>
-          {errors.type ? (
-            <p className={errText} role="alert">
-              {errors.type.message}
-            </p>
-          ) : null}
+          <FieldError message={errors.type?.message} />
         </div>
         <div className="grid grid-cols-2 gap-2">
           <div className="space-y-1.5">
@@ -478,11 +474,7 @@ function CoopCertCreateForm({
               aria-invalid={!!errors.certificate_no}
               {...register("certificate_no")}
             />
-            {errors.certificate_no ? (
-              <p className={errText} role="alert">
-                {errors.certificate_no.message}
-              </p>
-            ) : null}
+            <FieldError message={errors.certificate_no?.message} />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="coop-cert-issuer">Đơn vị cấp</Label>
@@ -492,11 +484,7 @@ function CoopCertCreateForm({
               aria-invalid={!!errors.issuer}
               {...register("issuer")}
             />
-            {errors.issuer ? (
-              <p className={errText} role="alert">
-                {errors.issuer.message}
-              </p>
-            ) : null}
+            <FieldError message={errors.issuer?.message} />
           </div>
         </div>
         <div className="grid grid-cols-2 gap-2">
@@ -508,11 +496,7 @@ function CoopCertCreateForm({
               aria-invalid={!!errors.issued_at}
               {...register("issued_at")}
             />
-            {errors.issued_at ? (
-              <p className={errText} role="alert">
-                {errors.issued_at.message}
-              </p>
-            ) : null}
+            <FieldError message={errors.issued_at?.message} />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="coop-cert-expires">Hiệu lực đến</Label>
@@ -522,11 +506,7 @@ function CoopCertCreateForm({
               aria-invalid={!!errors.expires_at}
               {...register("expires_at")}
             />
-            {errors.expires_at ? (
-              <p className={errText} role="alert">
-                {errors.expires_at.message}
-              </p>
-            ) : null}
+            <FieldError message={errors.expires_at?.message} />
           </div>
         </div>
         <div className="space-y-1.5">
@@ -553,11 +533,7 @@ function CoopCertCreateForm({
               />
             )}
           />
-          {errors.file ? (
-            <p className={errText} role="alert">
-              {errors.file.message}
-            </p>
-          ) : null}
+          <FieldError message={errors.file?.message} />
         </div>
         <DialogFooter className="pt-1 sm:justify-stretch">
           <Button

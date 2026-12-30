@@ -15,6 +15,7 @@ import FarmerWorkflowTour from "@/components/onboarding/FarmerWorkflowTour";
 import { FARMER_SEASON_CREATE_ONBOARDING_KEY } from "@/lib/onboarding/farmerKeys";
 import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { FieldError } from "@/components/ui/field-error";
 
 /**
  * Input mùa vụ: gọn, invalid nhẹ (tránh chồng ring với ui/input — dễ bị “đỏ lòm”).
@@ -246,14 +247,7 @@ export default function CreateSeasonPage() {
                     required: "Vui lòng nhập loại cây trồng.",
                   })}
                 />
-                {errors.cropName ? (
-                  <p
-                    className="text-xs font-medium text-destructive"
-                    role="alert"
-                  >
-                    {errors.cropName.message}
-                  </p>
-                ) : null}
+                <FieldError message={errors.cropName?.message} />
               </div>
               <p className="text-xs leading-relaxed text-muted-foreground">
                 Một mùa vụ chỉ ghi{" "}
@@ -275,11 +269,7 @@ export default function CreateSeasonPage() {
                 disabled={farmsLoading || !farm}
                 {...register("startDate", { required: "Chọn ngày bắt đầu" })}
               />
-              {errors.startDate && (
-                <p className="text-xs font-medium text-destructive" role="alert">
-                  {errors.startDate.message}
-                </p>
-              )}
+              <FieldError message={errors.startDate?.message} />
             </div>
 
             <div className="space-y-3 rounded-xl border border-[hsl(142,20%,88%)] bg-[hsl(120,25%,98%)] p-4">
@@ -316,11 +306,7 @@ export default function CreateSeasonPage() {
                     },
                   })}
                 />
-                {errors.expectedHarvestDate && (
-                  <p className="text-xs font-medium text-destructive" role="alert">
-                    {errors.expectedHarvestDate.message}
-                  </p>
-                )}
+                <FieldError message={errors.expectedHarvestDate?.message} />
               </div>
             </div>
 
@@ -352,11 +338,7 @@ export default function CreateSeasonPage() {
                     },
                   })}
                 />
-                {errors.estimatedYield && (
-                  <p className="text-xs font-medium text-destructive" role="alert">
-                    {errors.estimatedYield.message}
-                  </p>
-                )}
+                <FieldError message={errors.estimatedYield?.message} />
               </div>
               <div className="space-y-1">
                 <label

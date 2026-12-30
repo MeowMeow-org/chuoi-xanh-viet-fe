@@ -35,6 +35,7 @@ import { uploadService } from "@/services/upload/uploadService";
 import { getSaleUnitTracePublicUrl } from "@/lib/tracePublicUrl";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { ListSkeleton } from "@/components/shared/Skeletons";
+import { FieldError } from "@/components/ui/field-error";
 
 const MAX_IMAGE_SIZE_MB = 5;
 const MAX_IMAGE_SIZE_BYTES = MAX_IMAGE_SIZE_MB * 1024 * 1024;
@@ -376,11 +377,7 @@ export default function FarmerShopAddProductPage({
                 }
                 disabled={saleUnitsLoading}
               />
-              {errors.saleUnitId?.message && (
-                <p className="text-xs text-destructive">
-                  {errors.saleUnitId.message}
-                </p>
-              )}
+              <FieldError message={errors.saleUnitId?.message} />
               {(saleUnits?.length ?? 0) === 0 && !saleUnitsLoading && (
                 <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-100">
                   Chưa có lô nào sẵn sàng đăng bán cho{" "}
@@ -428,9 +425,10 @@ export default function FarmerShopAddProductPage({
                   Tên sản phẩm (hiển thị trên chợ){" "}
                   <span className="text-destructive">*</span>
                 </Label>
-                <div className="flex min-h-11 items-center gap-2 rounded-xl border border-input bg-background px-3 shadow-sm transition-[box-shadow,border-color] focus-within:border-primary/45 focus-within:ring-[3px] focus-within:ring-ring/35">
+                <div className="flex min-h-11 items-center gap-2 rounded-xl border border-input bg-background px-3 shadow-sm transition-[box-shadow,border-color] focus-within:border-primary/45 focus-within:ring-[3px] focus-within:ring-ring/35 has-aria-invalid:border-destructive has-aria-invalid:ring-2 has-aria-invalid:ring-destructive/15">
                   <Input
                     id="p-name"
+                    aria-invalid={errors.name ? true : undefined}
                     {...register("name", {
                       required: "Vui lòng nhập tên sản phẩm.",
                       validate: (v) =>
@@ -477,9 +475,7 @@ export default function FarmerShopAddProductPage({
                 </div>
                 <div className="flex min-h-[1rem] flex-wrap items-center justify-between gap-x-3 gap-y-1 px-0.5">
                   {errors.name?.message ? (
-                    <p className="text-xs text-destructive">
-                      {errors.name.message}
-                    </p>
+                    <FieldError message={errors.name.message} />
                   ) : (
                     <span className="min-w-0 flex-1" />
                   )}
@@ -524,6 +520,7 @@ export default function FarmerShopAddProductPage({
                 </p>
                 <Input
                   id="p-price"
+                  aria-invalid={errors.price ? true : undefined}
                   inputMode="decimal"
                   {...register("price", {
                     required: "Vui lòng nhập giá bán.",
@@ -538,11 +535,7 @@ export default function FarmerShopAddProductPage({
                   placeholder="Ví dụ: 25000"
                   className="my-0 h-11 min-h-11 rounded-xl"
                 />
-                {errors.price?.message ? (
-                  <p className="text-xs text-destructive">
-                    {errors.price.message}
-                  </p>
-                ) : null}
+                <FieldError message={errors.price?.message} />
               </div>
 
               <div className="h-px bg-border/60" aria-hidden />
@@ -644,9 +637,7 @@ export default function FarmerShopAddProductPage({
                   <p className="text-xs text-muted-foreground">
                     Ảnh hiển thị trên chợ. Hỗ trợ JPG/PNG/WEBP, tối đa 5MB.
                   </p>
-                  {errors.image?.message && (
-                    <p className="text-xs text-destructive">{errors.image.message}</p>
-                  )}
+                  <FieldError message={errors.image?.message} />
                   {prodImageFile && (
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="truncate text-xs text-foreground">

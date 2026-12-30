@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { loginSchema, type LoginFormData } from '@/schemas/authSchema';
 import { useLoginMutation } from '@/hooks/useAuth';
+import { FieldError } from '@/components/ui/field-error';
 
 export default function LoginForm() {
   const { mutate: login, isPending } = useLoginMutation();
@@ -17,7 +18,7 @@ export default function LoginForm() {
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     mode: 'onBlur',
-    reValidateMode: 'onBlur',
+    reValidateMode: 'onChange',
     defaultValues: {
       email: '',
       password: '',
@@ -27,14 +28,12 @@ export default function LoginForm() {
   const onSubmit = (data: LoginFormData) => login(data);
 
   const inputBase =
-    'w-full rounded-xl border border-[hsl(142,20%,80%)] bg-white py-3.5 text-sm text-[hsl(150,16%,12%)] placeholder:text-[hsl(150,6%,55%)] outline-none transition focus:border-[hsl(142,71%,45%)] focus:ring-2 focus:ring-[hsl(142,71%,45%)]/20';
-
-  const errorSlotBase =
-    'min-h-[1.25rem] w-full text-sm leading-tight text-red-600';
+    'w-full rounded-xl border border-[hsl(142,20%,80%)] bg-white py-3.5 text-sm text-[hsl(150,16%,12%)] placeholder:text-[hsl(150,6%,55%)] outline-none transition focus:border-[hsl(142,71%,45%)] focus:ring-2 focus:ring-[hsl(142,71%,45%)]/20 aria-invalid:border-[hsl(0,72%,55%)] aria-invalid:bg-[hsl(0,80%,99%)] aria-invalid:focus:ring-[hsl(0,72%,55%)]/15';
 
   return (
     <form
-      className='flex flex-col gap-1.5'
+      className='flex flex-col gap-4'
+      noValidate
       onSubmit={handleSubmit(onSubmit)}
     >
       <div className='flex flex-col gap-1.5'>
@@ -43,21 +42,11 @@ export default function LoginForm() {
           placeholder='Email'
           autoComplete='username'
           className={`${inputBase} px-5`}
+          aria-invalid={errors.email ? true : undefined}
+          aria-describedby={errors.email ? 'login-email-error' : undefined}
           {...register('email')}
         />
-        <div
-          className={`${errorSlotBase} pl-5`}
-          aria-live='polite'
-        >
-          {errors.email ? (
-            <p
-              className='m-0'
-              role='alert'
-            >
-              {errors.email.message}
-            </p>
-          ) : null}
-        </div>
+        <FieldError id='login-email-error' message={errors.email?.message} />
       </div>
 
       <div className='flex flex-col gap-1.5'>
@@ -66,7 +55,9 @@ export default function LoginForm() {
             type={showPassword ? 'text' : 'password'}
             placeholder='Mật khẩu'
             autoComplete='current-password'
-            className={`${inputBase} pl-6 pr-12`}
+            className={`${inputBase} pl-5 pr-12`}
+            aria-invalid={errors.password ? true : undefined}
+            aria-describedby={errors.password ? 'login-password-error' : undefined}
             {...register('password')}
           />
           <button
@@ -83,19 +74,7 @@ export default function LoginForm() {
             )}
           </button>
         </div>
-        <div
-          className={`${errorSlotBase} pl-6`}
-          aria-live='polite'
-        >
-          {errors.password ? (
-            <p
-              className='m-0'
-              role='alert'
-            >
-              {errors.password.message}
-            </p>
-          ) : null}
-        </div>
+        <FieldError id='login-password-error' message={errors.password?.message} />
       </div>
 
       <button

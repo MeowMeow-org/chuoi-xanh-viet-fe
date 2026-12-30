@@ -5,15 +5,20 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { connectChatSocketWithToken } from "@/lib/chatSocket";
 import { chatService } from "@/services/chat/chatService";
+import { useAuthStore } from "@/store/useAuthStore";
 
 export const CHAT_CONVERSATIONS_QUERY_KEY = ["chat-conversations"] as const;
 
 /** Danh sách hội thoại — dùng chung với trang tin nhắn (cùng query key). */
 export function useChatConversationsQuery(enabled = true) {
+  // Hết token (vừa đăng xuất) thì không gọi lại API, tránh toast "Validation Error".
+  const hasAccessToken = useAuthStore((s) => Boolean(s.accessToken));
+  const queryEnabled = enabled && hasAccessToken;
+
   return useQuery({
     queryKey: CHAT_CONVERSATIONS_QUERY_KEY,
     queryFn: () => chatService.listConversations(),
-    enabled,
+    enabled: queryEnabled,
     refetchInterval: 15_000,
   });
 }

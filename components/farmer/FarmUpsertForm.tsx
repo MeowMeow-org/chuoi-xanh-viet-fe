@@ -26,6 +26,7 @@ import {
 import { FancySelect, type FancyOption } from "@/components/ui/fancy-select";
 import { buildGeocodeQuery, geocodeVietnamAddress } from "@/lib/googleGeocode";
 import { isValidFarmGpsPair } from "@/lib/farmCoordinates";
+import { FieldError } from "@/components/ui/field-error";
 
 export type { FarmFormValues };
 
@@ -468,9 +469,7 @@ export default function FarmUpsertForm({
                   },
                 })}
               />
-              {errors.name && (
-                <p className="text-sm text-red-600">{errors.name.message}</p>
-              )}
+              <FieldError message={errors.name?.message} />
             </div>
 
             <div className="space-y-2">
@@ -547,17 +546,12 @@ export default function FarmUpsertForm({
                     "Vui lòng nhập số nhà và đường (địa chỉ chi tiết, không ghi lại tỉnh/quận/xã).",
                 })}
               />
-              {errors.address && (
-                <p className="text-sm text-red-600">{errors.address.message}</p>
-              )}
+              <FieldError message={errors.address?.message} />
             </div>
             <input type="hidden" {...register("latitude")} />
             <input type="hidden" {...register("longitude")} />
             {(errors.latitude || errors.longitude) && (
-              <p className="text-sm text-red-600">
-                Cần tọa độ hợp lệ. Chọn đủ tỉnh / quận-huyện / phường-xã và nhập
-                địa chỉ; nếu vẫn thiếu, kiểm tra mạng hoặc cấu hình geocode.
-              </p>
+              <FieldError message="Cần tọa độ hợp lệ. Chọn đủ tỉnh / quận-huyện / phường-xã và nhập địa chỉ; nếu vẫn thiếu, kiểm tra mạng hoặc cấu hình geocode." />
             )}
 
             <div className="flex flex-col gap-2 pt-1 sm:flex-row sm:justify-end">

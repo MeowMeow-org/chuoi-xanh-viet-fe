@@ -29,6 +29,7 @@ import {
 } from "@/schemas/certificateSchema";
 import { cn } from "@/lib/utils";
 import { type CertType } from "@/services/certificate";
+import { FieldError } from "@/components/ui/field-error";
 
 type FarmOption = { id: string; name: string };
 
@@ -51,7 +52,6 @@ const CERT_TYPE_OPTIONS: Array<{ value: CertType; label: string }> = [
   { value: "other", label: "Khác" },
 ];
 
-const errText = "text-xs text-destructive";
 
 export function FarmCertUploadDialog({
   open,
@@ -203,11 +203,7 @@ export function FarmCertUploadDialog({
                 className={cn(errors.certNo && "border-destructive")}
                 {...register("certNo")}
               />
-              {errors.certNo ? (
-                <p className={errText} role="alert">
-                  {errors.certNo.message}
-                </p>
-              ) : null}
+              <FieldError message={errors.certNo?.message} />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="farm-cert-issuer">Đơn vị cấp</Label>
@@ -219,11 +215,7 @@ export function FarmCertUploadDialog({
                 className={cn(errors.issuer && "border-destructive")}
                 {...register("issuer")}
               />
-              {errors.issuer ? (
-                <p className={errText} role="alert">
-                  {errors.issuer.message}
-                </p>
-              ) : null}
+              <FieldError message={errors.issuer?.message} />
             </div>
           </div>
 
@@ -250,11 +242,7 @@ export function FarmCertUploadDialog({
                   />
                 )}
               />
-              {errors.issuedAt ? (
-                <p className={errText} role="alert">
-                  {errors.issuedAt.message}
-                </p>
-              ) : null}
+              <FieldError message={errors.issuedAt?.message} />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="farm-cert-expires">Hiệu lực đến</Label>
@@ -278,11 +266,7 @@ export function FarmCertUploadDialog({
                   />
                 )}
               />
-              {errors.expiresAt ? (
-                <p className={errText} role="alert">
-                  {errors.expiresAt.message}
-                </p>
-              ) : null}
+              <FieldError message={errors.expiresAt?.message} />
             </div>
           </div>
 
@@ -312,9 +296,7 @@ export function FarmCertUploadDialog({
               )}
             />
             {errors.file ? (
-              <p className={errText} role="alert">
-                {errors.file.message}
-              </p>
+              <FieldError message={errors.file.message} />
             ) : (
               <p className="text-xs text-muted-foreground">
                 Tối đa 15 MB. Định dạng: PDF.
