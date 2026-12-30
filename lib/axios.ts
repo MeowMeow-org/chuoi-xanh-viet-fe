@@ -1,5 +1,6 @@
 import { useAuthStore } from "@/store/useAuthStore";
 import axios from "axios";
+import { loginUrlForCurrentPage } from "@/lib/authRedirect";
 import { toast } from "@/components/ui/toast";
 import { clearAuthCookies, saveAuthCookies } from "@/services/auth/storage";
 
@@ -124,7 +125,7 @@ axiosInstance.interceptors.response.use(
         useAuthStore.getState().clearAuth();
         clearAuthCookies();
         toast.error("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.");
-        window.location.href = "/login";
+        window.location.href = loginUrlForCurrentPage();
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;
@@ -145,7 +146,7 @@ axiosInstance.interceptors.response.use(
       useAuthStore.getState().clearAuth();
       clearAuthCookies();
       if (typeof window !== "undefined") {
-        window.location.href = "/login";
+        window.location.href = loginUrlForCurrentPage();
       }
       return Promise.reject(error);
     }

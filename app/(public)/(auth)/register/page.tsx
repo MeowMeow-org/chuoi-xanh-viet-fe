@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
-import Link from 'next/link';
 
+import AuthSwitchLink from '@/components/auth/AuthSwitchLink';
 import RegisterForm from '@/components/auth/RegisterForm';
 
 export default function RegisterPage() {
@@ -18,12 +18,9 @@ export default function RegisterPage() {
 
       <p className='mt-4 text-center text-sm text-[hsl(150,8%,34%)]'>
         Đã có tài khoản?{' '}
-        <Link
-          href='/login'
-          className='font-semibold text-[hsl(142,65%,34%)] hover:underline'
-        >
-          Đăng nhập ngay
-        </Link>
+        <Suspense fallback={<span className='font-semibold'>Đăng nhập ngay</span>}>
+          <AuthSwitchLink href='/login'>Đăng nhập ngay</AuthSwitchLink>
+        </Suspense>
       </p>
     </div>
   );

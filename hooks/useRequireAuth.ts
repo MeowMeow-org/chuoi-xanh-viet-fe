@@ -2,6 +2,7 @@
 
 import { useCallback } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { withNextParam } from "@/lib/authRedirect";
 import { toast } from "@/components/ui/toast";
 
 import { useAuthStore } from "@/store/useAuthStore";
@@ -36,7 +37,7 @@ export function useRequireAuth(defaultOpts: RequireAuthOptions = {}) {
         const qs = searchParams?.toString();
         const currentUrl = qs ? `${pathname}?${qs}` : pathname;
         toast.warning(merged.guestMessage ?? "Vui lòng đăng nhập để tiếp tục");
-        router.push(`/login?next=${encodeURIComponent(currentUrl)}`);
+        router.push(withNextParam("/login", currentUrl));
         return false;
       }
       if (merged.role && user.role !== merged.role) {

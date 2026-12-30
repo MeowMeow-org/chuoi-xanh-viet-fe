@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams, useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
+import { isAxiosError } from "axios";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import ConsumerLayout from "@/components/layout/ConsumerLayout";
 import { Card, CardContent } from "@/components/ui/card";
@@ -19,6 +20,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { toast } from "@/components/ui/toast";
+import { ErrorState } from "@/components/shared/ErrorState";
 import { ProductImage } from "@/components/product/ProductImage";
 import { ProductRatingBadge } from "@/components/product/product-rating-badge";
 import { CertificateBadge } from "@/components/certificate/CertificateBadge";
@@ -104,6 +106,22 @@ export default function PublicShopPage() {
   }
 
   const shop = shopQuery.data;
+  const shopMissing =
+    !shopQuery.isError ||
+    (isAxiosError(shopQuery.error) &&
+      [404, 422].includes(shopQuery.error.response?.status ?? 0));
+  if (!shop && !shopMissing) {
+    return (
+      <ConsumerLayout>
+        <div className="container py-12">
+          <ErrorState
+            message="Không tải được gian hàng."
+            onRetry={() => void shopQuery.refetch()}
+          />
+        </div>
+      </ConsumerLayout>
+    );
+  }
   if (!shop) {
     return (
       <ConsumerLayout>

@@ -1,8 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 import Link from 'next/link';
-import { useRouter, usePathname, useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import ConsumerLayout from '@/components/layout/ConsumerLayout';
 import { Card, CardContent } from '@/components/ui/card';
@@ -24,6 +24,7 @@ import { Pagination } from '@/components/shared/Pagination';
 import { ListSkeleton, ProductGridSkeleton } from '@/components/shared/Skeletons';
 import { ProductImage } from '@/components/product/ProductImage';
 import { ProductRatingBadge } from '@/components/product/product-rating-badge';
+import { useUrlText } from '@/hooks/useUrlText';
 import { shopService } from '@/services/shop/shopService';
 import type { PublicProductSort } from '@/services/shop';
 import {
@@ -51,6 +52,11 @@ function parseVnPriceInput(s: string): number | undefined {
   return Number.isFinite(n) && n >= 0 ? n : undefined;
 }
 
+/** Số nguyên dương trên URL; giá trị lạ thì coi như không có. */
+function parsePositiveInt(s: string | null): number | undefined {
+  return s && /^[1-9]\d{0,8}$/.test(s) ? Number(s) : undefined;
+}
+
 const VIEWS = [
   { value: 'products', label: 'Sản phẩm' },
   { value: 'shops', label: 'Gian hàng' },
@@ -63,79 +69,81 @@ const SORT_OPTIONS: { value: PublicProductSort; label: string }[] = [
 ];
 
 export default function MarketplacePage() {
-  const [search, setSearch] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
-  const [location, setLocation] = useState<MarketplaceLocationValue>({});
-  const [locationFilterKey, setLocationFilterKey] = useState(0);
-  const [minPriceStr, setMinPriceStr] = useState('');
-  const [maxPriceStr, setMaxPriceStr] = useState('');
-  const [debouncedMinPrice, setDebouncedMinPrice] = useState('');
-  const [debouncedMaxPrice, setDebouncedMaxPrice] = useState('');
-  const [sort, setSort] = useState<PublicProductSort>('newest');
-  const [view, setView] = useState<'products' | 'shops'>('products');
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
-
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const page = Number(searchParams.get('page') ?? '1') || 1;
 
-  const setPage = useCallback(
-    (p: number) => {
+  // Từ khóa, tab, bộ lọc, sắp xếp và trang đều nằm trên URL để F5 / Back / chia sẻ link giữ đúng
+  const page = parsePositiveInt(searchParams.get('page')) ?? 1;
+  const view = searchParams.get('tab') === 'shops' ? 'shops' : 'products';
+  const sort =
+    SORT_OPTIONS.find((o) => o.value === searchParams.get('sort'))?.value ??
+    'newest';
+  const keyword = searchParams.get('q')?.trim() ?? '';
+  const minPrice = searchParams.get('min') ?? '';
+  const maxPrice = searchParams.get('max') ?? '';
+  const provinceCode = parsePositiveInt(searchParams.get('province'));
+  const districtCode = parsePositiveInt(searchParams.get('district'));
+  const wardCode = parsePositiveInt(searchParams.get('ward'));
+
+  /**
+   * Ghi vào URL; undefined hoặc rỗng thì bỏ tham số. Đổi gì khác trang thì về trang 1.
+   * Tab và số trang tạo bước Back; gõ tìm và lọc thì không, để Back khỏi lùi từng chữ.
+   */
+  const updateUrl = useCallback(
+    (
+      changes: Record<string, string | number | undefined>,
+      mode: 'push' | 'replace' = 'replace',
+    ) => {
       const params = new URLSearchParams(window.location.search);
-      // Đang đúng trang rồi thì thôi, khỏi điều hướng làm giật giao diện
-      if ((Number(params.get('page')) || 1) === Math.max(1, p)) return;
-      if (p <= 1) {
-        params.delete('page');
-      } else {
-        params.set('page', String(p));
+      const before = params.toString();
+      if (!('page' in changes)) params.delete('page');
+      for (const [key, value] of Object.entries(changes)) {
+        if (value === undefined || value === '') params.delete(key);
+        else params.set(key, String(value));
       }
       const qs = params.toString();
-      router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+      if (qs === before) return;
+      const url = qs ? `${pathname}?${qs}` : pathname;
+      if (mode === 'push') window.history.pushState(null, '', url);
+      else window.history.replaceState(null, '', url);
     },
-    [router, pathname],
+    [pathname],
   );
 
-  useEffect(() => {
-    const t = setTimeout(() => setDebouncedSearch(search.trim()), 350);
-    return () => clearTimeout(t);
-  }, [search]);
-
-  useEffect(() => {
-    const t = setTimeout(() => setDebouncedMinPrice(minPriceStr.trim()), 400);
-    return () => clearTimeout(t);
-  }, [minPriceStr]);
-
-  useEffect(() => {
-    const t = setTimeout(() => setDebouncedMaxPrice(maxPriceStr.trim()), 400);
-    return () => clearTimeout(t);
-  }, [maxPriceStr]);
+  const commitText = useCallback(
+    (key: string, value: string) => updateUrl({ [key]: value }),
+    [updateUrl],
+  );
+  const [search, setSearch] = useUrlText('q', keyword, commitText);
+  const [minPriceStr, setMinPriceStr] = useUrlText('min', minPrice, commitText);
+  const [maxPriceStr, setMaxPriceStr] = useUrlText('max', maxPrice, commitText);
 
   const LIMIT = 12;
 
   const productsQuery = useQuery({
     queryKey: [
       'public-products',
-      debouncedSearch,
-      location.provinceCode,
-      location.districtCode,
-      location.wardCode,
+      keyword,
+      provinceCode,
+      districtCode,
+      wardCode,
       sort,
-      debouncedMinPrice,
-      debouncedMaxPrice,
+      minPrice,
+      maxPrice,
       page,
     ],
     queryFn: () =>
       shopService.getPublicProducts({
         page,
         limit: LIMIT,
-        searchTerm: debouncedSearch || undefined,
-        provinceCode: location.provinceCode,
-        districtCode: location.districtCode,
-        wardCode: location.wardCode,
+        searchTerm: keyword || undefined,
+        provinceCode,
+        districtCode,
+        wardCode,
         sort,
-        minPrice: parseVnPriceInput(debouncedMinPrice),
-        maxPrice: parseVnPriceInput(debouncedMaxPrice),
+        minPrice: parseVnPriceInput(minPrice),
+        maxPrice: parseVnPriceInput(maxPrice),
       }),
     placeholderData: keepPreviousData,
   });
@@ -143,20 +151,20 @@ export default function MarketplacePage() {
   const shopsQuery = useQuery({
     queryKey: [
       'public-shops',
-      debouncedSearch,
-      location.provinceCode,
-      location.districtCode,
-      location.wardCode,
+      keyword,
+      provinceCode,
+      districtCode,
+      wardCode,
       page,
     ],
     queryFn: () =>
       shopService.getShops({
         page,
         limit: LIMIT,
-        searchTerm: debouncedSearch || undefined,
-        provinceCode: location.provinceCode,
-        districtCode: location.districtCode,
-        wardCode: location.wardCode,
+        searchTerm: keyword || undefined,
+        provinceCode,
+        districtCode,
+        wardCode,
       }),
     placeholderData: keepPreviousData,
   });
@@ -171,35 +179,31 @@ export default function MarketplacePage() {
       : shopsQuery.isPlaceholderData;
 
   const hasFilter =
-    location.provinceCode != null || minPriceStr !== '' || maxPriceStr !== '';
+    provinceCode != null || minPriceStr !== '' || maxPriceStr !== '';
 
   const goToPage = (p: number) => {
-    setPage(p);
+    updateUrl({ page: p > 1 ? p : undefined }, 'push');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const locationRef = useRef<MarketplaceLocationValue>({});
-  const handleLocationChange = useCallback(
-    (val: MarketplaceLocationValue) => {
-      const prev = locationRef.current;
-      const changed =
-        prev.provinceCode !== val.provinceCode ||
-        prev.districtCode !== val.districtCode ||
-        prev.wardCode !== val.wardCode;
-      locationRef.current = val;
-      setLocation(val);
-      if (changed) setPage(1);
-    },
-    [setPage],
-  );
+  const handleLocationChange = (location: MarketplaceLocationValue) =>
+    updateUrl({
+      province: location.provinceCode,
+      district: location.districtCode,
+      ward: location.wardCode,
+    });
 
   const resetFilters = () => {
-    setLocationFilterKey((k) => k + 1);
-    setLocation({});
     setMinPriceStr('');
     setMaxPriceStr('');
-    setSort('newest');
-    setPage(1);
+    updateUrl({
+      province: undefined,
+      district: undefined,
+      ward: undefined,
+      min: undefined,
+      max: undefined,
+      sort: undefined,
+    });
   };
 
   return (
@@ -213,10 +217,7 @@ export default function MarketplacePage() {
           <SearchField
             label='Tìm sản phẩm, gian hàng'
             value={search}
-            onChange={(v) => {
-              setSearch(v);
-              setPage(1);
-            }}
+            onChange={setSearch}
           />
         </div>
 
@@ -235,8 +236,11 @@ export default function MarketplacePage() {
                     : 'border-transparent font-medium text-muted-foreground hover:text-foreground',
                 )}
                 onClick={() => {
-                  setView(value);
-                  setPage(1);
+                  if (value === view) return;
+                  updateUrl(
+                    { tab: value === 'shops' ? 'shops' : undefined },
+                    'push',
+                  );
                 }}
               >
                 {label}
@@ -257,10 +261,9 @@ export default function MarketplacePage() {
               ariaLabel='Sắp xếp sản phẩm'
               value={sort}
               options={SORT_OPTIONS}
-              onChange={(v) => {
-                setSort(v as PublicProductSort);
-                setPage(1);
-              }}
+              onChange={(v) =>
+                updateUrl({ sort: v === 'newest' ? undefined : v })
+              }
               wrapperClassName='w-32 min-[360px]:w-40'
               className='h-9 min-h-9 bg-white font-medium'
               listClassName='z-40 max-[359px]:left-auto max-[359px]:w-40'
@@ -317,7 +320,7 @@ export default function MarketplacePage() {
               </div>
               <div className='divide-y divide-border px-4'>
                 <MarketplaceLocationFilters
-                  key={locationFilterKey}
+                  value={{ provinceCode, districtCode, wardCode }}
                   onChange={handleLocationChange}
                 />
 
@@ -333,10 +336,7 @@ export default function MarketplacePage() {
                         placeholder='Từ'
                         aria-label='Giá từ'
                         value={minPriceStr}
-                        onChange={(e) => {
-                          setMinPriceStr(e.target.value);
-                          setPage(1);
-                        }}
+                        onChange={(e) => setMinPriceStr(e.target.value)}
                         className='my-0 h-9 rounded-lg px-3 py-2 text-sm'
                       />
                       <span className='shrink-0 text-muted-foreground'>—</span>
@@ -346,10 +346,7 @@ export default function MarketplacePage() {
                         placeholder='Đến'
                         aria-label='Giá đến'
                         value={maxPriceStr}
-                        onChange={(e) => {
-                          setMaxPriceStr(e.target.value);
-                          setPage(1);
-                        }}
+                        onChange={(e) => setMaxPriceStr(e.target.value)}
                         className='my-0 h-9 rounded-lg px-3 py-2 text-sm'
                       />
                     </div>
@@ -383,6 +380,7 @@ export default function MarketplacePage() {
                       className='mt-3'
                       onClick={() => {
                         setSearch('');
+                        updateUrl({ q: undefined });
                         resetFilters();
                       }}
                     >
@@ -504,6 +502,7 @@ export default function MarketplacePage() {
                       className='mt-3'
                       onClick={() => {
                         setSearch('');
+                        updateUrl({ q: undefined });
                         resetFilters();
                       }}
                     >

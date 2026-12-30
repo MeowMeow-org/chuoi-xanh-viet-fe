@@ -32,6 +32,7 @@ import {
 import { GuestChatPanel } from "@/components/chatbot/GuestChatPanel";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { NotificationsPopover } from "@/components/notifications/NotificationsPopover";
+import { withNextParam } from "@/lib/authRedirect";
 import { useLogoutMutation } from "@/hooks/useAuth";
 import { useChatUnreadBadge } from "@/hooks/useChatUnread";
 import { useNotificationUnreadCount } from "@/hooks/useNotifications";
@@ -194,7 +195,7 @@ export default function ConsumerLayout({
   const withNext = (href: string) => {
     const qs = searchParams?.toString();
     const current = qs ? `${pathname}?${qs}` : pathname;
-    return `${href}?next=${encodeURIComponent(current)}`;
+    return withNextParam(href, current);
   };
 
   const mobileNav: MobileNavItem[] = isGuest
@@ -386,7 +387,7 @@ export default function ConsumerLayout({
                     <LogIn className="h-4 w-4" /> Đăng nhập
                   </Link>
                   <Link
-                    href="/register"
+                    href={withNext("/register")}
                     className={cn(buttonVariants({ size: "lg" }), "text-white!")}
                   >
                     Đăng ký
@@ -458,7 +459,7 @@ export default function ConsumerLayout({
               {/* Thanh dưới đã có "Đăng nhập" → header mobile chỉ cần "Đăng ký" (không trùng, không xuống dòng). */}
               {isGuest && (
                 <Link
-                  href="/register"
+                  href={withNext("/register")}
                   className="inline-flex h-9 items-center whitespace-nowrap rounded-lg bg-primary px-3 text-sm font-semibold text-white! transition hover:bg-primary/90"
                 >
                   Đăng ký
@@ -626,7 +627,7 @@ export default function ConsumerLayout({
                   <LogIn className="h-4 w-4" /> Đăng nhập
                 </Link>
                 <Link
-                  href="/register"
+                  href={withNext("/register")}
                   onClick={() => setMenuOpen(false)}
                   className="inline-flex items-center justify-center rounded-lg bg-[hsl(142,71%,45%)] px-3 py-2.5 text-sm font-semibold text-white! transition hover:bg-[hsl(142,71%,40%)]"
                 >
@@ -719,7 +720,11 @@ export default function ConsumerLayout({
             <Bot className="h-7 w-7" />
           </button>
           {aiOpen && (
-            <GuestChatPanel onClose={closeAi} loginHref={withNext("/login")} />
+            <GuestChatPanel
+              onClose={closeAi}
+              loginHref={withNext("/login")}
+              registerHref={withNext("/register")}
+            />
           )}
         </>
       )}

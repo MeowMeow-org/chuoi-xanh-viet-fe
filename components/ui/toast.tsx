@@ -73,6 +73,10 @@ export function showAppToast({
       </div>
     ),
     {
+      // Cùng một lỗi tới liên tiếp thì dùng lại toast đang hiện, không xếp chồng
+      ...((type === "error" || type === "warning") && {
+        id: `${type}:${message}`,
+      }),
       duration,
       className: "ui-toast-shell",
     },

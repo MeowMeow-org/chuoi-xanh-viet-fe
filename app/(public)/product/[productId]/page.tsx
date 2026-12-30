@@ -126,7 +126,10 @@ export default function PublicProductPage() {
     refetch,
   } = useQuery({
     queryKey: ["public-product", productId],
-    queryFn: () => shopService.getPublicProductById(productId as string),
+    queryFn: () => 
+      shopService.getPublicProductById(productId as string, {
+        skipErrorToast: true,
+      }),
     enabled: !!productId,
   });
 
@@ -188,7 +191,9 @@ export default function PublicProductPage() {
   if (!product) {
     const notFound = 
       !isError ||
-      (isAxiosError(error) && error.response?.status === 404);
+      // 422: mã sản phẩm trên link sai định dạng
+      (isAxiosError(error) &&
+        [404, 422].includes(error.response?.status ?? 0));
     return (
       <ConsumerLayout>
         <div className="container space-y-4 py-6 pb-20">

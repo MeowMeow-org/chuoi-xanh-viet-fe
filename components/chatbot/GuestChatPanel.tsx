@@ -30,10 +30,11 @@ type GuestChatPanelProps = {
   /** viaKeyboard: đóng bằng bàn phím thì nút mở chat mới cần hiện viền focus */
   onClose: (viaKeyboard?: boolean) => void;
   loginHref: string;
+  registerHref: string;
 };
 
 /** Khung hỏi thử trợ lý AI cho khách. Số câu còn lại do server đếm. */
-export function GuestChatPanel({ onClose, loginHref }: GuestChatPanelProps) {
+export function GuestChatPanel({ onClose, loginHref, registerHref }: GuestChatPanelProps) {
   const queryClient = useQueryClient();
   const status = useQuery({
     queryKey: STATUS_KEY,
@@ -190,7 +191,7 @@ export function GuestChatPanel({ onClose, loginHref }: GuestChatPanelProps) {
                 Đăng nhập
               </Link>
               <Link
-                href="/register"
+                href={registerHref}
                 onClick={() => onClose()}
                 className="inline-flex h-10 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-white! transition hover:bg-primary/90"
               >

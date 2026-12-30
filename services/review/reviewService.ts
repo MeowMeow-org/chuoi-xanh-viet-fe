@@ -36,7 +36,7 @@ export const reviewService = {
   ): Promise<ShopReviewsResponse> => {
     return axiosInstance.get<ShopReviewsResponse, ShopReviewsResponse>(
       `/review/product/${productId}`,
-      { params: query },
+      { params: query, skipErrorToast: true },
     );
   },
 

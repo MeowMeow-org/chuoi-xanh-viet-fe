@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Loader2, Search, X } from 'lucide-react';
 
@@ -125,13 +125,10 @@ export type MarketplaceLocationValue = {
   provinceCode?: number;
   districtCode?: number;
   wardCode?: number;
-  /** Tên hiển thị (đã strip prefix). Tuỳ chọn — giúp UI hiển thị nhanh không cần tra lại. */
-  provinceName?: string;
-  districtName?: string;
-  wardName?: string;
 };
 
 type Props = {
+  value: MarketplaceLocationValue;
   onChange: (v: MarketplaceLocationValue) => void;
   className?: string;
 };
@@ -139,10 +136,26 @@ type Props = {
 /** 6 thành phố trực thuộc trung ương đứng đầu danh sách; tỉnh khác chọn trong hộp thoại. */
 const INITIAL_SHOW = 6;
 
-export function MarketplaceLocationFilters({ onChange, className }: Props) {
-  const [provinceCode, setProvinceCode] = useState<number | null>(null);
-  const [districtCode, setDistrictCode] = useState<number | null>(null);
-  const [wardCode, setWardCode] = useState<number | null>(null);
+export function MarketplaceLocationFilters({
+  value,
+  onChange,
+  className,
+}: Props) {
+  const provinceCode = value.provinceCode ?? null;
+  const districtCode = value.districtCode ?? null;
+  const wardCode = value.wardCode ?? null;
+
+  /** Đổi cấp trên thì bỏ chọn cấp dưới. */
+  const select = (
+    province: number | null,
+    district: number | null = null,
+    ward: number | null = null,
+  ) =>
+    onChange({
+      provinceCode: province ?? undefined,
+      districtCode: district ?? undefined,
+      wardCode: ward ?? undefined,
+    });
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogSearch, setDialogSearch] = useState('');
@@ -154,7 +167,6 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
   );
   const [dialogWardCode, setDialogWardCode] = useState<number | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const isMounted = useRef(false);
 
   const provincesQuery = useQuery({
     queryKey: ['vn-address', 'provinces'],
@@ -210,44 +222,6 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
     [dialogWardsQuery.data],
   );
 
-  const filterPayload = useMemo((): MarketplaceLocationValue => {
-    const out: MarketplaceLocationValue = {};
-    if (provinceCode != null) {
-      out.provinceCode = provinceCode;
-      out.provinceName = normalizeLocationName(
-        provincesSorted.find((p) => p.code === provinceCode)?.name ?? '',
-      );
-    }
-    if (districtCode != null) {
-      out.districtCode = districtCode;
-      out.districtName = normalizeLocationName(
-        districtsSorted.find((d) => d.code === districtCode)?.name ?? '',
-      );
-    }
-    if (wardCode != null) {
-      out.wardCode = wardCode;
-      out.wardName = normalizeLocationName(
-        wardsSorted.find((w) => w.code === wardCode)?.name ?? '',
-      );
-    }
-    return out;
-  }, [
-    provinceCode,
-    districtCode,
-    wardCode,
-    provincesSorted,
-    districtsSorted,
-    wardsSorted,
-  ]);
-
-  useEffect(() => {
-    if (!isMounted.current) {
-      isMounted.current = true;
-      return;
-    }
-    onChange(filterPayload);
-  }, [filterPayload, onChange]);
-
   const filteredProvinces = useMemo(() => {
     if (!dialogSearch.trim()) return provincesSorted;
     const q = dialogSearch.toLowerCase();
@@ -283,9 +257,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
   };
 
   const confirmDialog = () => {
-    setProvinceCode(dialogProvinceCode);
-    setDistrictCode(dialogDistrictCode);
-    setWardCode(dialogWardCode);
+    select(dialogProvinceCode, dialogDistrictCode, dialogWardCode);
     setDialogOpen(false);
   };
 
@@ -324,11 +296,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
                     name='marketplace-province'
                     checked
                     onChange={() => {}}
-                    onClick={() => {
-                      setProvinceCode(null);
-                      setDistrictCode(null);
-                      setWardCode(null);
-                    }}
+                    onClick={() => select(null)}
                     className='h-4 w-4 accent-primary'
                   />
                   {selectedProvinceName}
@@ -347,17 +315,9 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
                   type='radio'
                   name='marketplace-province'
                   checked={provinceCode === p.code}
-                  onChange={() => {
-                    setProvinceCode(p.code);
-                    setDistrictCode(null);
-                    setWardCode(null);
-                  }}
+                  onChange={() => select(p.code)}
                   onClick={() => {
-                    if (provinceCode === p.code) {
-                      setProvinceCode(null);
-                      setDistrictCode(null);
-                      setWardCode(null);
-                    }
+                    if (provinceCode === p.code) select(null);
                   }}
                   className='h-4 w-4 accent-primary'
                 />
@@ -390,10 +350,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
             radioName='sidebar-district'
             items={districtsSorted}
             selected={districtCode}
-            onSelect={(code) => {
-              setDistrictCode(code);
-              setWardCode(null);
-            }}
+            onSelect={(code) => select(provinceCode, code)}
             loading={districtsQuery.isLoading}
             allLabel='Tất cả quận/huyện'
             maxHeight='160px'
@@ -408,7 +365,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
                 radioName='sidebar-ward'
                 items={wardsSorted}
                 selected={wardCode}
-                onSelect={setWardCode}
+                onSelect={(code) => select(provinceCode, districtCode, code)}
                 loading={wardsQuery.isLoading}
                 allLabel='Tất cả phường/xã'
                 maxHeight='160px'

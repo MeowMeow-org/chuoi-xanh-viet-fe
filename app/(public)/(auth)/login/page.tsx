@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
-import Link from 'next/link';
 
+import AuthSwitchLink from '@/components/auth/AuthSwitchLink';
 import LoginForm from '@/components/auth/LoginForm';
 
 export default function LoginPage() {
@@ -28,12 +28,9 @@ export default function LoginPage() {
 
       <p className='mt-6 text-center text-sm text-[hsl(150,8%,34%)]'>
         Chưa có tài khoản?{' '}
-        <Link
-          href='/register'
-          className='font-semibold text-[hsl(142,65%,34%)] hover:underline'
-        >
-          Tạo tài khoản mới
-        </Link>
+        <Suspense fallback={<span className='font-semibold'>Tạo tài khoản mới</span>}>
+          <AuthSwitchLink href='/register'>Tạo tài khoản mới</AuthSwitchLink>
+        </Suspense>
       </p>
     </div>
   );

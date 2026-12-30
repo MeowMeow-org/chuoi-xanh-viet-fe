@@ -9,6 +9,7 @@ import {
 import { authService } from '@/services/auth/authService';
 import { clearAuthCookies, saveAuthCookies } from '@/services/auth/storage';
 import { useAuthStore } from '@/store/useAuthStore';
+import { sanitizeNext } from '@/lib/authRedirect';
 import { toast } from '@/components/ui/toast';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -24,21 +25,13 @@ const resolveRoleRoute = (role: string | undefined): string | null => {
   return null;
 };
 
-/** Chỉ cho phép redirect về path nội bộ (không host ngoài) để tránh open redirect. */
-const sanitizeNext = (value: string | null): string | null => {
-  if (!value) return null;
-  try {
-    const decoded = decodeURIComponent(value);
-    if (!decoded.startsWith('/')) return null;
-    if (decoded.startsWith('//')) return null;
-    return decoded;
-  } catch {
-    return null;
-  }
-};
+/** Về trang trong `?next=` nếu có, không thì về trang chủ của vai trò. */
+const resolveDestination = (next: string | null, role: string | undefined) =>
+  sanitizeNext(next) ?? resolveRoleRoute(role) ?? '/';
 
 export const useRegisterMutation = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { setAuth } = useAuthStore();
 
   return useMutation<AuthResponse, Error, RegisterPayload>({
@@ -52,8 +45,7 @@ export const useRegisterMutation = () => {
       });
       saveAuthCookies({ accessToken: res.accessToken, role: res.user.role });
       toast.success('Đăng ký thành công');
-      const roleRoute = resolveRoleRoute(res.user.role);
-      router.replace(roleRoute ?? '/');
+      router.replace(resolveDestination(searchParams.get('next'), res.user.role));
     },
     onError: () => {},
   });
@@ -74,10 +66,7 @@ export const useLoginMutation = () => {
       });
       saveAuthCookies({ accessToken: res.accessToken, role: res.user.role });
       toast.success('Đăng nhập thành công');
-      const next = sanitizeNext(searchParams?.get('next') ?? null);
-      const roleRoute = resolveRoleRoute(res.user.role);
-      const destination = next && next !== '/' ? next : (roleRoute ?? '/');
-      router.replace(destination);
+      router.replace(resolveDestination(searchParams.get('next'), res.user.role));
     },
     onError: () => {},
   });

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 
+import { loginUrlForCurrentPage } from "@/lib/authRedirect";
 import { AUTH_ACCESS_TOKEN_COOKIE } from "@/services/auth/constants";
 import { clearAuthCookies } from "@/services/auth/storage";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -29,7 +30,7 @@ export default function ClientAuthCookieGuard({
       useAuthStore.getState().clearAuth();
       void useAuthStore.persist.clearStorage();
       clearAuthCookies();
-      window.location.replace("/login");
+      window.location.replace(loginUrlForCurrentPage());
     };
 
     enforce();

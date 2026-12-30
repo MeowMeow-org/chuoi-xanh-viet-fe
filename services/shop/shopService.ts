@@ -205,9 +205,13 @@ export const shopService = {
     return { items: raw.items.map(mapProduct), meta: raw.meta };
   },
 
-  getPublicProductById: async (productId: string): Promise<PublicProductDetail> => {
+  getPublicProductById: async (
+    productId: string,
+    config?: { skipErrorToast?: boolean },
+  ): Promise<PublicProductDetail> => {
     const raw = await axiosInstance.get<RawProductRow, RawProductRow>(
       `/shop/products/${productId}`,
+      config,
     );
     return mapProductDetail(raw);
   },
@@ -236,7 +240,9 @@ export const shopService = {
   },
 
   getShopById: async (shopId: string): Promise<ShopSummary> => {
-    const raw = await axiosInstance.get<ShopSummary, ShopSummary>(`/shop/${shopId}`);
+    const raw = await axiosInstance.get<ShopSummary, ShopSummary>(`/shop/${shopId}`, {
+      skipErrorToast: true,
+    });
     return raw;
   },
 

@@ -1,12 +1,21 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 
-import { AUTH_ACCESS_TOKEN_COOKIE } from '@/services/auth/constants';
+import { withNextParam } from '@/lib/authRedirect';
+import {
+  AUTH_ACCESS_TOKEN_COOKIE,
+  AUTH_ROLE_COOKIE,
+} from '@/services/auth/constants';
 
 export function proxy(request: NextRequest) {
   const token = request.cookies.get(AUTH_ACCESS_TOKEN_COOKIE)?.value?.trim();
-  if (!token) {
-    return NextResponse.redirect(new URL('/login', request.url));
+  const role = request.cookies.get(AUTH_ROLE_COOKIE)?.value?.trim();
+  if (!token || !role) {
+    // Nhớ trang đang mở để đăng nhập xong quay lại đúng chỗ
+    const { pathname, search } = request.nextUrl;
+    return NextResponse.redirect(
+      new URL(withNextParam('/login', `${pathname}${search}`), request.url),
+    );
   }
   return NextResponse.next();
 }
