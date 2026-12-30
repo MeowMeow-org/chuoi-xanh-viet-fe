@@ -64,7 +64,7 @@ export function ForumPostCard({
   currentUserId?: string;
   allowEditPost?: boolean;
   viewMode?: "current" | "list";
-  /** Guest mode: ẩn form bình luận, gắn link "Đăng nhập để bình luận". */
+  /** Khách: ẩn ô bình luận, chỉ để nút "Bình luận" cạnh số bình luận. */
   readOnly?: boolean;
   /** Khi readOnly, bấm vào link sẽ gọi hàm này (toast + redirect login) */
   onRequireAuth?: () => void;
@@ -451,6 +451,7 @@ export function ForumPostCard({
             </Image.PreviewGroup>
           )}
 
+          <div className="flex min-h-9 flex-wrap items-center gap-x-4">
           {viewMode === "list" ? (
             <button
               type="button"
@@ -467,6 +468,16 @@ export function ForumPostCard({
               {commentsLoading && <span className="text-xs">(đang tải…)</span>}
             </div>
           )}
+          {readOnly && (
+            <button
+              type="button"
+              onClick={() => onRequireAuth?.()}
+              className="min-h-9 rounded-md text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Bình luận
+            </button>
+          )}
+          </div>
 
           {(viewMode !== "list" || showCompactComments) && comments.length > 0 && (
             <div className="space-y-3 border-t pt-3">
@@ -621,16 +632,7 @@ export function ForumPostCard({
             </div>
           )}
 
-          {(viewMode !== "list" || showCompactComments) && (readOnly ? (
-            <button
-              type="button"
-              onClick={() => onRequireAuth?.()}
-              className="flex h-9 w-full items-center justify-center gap-2 rounded-md border border-dashed border-primary/40 bg-primary/5 text-xs font-semibold text-primary hover:bg-primary/10"
-            >
-              <MessageCircle className="h-4 w-4" />
-              Đăng nhập để bình luận
-            </button>
-          ) : (
+          {(viewMode !== "list" || showCompactComments) && !readOnly && (
             <div className="flex items-center gap-2">
               <Input
                 placeholder="Viết bình luận..."
@@ -655,7 +657,7 @@ export function ForumPostCard({
                 <Send className="h-4 w-4" />
               </Button>
             </div>
-          ))}
+          )}
         </CardContent>
       </Card>
 

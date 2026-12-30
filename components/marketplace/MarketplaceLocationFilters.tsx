@@ -87,7 +87,7 @@ function RadioScrollList({
             name={radioName}
             checked={selected === null}
             onChange={() => onSelect(null)}
-            className='h-3.5 w-3.5 accent-primary'
+            className='h-4 w-4 accent-primary'
           />
           {allLabel}
         </label>
@@ -109,7 +109,7 @@ function RadioScrollList({
                 name={radioName}
                 checked={active}
                 onChange={() => onSelect(item.code)}
-                className='h-3.5 w-3.5 accent-primary'
+                className='h-4 w-4 accent-primary'
               />
               <span className='line-clamp-1'>{item.name}</span>
             </label>
@@ -329,7 +329,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
                       setDistrictCode(null);
                       setWardCode(null);
                     }}
-                    className='h-3.5 w-3.5 accent-primary'
+                    className='h-4 w-4 accent-primary'
                   />
                   {selectedProvinceName}
                 </label>
@@ -339,7 +339,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
               <label
                 key={p.code}
                 className={cn(
-                  'flex min-h-8 cursor-pointer select-none items-center gap-2.5 text-sm hover:text-primary',
+                  '-mx-2 flex min-h-9 cursor-pointer select-none items-center gap-2.5 rounded-lg px-2 text-sm transition-colors hover:bg-muted has-checked:bg-primary/10',
                   provinceCode === p.code && 'font-medium',
                 )}
               >
@@ -359,7 +359,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
                       setWardCode(null);
                     }
                   }}
-                  className='h-3.5 w-3.5 accent-primary'
+                  className='h-4 w-4 accent-primary'
                 />
                 {normalizeLocationName(p.name)}
               </label>
@@ -496,7 +496,7 @@ export function MarketplaceLocationFilters({ onChange, className }: Props) {
                                   setDialogWardCode(null);
                                 }
                               }}
-                              className='h-3.5 w-3.5 accent-primary'
+                              className='h-4 w-4 accent-primary'
                             />
                             {label}
                           </label>

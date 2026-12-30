@@ -3,22 +3,23 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import ConsumerLayout from '@/components/layout/ConsumerLayout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { FancySelect } from '@/components/ui/fancy-select';
 import { Input } from '@/components/ui/input';
 import {
   ShieldCheck,
   MapPin,
-  Search,
   SlidersHorizontal,
   ChevronDown,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ErrorState } from '@/components/shared/ErrorState';
 import { PageHeader } from '@/components/shared/PageHeader';
+import { SearchField } from '@/components/shared/SearchField';
 import { Pagination } from '@/components/shared/Pagination';
 import { ListSkeleton, ProductGridSkeleton } from '@/components/shared/Skeletons';
 import { ProductImage } from '@/components/product/ProductImage';
@@ -82,6 +83,8 @@ export default function MarketplacePage() {
   const setPage = useCallback(
     (p: number) => {
       const params = new URLSearchParams(window.location.search);
+      // Đang đúng trang rồi thì thôi, khỏi điều hướng làm giật giao diện
+      if ((Number(params.get('page')) || 1) === Math.max(1, p)) return;
       if (p <= 1) {
         params.delete('page');
       } else {
@@ -108,7 +111,7 @@ export default function MarketplacePage() {
     return () => clearTimeout(t);
   }, [maxPriceStr]);
 
-  const LIMIT = 20;
+  const LIMIT = 12;
 
   const productsQuery = useQuery({
     queryKey: [
@@ -134,7 +137,7 @@ export default function MarketplacePage() {
         minPrice: parseVnPriceInput(debouncedMinPrice),
         maxPrice: parseVnPriceInput(debouncedMaxPrice),
       }),
-    enabled: view === 'products',
+    placeholderData: keepPreviousData,
   });
 
   const shopsQuery = useQuery({
@@ -155,20 +158,18 @@ export default function MarketplacePage() {
         districtCode: location.districtCode,
         wardCode: location.wardCode,
       }),
-    enabled: view === 'shops',
+    placeholderData: keepPreviousData,
   });
 
   const products = productsQuery.data?.items ?? [];
   const shops = shopsQuery.data?.items ?? [];
   const isLoading =
     view === 'products' ? productsQuery.isLoading : shopsQuery.isLoading;
-  const isFetching =
-    view === 'products' ? productsQuery.isFetching : shopsQuery.isFetching;
-
-  const total =
+  const isStale =
     view === 'products'
-      ? productsQuery.data?.meta.total
-      : shopsQuery.data?.meta.total;
+      ? productsQuery.isPlaceholderData
+      : shopsQuery.isPlaceholderData;
+
   const hasFilter =
     location.provinceCode != null || minPriceStr !== '' || maxPriceStr !== '';
 
@@ -209,23 +210,14 @@ export default function MarketplacePage() {
             title='Chợ nông sản'
             description='Sản phẩm bán trực tiếp từ nông hộ và hợp tác xã'
           />
-          <div className='relative'>
-            <Search
-              className='absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground'
-              aria-hidden
-            />
-            <Input
-              type='search'
-              aria-label='Tìm sản phẩm, gian hàng'
-              placeholder='Tìm sản phẩm, gian hàng'
-              className='my-0 h-11 rounded-lg bg-white pl-10 pr-3 md:text-base'
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setPage(1);
-              }}
-            />
-          </div>
+          <SearchField
+            label='Tìm sản phẩm, gian hàng'
+            value={search}
+            onChange={(v) => {
+              setSearch(v);
+              setPage(1);
+            }}
+          />
         </div>
 
         {/* Xem gì (bên trái) và xếp thế nào (bên phải) chung một hàng */}
@@ -237,7 +229,7 @@ export default function MarketplacePage() {
                 type='button'
                 aria-pressed={view === value}
                 className={cn(
-                  '-mb-px min-h-11 whitespace-nowrap border-b-2 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  '-mb-px min-h-12 whitespace-nowrap border-b-2 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   view === value
                     ? 'border-primary font-semibold text-foreground'
                     : 'border-transparent font-medium text-muted-foreground hover:text-foreground',
@@ -248,46 +240,38 @@ export default function MarketplacePage() {
                 }}
               >
                 {label}
-                {view === value && total !== undefined && (
-                  <span className='ml-1.5 font-normal tabular-nums text-muted-foreground'>
-                    {total}
-                  </span>
-                )}
               </button>
             ))}
           </div>
-          {view === 'products' && (
-            <label className='relative flex min-w-0 items-center text-sm'>
-              <span className='hidden text-muted-foreground sm:inline'>
-                Sắp xếp
-              </span>
-              <select
-                aria-label='Sắp xếp sản phẩm'
-                value={sort}
-                onChange={(e) => {
-                  setSort(e.target.value as PublicProductSort);
-                  setPage(1);
-                }}
-                className='min-h-11 min-w-0 cursor-pointer appearance-none text-ellipsis rounded-md bg-transparent pl-2 pr-6 text-right font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring'
-              >
-                {SORT_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                className='pointer-events-none absolute right-0 h-4 w-4 text-muted-foreground'
-                aria-hidden
-              />
-            </label>
-          )}
+          {/* Vẫn giữ chỗ ở tab Gian hàng để hàng này không đổi chiều cao */}
+          <div
+            className={cn(
+              'flex min-w-0 items-center gap-2 pb-1.5',
+              view !== 'products' && 'invisible',
+            )}
+          >
+            <span className='hidden text-sm text-muted-foreground sm:inline'>
+              Sắp xếp
+            </span>
+            <FancySelect
+              ariaLabel='Sắp xếp sản phẩm'
+              value={sort}
+              options={SORT_OPTIONS}
+              onChange={(v) => {
+                setSort(v as PublicProductSort);
+                setPage(1);
+              }}
+              wrapperClassName='w-32 min-[360px]:w-36'
+              className='h-9 min-h-9 bg-white font-medium'
+              listClassName='left-auto w-44 z-40'
+            />
+          </div>
         </div>
 
         {/* Two-column layout */}
-        <div className='flex flex-col gap-4 md:flex-row md:items-start md:gap-8'>
+        <div className='flex flex-col gap-4 md:flex-row md:items-start md:gap-6'>
           {/* Filter sidebar */}
-          <aside className='md:w-48 md:shrink-0'>
+          <aside className='md:w-60 md:shrink-0'>
             {/* Mobile toggle */}
             <button
               type='button'
@@ -310,11 +294,28 @@ export default function MarketplacePage() {
             {/* Filter panel */}
             <div
               className={cn(
-                'rounded-xl border border-border bg-white px-4 md:sticky md:top-20 md:rounded-none md:border-0 md:bg-transparent md:px-0',
+                'rounded-xl border border-border bg-white md:sticky md:top-20',
                 mobileFilterOpen ? 'mt-2 block md:mt-0' : 'hidden md:block',
               )}
             >
-              <div className='divide-y divide-border md:-mt-3'>
+              <div className='flex items-center justify-between border-b border-border px-4 py-2'>
+                <p className='flex min-h-9 items-center gap-2 text-sm font-semibold'>
+                  <SlidersHorizontal className='h-4 w-4' />
+                  Bộ lọc
+                </p>
+                {hasFilter && (
+                  <Button
+                    type='button'
+                    variant='ghost'
+                    size='sm'
+                    className='text-muted-foreground'
+                    onClick={resetFilters}
+                  >
+                    Đặt lại
+                  </Button>
+                )}
+              </div>
+              <div className='divide-y divide-border px-4'>
                 <MarketplaceLocationFilters
                   key={locationFilterKey}
                   onChange={handleLocationChange}
@@ -354,25 +355,15 @@ export default function MarketplacePage() {
                     </div>
                   </div>
                 )}
-                {hasFilter && (
-                  <div className='py-3'>
-                    <Button
-                      type='button'
-                      variant='outline'
-                      size='lg'
-                      className='w-full bg-white'
-                      onClick={resetFilters}
-                    >
-                      Xóa bộ lọc
-                    </Button>
-                  </div>
-                )}
               </div>
             </div>
           </aside>
 
           {/* Main content */}
-          <div className='min-w-0 flex-1 space-y-4'>
+          <div
+            key={view}
+            className='min-h-[70vh] min-w-0 flex-1 space-y-4 animate-in fade-in-0 duration-200 motion-reduce:animate-none'
+          >
             {/* Products */}
             {view === 'products' && (
               <>
@@ -403,7 +394,8 @@ export default function MarketplacePage() {
                     <div
                       className={cn(
                         'grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4',
-                        isFetching && 'opacity-50',
+                        'transition-opacity duration-200',
+                        isStale && 'opacity-60',
                       )}
                     >
                       {products.map((product) => {
@@ -519,7 +511,7 @@ export default function MarketplacePage() {
                     </Button>
                   </div>
                 ) : (
-                  <div className={cn('space-y-3', isFetching && 'opacity-50')}>
+                  <div className={cn('space-y-3 transition-opacity duration-200', isStale && 'opacity-60')}>
                     {shops.map((shop) => {
                       const certs = Array.isArray(shop.certifications)
                         ? (shop.certifications as string[])
@@ -589,6 +581,13 @@ export default function MarketplacePage() {
                         </Link>
                       );
                     })}
+                    {shopsQuery.data && (
+                      <Pagination
+                        meta={shopsQuery.data.meta}
+                        onPageChange={goToPage}
+                        className='pt-2'
+                      />
+                    )}
                   </div>
                 )}
               </>

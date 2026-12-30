@@ -140,6 +140,18 @@ body {
   textarea {
     font: inherit;
   }
+
+  /* Bấm được thì con trỏ là bàn tay, trên toàn web */
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  input:is([type="radio"], [type="checkbox"], [type="file"]):not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="option"],
+  [role="menuitem"] {
+    cursor: pointer;
+  }
 }
 
 ::selection {

@@ -112,7 +112,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             </div>
             <div className="group relative ml-2 hidden shrink-0 md:block">
               <div
-                className="flex cursor-default select-none items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none transition-colors hover:bg-[hsl(120,10%,94%)] focus-visible:ring-2 focus-visible:ring-[hsl(142,71%,45%)] focus-visible:ring-offset-2"
+                className="flex cursor-pointer select-none items-center gap-2 rounded-lg px-2 py-1.5 text-sm outline-none transition-colors hover:bg-[hsl(120,10%,94%)] focus-visible:ring-2 focus-visible:ring-[hsl(142,71%,45%)] focus-visible:ring-offset-2"
                 tabIndex={0}
                 aria-haspopup="menu"
                 aria-label={`Tài khoản ${displayName}`}

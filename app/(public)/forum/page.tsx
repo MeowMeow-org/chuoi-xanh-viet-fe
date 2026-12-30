@@ -26,6 +26,8 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { uploadService } from "@/services/upload/uploadService";
 import { ChevronDown, Loader2, SlidersHorizontal } from "lucide-react";
 import { toast } from "@/components/ui/toast";
+import { SearchField } from "@/components/shared/SearchField";
+import { Pagination } from "@/components/shared/Pagination";
 import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/shared/PageHeader";
 
@@ -144,15 +146,24 @@ export default function PublicForumPage() {
   return (
     <ConsumerLayout>
       <div className="container max-w-6xl space-y-4 py-6 pb-20 md:pb-8">
-        <PageHeader
-          title="Diễn đàn"
-          description="Hỏi đáp, chia sẻ kinh nghiệm cùng nông hộ và người mua"
-          actions={
-            <Button size="lg" onClick={handleToggleCreate}>
+        <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] md:items-center">
+          <PageHeader
+            title="Diễn đàn"
+            description="Hỏi đáp, chia sẻ kinh nghiệm cùng nông hộ và người mua"
+          />
+          <div className="flex items-center gap-2">
+            <SearchField
+              label="Tìm bài viết"
+              value={searchDraft}
+              onChange={setSearchDraft}
+              maxLength={200}
+              className="flex-1"
+            />
+            <Button size="lg" className="h-10" onClick={handleToggleCreate}>
               {showCreate ? "Hủy" : "Tạo bài viết"}
             </Button>
-          }
-        />
+          </div>
+        </div>
 
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-5">
           <aside className="md:w-72 md:shrink-0">
@@ -201,8 +212,6 @@ export default function PublicForumPage() {
                     setFilterTag(tag);
                     setPage(1);
                   }}
-                  searchDraft={searchDraft}
-                  onSearchDraftChange={setSearchDraft}
                   viewMode={viewMode}
                   onViewModeChange={setViewMode}
                 />
@@ -322,29 +331,19 @@ export default function PublicForumPage() {
             </div>
 
             {pagination && (
-              <div className="flex justify-center gap-2 pt-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={page <= 1}
-                  onClick={() => setPage((p) => Math.max(1, p - 1))}
-                >
-                  Trước
-                </Button>
-                <span className="flex items-center text-xs text-muted-foreground">
-                  {page}/{pagination.totalPages}
-                </span>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={page >= pagination.totalPages}
-                  onClick={() =>
-                    setPage((p) => Math.min(pagination.totalPages, p + 1))
-                  }
-                >
-                  Sau
-                </Button>
-              </div>
+              <Pagination
+                meta={{
+                  ...pagination,
+                  page,
+                  previousPage: page > 1 ? page - 1 : null,
+                  nextPage: page < pagination.totalPages ? page + 1 : null,
+                }}
+                onPageChange={(p) => {
+                  setPage(p);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className="pt-2"
+              />
             )}
           </div>
         </div>

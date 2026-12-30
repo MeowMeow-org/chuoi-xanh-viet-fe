@@ -1,10 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useId } from "react";
-import { LayoutList, Search } from "lucide-react";
+import { LayoutList } from "lucide-react";
 
-import { Input } from "@/components/ui/input";
 import {
   FORUM_LABEL_OPTIONS,
   type ForumLabelSlug,
@@ -43,51 +41,20 @@ function FilterChip({
 export function ForumPostListFilters({
   labelFilter,
   onLabelChange,
-  searchDraft,
-  onSearchDraftChange,
   viewMode,
   onViewModeChange,
-  searchClassName,
   chipsClassName,
   className,
 }: {
   labelFilter: ForumLabelSlug | undefined;
   onLabelChange: (slug: ForumLabelSlug | undefined) => void;
-  searchDraft: string;
-  onSearchDraftChange: (value: string) => void;
   viewMode?: ForumPostViewMode;
   onViewModeChange?: (mode: ForumPostViewMode) => void;
-  searchClassName?: string;
   chipsClassName?: string;
   className?: string;
 }) {
-  const searchId = useId();
   return (
     <div className={cn("space-y-3", className)}>
-      <div className={cn("space-y-1.5", searchClassName)}>
-        <label
-          htmlFor={searchId}
-          className="text-sm font-semibold text-foreground"
-        >
-          Tìm bài viết
-        </label>
-        <div className="relative">
-          <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-            aria-hidden
-          />
-          <Input
-            id={searchId}
-            type="search"
-            placeholder="Nhập từ khóa"
-            value={searchDraft}
-            onChange={(e) => onSearchDraftChange(e.target.value)}
-            maxLength={200}
-            className="my-0 mt-1.5 h-11 w-full rounded-lg bg-white pl-9 pr-3"
-            autoComplete="off"
-          />
-        </div>
-      </div>
       <div
         className={cn(
           "flex flex-wrap gap-2",

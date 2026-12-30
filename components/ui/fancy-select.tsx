@@ -17,6 +17,8 @@ export function FancySelect({
   className,
   wrapperClassName,
   listMaxHeightClassName = "max-h-64",
+  listClassName,
+  ariaLabel,
 }: {
   value: string;
   onChange: (v: string) => void;
@@ -29,6 +31,9 @@ export function FancySelect({
   wrapperClassName?: string;
   /** Chiều cao tối đa danh sách (vd. max-h-72 cho danh sách dài) */
   listMaxHeightClassName?: string;
+  /** Đổi bề ngang / vị trí danh sách khi nút hẹp hơn chữ */
+  listClassName?: string;
+  ariaLabel?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [highlight, setHighlight] = useState<number>(-1);
@@ -104,10 +109,11 @@ export function FancySelect({
           });
         }}
         onKeyDown={handleKey}
+        aria-label={ariaLabel && `${ariaLabel}: ${current?.label ?? placeholder ?? ""}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         className={cn(
-          "flex h-11 min-h-11 w-full items-center justify-between gap-2 rounded-md border bg-background px-3 py-0 text-left text-sm shadow-sm transition",
+          "flex h-11 min-h-11 w-full items-center justify-between gap-2 rounded-lg border bg-background px-3 py-0 text-left text-sm transition",
           "hover:border-primary/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
           open ? "border-primary ring-2 ring-primary/30" : "border-input",
           disabled && "cursor-not-allowed opacity-50",
@@ -135,9 +141,10 @@ export function FancySelect({
           ref={listRef}
           role="listbox"
           className={cn(
-            "absolute inset-x-0 top-[calc(100%+6px)] z-[100] overflow-y-auto rounded-md border border-border/60 bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-black/5 animate-in fade-in-0 zoom-in-95",
+            "absolute inset-x-0 top-[calc(100%+6px)] z-[100] overflow-y-auto rounded-lg border border-border/60 bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-black/5 animate-in fade-in-0 zoom-in-95",
             /* Trùng chiều ngang với nút; tên dài xuống dòng trong từng option */
             listMaxHeightClassName,
+            listClassName,
           )}
         >
           {options.length === 0 && (
@@ -157,7 +164,7 @@ export function FancySelect({
                 onMouseEnter={() => setHighlight(idx)}
                 onClick={() => commit(opt.value)}
                 className={cn(
-                  "flex w-full min-w-0 items-start gap-2 rounded-sm px-2.5 py-2 text-left text-sm transition",
+                  "flex w-full min-w-0 items-start gap-2 rounded-md px-2.5 py-2 text-left text-sm transition",
                   hl
                     ? "bg-primary/10 text-foreground"
                     : "text-foreground hover:bg-accent hover:text-accent-foreground",

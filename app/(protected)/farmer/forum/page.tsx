@@ -31,6 +31,9 @@ import {
 } from "@/hooks/useForum";
 import { useAuthStore } from "@/store/useAuthStore";
 import { uploadService } from "@/services/upload/uploadService";
+import { SearchField } from "@/components/shared/SearchField";
+import { Pagination } from "@/components/shared/Pagination";
+import { PageHeader } from "@/components/shared/PageHeader";
 import { cn } from "@/lib/utils";
 import { ListSkeleton } from "@/components/shared/Skeletons";
 
@@ -137,9 +140,17 @@ export default function FarmerForumPage() {
 
   return (
     <div className="container space-y-5 py-6 pb-24 md:pb-10 [&_button]:cursor-pointer [&_button:disabled]:cursor-not-allowed">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">Diễn đàn kỹ thuật</h1>
+      <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] md:items-center">
+        <PageHeader title="Diễn đàn kỹ thuật" />
 
+        <div className="flex items-center gap-2">
+        <SearchField
+          label="Tìm bài viết"
+          value={searchDraft}
+          onChange={setSearchDraft}
+          maxLength={200}
+          className="flex-1"
+        />
         <Dialog
           open={dialogOpen}
           onOpenChange={(open) => {
@@ -149,7 +160,7 @@ export default function FarmerForumPage() {
         >
           <DialogTrigger
             render={
-              <Button size="lg" className="gap-1.5">
+              <Button size="lg" className="h-10 gap-1.5">
                 <Plus className="h-4 w-4" />
                 Đăng bài
               </Button>
@@ -227,6 +238,7 @@ export default function FarmerForumPage() {
             </div>
           </DialogContent>
         </Dialog>
+        </div>
       </div>
 
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-5">
@@ -276,8 +288,6 @@ export default function FarmerForumPage() {
                   setLabelFilter(tag);
                   setPage(1);
                 }}
-                searchDraft={searchDraft}
-                onSearchDraftChange={setSearchDraft}
                 viewMode={viewMode}
                 onViewModeChange={setViewMode}
               />
@@ -325,30 +335,20 @@ export default function FarmerForumPage() {
           </div>
 
           {pagination && (
-            <div className="flex justify-center gap-2 pt-2">
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={page <= 1}
-                onClick={() => setPage((p) => Math.max(1, p - 1))}
-              >
-                Trang trước
-              </Button>
-              <span className="flex items-center text-sm text-muted-foreground">
-                {page} / {pagination.totalPages}
-              </span>
-              <Button
-                variant="outline"
-                size="sm"
-                disabled={page >= pagination.totalPages}
-                onClick={() =>
-                  setPage((p) => Math.min(pagination.totalPages, p + 1))
-                }
-              >
-                Trang sau
-              </Button>
-            </div>
-          )}
+              <Pagination
+                meta={{
+                  ...pagination,
+                  page,
+                  previousPage: page > 1 ? page - 1 : null,
+                  nextPage: page < pagination.totalPages ? page + 1 : null,
+                }}
+                onPageChange={(p) => {
+                  setPage(p);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className="pt-2"
+              />
+            )}
         </div>
       </div>
     </div>

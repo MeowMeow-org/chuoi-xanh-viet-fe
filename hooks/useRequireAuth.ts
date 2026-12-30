@@ -35,12 +35,12 @@ export function useRequireAuth(defaultOpts: RequireAuthOptions = {}) {
       if (!user) {
         const qs = searchParams?.toString();
         const currentUrl = qs ? `${pathname}?${qs}` : pathname;
-        toast.error(merged.guestMessage ?? "Vui lòng đăng nhập để tiếp tục");
+        toast.warning(merged.guestMessage ?? "Vui lòng đăng nhập để tiếp tục");
         router.push(`/login?next=${encodeURIComponent(currentUrl)}`);
         return false;
       }
       if (merged.role && user.role !== merged.role) {
-        toast.error(
+        toast.warning(
           merged.wrongRoleMessage ??
           `Chỉ tài khoản ${merged.role} mới có thể thực hiện thao tác này`,
         );
