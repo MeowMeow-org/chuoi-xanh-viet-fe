@@ -141,6 +141,24 @@ body {
     font: inherit;
   }
 
+  /* Nút chọn tròn tự vẽ: bản mặc định của trình duyệt bị viền đen khi gặp màu xanh của mình */
+  input[type="radio"] {
+    appearance: none;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    border: 1.5px solid hsl(150, 6%, 60%);
+    border-radius: 9999px;
+    background: #fff;
+  }
+  input[type="radio"]:checked {
+    border: 5px solid var(--primary);
+  }
+  input[type="radio"]:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--primary) 45%, transparent);
+    outline-offset: 2px;
+  }
+
   /* Bấm được thì con trỏ là bàn tay, trên toàn web */
   button:not(:disabled),
   summary,

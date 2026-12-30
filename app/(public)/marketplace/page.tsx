@@ -261,9 +261,9 @@ export default function MarketplacePage() {
                 setSort(v as PublicProductSort);
                 setPage(1);
               }}
-              wrapperClassName='w-32 min-[360px]:w-36'
+              wrapperClassName='w-32 min-[360px]:w-40'
               className='h-9 min-h-9 bg-white font-medium'
-              listClassName='left-auto w-44 z-40'
+              listClassName='z-40 max-[359px]:left-auto max-[359px]:w-40'
             />
           </div>
         </div>

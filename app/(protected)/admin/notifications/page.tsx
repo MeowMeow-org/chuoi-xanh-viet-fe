@@ -5,7 +5,6 @@ import { NotificationsCenter } from "@/components/notifications/NotificationsCen
 export default function AdminNotificationsPage() {
   return (
     <NotificationsCenter
-      variant="admin"
       subtitle="Thông báo hệ thống dành cho quản trị viên."
     />
   );

@@ -5,7 +5,6 @@ import { NotificationsCenter } from "@/components/notifications/NotificationsCen
 export default function CooperativeNotificationsPage() {
   return (
     <NotificationsCenter
-      variant="cooperative"
       subtitle="Trung tâm thông báo dành cho tài khoản hợp tác xã."
     />
   );

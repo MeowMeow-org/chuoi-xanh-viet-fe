@@ -2,14 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Leaf, QrCode } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 
 import ConsumerLayout from "@/components/layout/ConsumerLayout";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field-error";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 
 const SAMPLE_CODE = "CXV-7K2M9Q";
 
@@ -50,23 +51,36 @@ export default function PublicTraceLookupPage() {
 
   return (
     <ConsumerLayout>
-      <div className="container space-y-8 py-6 pb-20 md:pb-10">
-        <section className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12 lg:gap-20">
-          <div className="space-y-6">
-            <PageHeader
-              title="Tra cứu nguồn gốc"
-              description="Xem nông sản bạn cầm trên tay được trồng ở đâu, chăm sóc thế nào"
-            />
-            <form onSubmit={handleSubmit} noValidate>
-              <Label htmlFor="trace-code">Mã trên tem</Label>
-              <div className="mt-2 flex flex-col gap-2 sm:flex-row">
-                <Input
+      <div className="container space-y-6 py-6 pb-20 md:pb-10">
+        <PageHeader
+          title="Tra cứu nguồn gốc"
+          description="Xem nông sản bạn cầm trên tay được trồng ở đâu, chăm sóc thế nào"
+        />
+
+        <section className="grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-xl border bg-card shadow-sm md:grid-cols-[minmax(0,1fr)_18rem] lg:grid-cols-[minmax(0,1fr)_24rem]">
+          <div className="flex min-w-0 flex-col justify-center px-4 py-6 sm:px-8 md:py-10 lg:px-12">
+            <form onSubmit={handleSubmit} noValidate className="w-full max-w-xl">
+              <Label htmlFor="trace-code" className="text-base font-semibold">
+                Nhập mã trên tem
+              </Label>
+              <div
+                className={cn(
+                  "mt-3 flex items-center gap-2 rounded-xl border bg-background p-1.5 transition-colors focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/15",
+                  error && "border-destructive",
+                )}
+              >
+                <QrCode
+                  className="ml-2 size-5 shrink-0 text-muted-foreground"
+                  aria-hidden
+                />
+                <input
                   id="trace-code"
-                  placeholder={SAMPLE_CODE}
+                  type="text"
+                  placeholder={`Ví dụ: ${SAMPLE_CODE}`}
                   autoComplete="off"
                   autoCapitalize="characters"
                   spellCheck={false}
-                  className="my-0 h-13 min-w-0 rounded-lg sm:flex-1 bg-white px-4 text-lg font-medium uppercase tracking-wide placeholder:font-normal placeholder:text-muted-foreground md:text-lg"
+                  className="h-11 min-w-0 flex-1 bg-transparent px-1 text-base font-semibold uppercase outline-none placeholder:font-normal placeholder:normal-case placeholder:text-muted-foreground"
                   value={code}
                   aria-invalid={error ? true : undefined}
                   aria-describedby={
@@ -77,7 +91,7 @@ export default function PublicTraceLookupPage() {
                     setError("");
                   }}
                 />
-                <Button type="submit" className="h-13 px-7 text-base font-semibold">
+                <Button type="submit" className="h-11 px-4 sm:px-6">
                   Tra cứu
                 </Button>
               </div>
@@ -88,7 +102,7 @@ export default function PublicTraceLookupPage() {
               />
               <p
                 id="trace-code-hint"
-                className="mt-3 text-sm text-muted-foreground"
+                className="mt-3 text-sm leading-relaxed text-muted-foreground"
               >
                 Hoặc mở camera điện thoại, quét mã QR trên tem để vào thẳng kết
                 quả. Không cần đăng nhập.
@@ -99,7 +113,7 @@ export default function PublicTraceLookupPage() {
           <SampleLabel />
         </section>
 
-        <section aria-labelledby="trace-results" className="border-t pt-6">
+        <section aria-labelledby="trace-results" className="pt-2">
           <h2 id="trace-results" className="text-base font-semibold">
             Mỗi mã cho bạn biết
           </h2>
@@ -122,28 +136,29 @@ export default function PublicTraceLookupPage() {
 /** Tem mẫu: chỉ cho khách biết mã nằm ở đâu trên bao bì. */
 function SampleLabel() {
   return (
-    <figure className="mx-auto w-full max-w-72 md:mx-0 md:w-72">
-      <div className="-rotate-2 rounded-xl border bg-white p-5 shadow-md">
-        <div className="mx-auto mb-4 h-3 w-3 rounded-full border bg-background" />
-        <div className="flex items-end gap-4">
+    <figure className="flex flex-col items-center justify-center gap-3 border-t bg-primary/8 px-4 py-6 md:border-l md:border-t-0 md:py-8">
+      <div className="w-52 overflow-hidden rounded-xl border bg-white text-center shadow-sm">
+        <p className="flex items-center justify-center gap-1.5 bg-primary py-2 text-sm font-semibold text-white">
+          <Leaf className="size-4" aria-hidden />
+          Chuỗi Xanh Việt
+        </p>
+        <div className="px-4 pb-4 pt-4">
           <QRCodeSVG
             value={"https://chuoixanhviet.site/trace"}
-            size={96}
+            size={112}
             fgColor="hsl(150, 10%, 15%)"
+            className="mx-auto"
             aria-hidden
           />
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            Quét bằng
-            <br />
-            camera
+          <p className="mt-3 border-t border-dashed pt-3 text-xs text-muted-foreground">
+            Mã truy xuất
+          </p>
+          <p className="text-lg font-bold tabular-nums text-foreground">
+            {SAMPLE_CODE}
           </p>
         </div>
-        <p className="mt-4 text-xs text-muted-foreground">Hoặc nhập mã này</p>
-        <p className="mt-1 w-fit rounded-md bg-[hsl(48,95%,82%)] px-2 py-1 text-xl font-bold tracking-wide text-[hsl(150,10%,15%)]">
-          {SAMPLE_CODE}
-        </p>
       </div>
-      <figcaption className="mt-4 text-center text-xs text-muted-foreground">
+      <figcaption className="text-xs text-muted-foreground">
         Tem mẫu, không phải mã thật
       </figcaption>
     </figure>

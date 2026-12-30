@@ -2,53 +2,131 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import {
+  Bell,
+  ChevronRight,
+  LogOut,
+  MessageSquare,
+  Package,
+} from "lucide-react";
+
 import ConsumerLayout from "@/components/layout/ConsumerLayout";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { ErrorState } from "@/components/shared/ErrorState";
+import { PageHeader } from "@/components/shared/PageHeader";
+import { BlockSkeleton } from "@/components/shared/Skeletons";
+import { UserAvatar } from "@/components/shared/UserAvatar";
+import { Button } from "@/components/ui/button";
+import { FieldError } from "@/components/ui/field-error";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  User,
-  MapPin,
-  Phone,
-  Mail,
-  Lock,
-  LogOut,
-  Loader2,
-} from "lucide-react";
 import {
   useChangePasswordMutation,
   useLogoutMutation,
   useMeQuery,
   usePatchMeMutation,
 } from "@/hooks/useAuth";
-import { PageHeader } from "@/components/shared/PageHeader";
+import { roleLabel } from "@/lib/roleLabel";
+
+const LINKS = [
+  { href: "/consumer/orders", label: "Đơn hàng của tôi", icon: Package },
+  { href: "/consumer/messages", label: "Tin nhắn", icon: MessageSquare },
+  { href: "/consumer/notifications", label: "Thông báo", icon: Bell },
+];
+
+const cardClass = "rounded-xl border bg-card shadow-sm";
 
 export default function ConsumerProfilePage() {
-  const { data: me, isLoading: meLoading, isError } = useMeQuery();
-  const patchMutation = usePatchMeMutation();
-  const changePasswordMutation = useChangePasswordMutation();
+  const { data: me, isLoading, isError, refetch } = useMeQuery();
   const { mutate: logout, isPending: isLoggingOut } = useLogoutMutation();
 
+  return (
+    <ConsumerLayout>
+      <div className="container py-6 pb-24 md:pb-10">
+        <div className="mx-auto max-w-4xl">
+          <PageHeader title="Tài khoản" className="mb-4" />
+
+          {isLoading ? (
+            <BlockSkeleton label="Đang tải hồ sơ" />
+          ) : isError || !me ? (
+            <ErrorState
+              message="Không tải được hồ sơ."
+              onRetry={() => void refetch()}
+            />
+          ) : (
+            <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-6">
+              <div className={`${cardClass} overflow-hidden`}>
+                <div className="flex items-center gap-4 p-5 md:flex-col md:px-4 md:py-6 md:text-center">
+                  <UserAvatar
+                    name={me.fullName}
+                    src={me.avatarUrl}
+                    className="size-16 text-2xl md:size-20 md:text-3xl"
+                  />
+                  <div className="min-w-0 md:w-full">
+                    <p className="wrap-anywhere text-lg font-bold leading-snug">
+                      {me.fullName}
+                    </p>
+                    <p className="mt-0.5 text-sm text-muted-foreground">
+                      {roleLabel(me.role)}
+                    </p>
+                  </div>
+                </div>
+                <nav aria-label="Mục của tôi" className="border-t p-2">
+                  {LINKS.map(({ href, label, icon: Icon }) => (
+                    <Link
+                      key={href}
+                      href={href}
+                      className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors hover:bg-muted"
+                    >
+                      <Icon className="size-4.5 text-muted-foreground" aria-hidden />
+                      <span className="flex-1">{label}</span>
+                      <ChevronRight className="size-4 text-muted-foreground" aria-hidden />
+                    </Link>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => logout()}
+                    disabled={isLoggingOut}
+                    className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm font-medium text-destructive transition-colors hover:bg-destructive/10 disabled:opacity-60"
+                  >
+                    <LogOut className="size-4.5" aria-hidden />
+                    {isLoggingOut ? "Đang đăng xuất…" : "Đăng xuất"}
+                  </button>
+                </nav>
+              </div>
+
+              <div className="space-y-4 md:space-y-6">
+                <ProfileForm me={me} />
+                <PasswordForm />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </ConsumerLayout>
+  );
+}
+
+function ProfileForm({
+  me,
+}: {
+  me: { fullName: string; phone?: string | null; email?: string | null };
+}) {
+  const patchMutation = usePatchMeMutation();
   const [nameOverride, setNameOverride] = useState<string | null>(null);
   const [phoneOverride, setPhoneOverride] = useState<string | null>(null);
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
 
-  const name = nameOverride ?? me?.fullName ?? "";
-  const phone = phoneOverride ?? me?.phone ?? "";
+  const name = nameOverride ?? me.fullName ?? "";
+  const phone = phoneOverride ?? me.phone ?? "";
+  const nextName = name.trim();
+  const nextPhone = phone.trim();
+  const changed = nextName !== me.fullName || nextPhone !== (me.phone ?? "");
 
-  const saveProfile = () => {
-    if (!me) return;
-    const nextName = name.trim();
-    const nextPhone = phone.trim();
-    if (!nextName || !nextPhone) return;
+  const save = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!nextName || !nextPhone || !changed) return;
     const payload: { fullName?: string; phone?: string } = {};
     if (nextName !== me.fullName) payload.fullName = nextName;
     if (nextPhone !== me.phone) payload.phone = nextPhone;
-    if (Object.keys(payload).length === 0) return;
     patchMutation.mutate(payload, {
       onSuccess: () => {
         setNameOverride(null);
@@ -57,211 +135,144 @@ export default function ConsumerProfilePage() {
     });
   };
 
-  const submitPassword = () => {
-    const c = currentPassword.trim();
-    const n = newPassword.trim();
-    const cf = confirmPassword.trim();
-    if (!c || !n || !cf) return;
-    if (n !== cf) return;
-    changePasswordMutation.mutate(
-      {
-        currentPassword: c,
-        newPassword: n,
-        confirm_password: cf,
-      },
+  return (
+    <form onSubmit={save} noValidate className={`${cardClass} p-5 md:p-6`}>
+      <h2 className="text-base font-semibold">Thông tin cá nhân</h2>
+      <div className="mt-4 grid gap-x-4 gap-y-4 sm:grid-cols-2">
+        <div>
+          <Label htmlFor="name">Họ tên</Label>
+          <Input
+            id="name"
+            autoComplete="name"
+            value={name}
+            aria-invalid={!nextName || undefined}
+            aria-describedby={!nextName ? "name-error" : undefined}
+            onChange={(e) => setNameOverride(e.target.value)}
+          />
+          <FieldError
+            id="name-error"
+            message={nextName ? "" : "Vui lòng nhập họ tên"}
+          />
+        </div>
+        <div>
+          <Label htmlFor="phone">Số điện thoại</Label>
+          <Input
+            id="phone"
+            type="tel"
+            autoComplete="tel"
+            value={phone}
+            aria-invalid={!nextPhone || undefined}
+            aria-describedby={!nextPhone ? "phone-error" : undefined}
+            onChange={(e) => setPhoneOverride(e.target.value)}
+          />
+          <FieldError
+            id="phone-error"
+            message={nextPhone ? "" : "Vui lòng nhập số điện thoại"}
+          />
+        </div>
+        <div className="sm:col-span-2">
+          <Label htmlFor="email">Email</Label>
+          <Input
+            id="email"
+            className="bg-muted text-muted-foreground"
+            value={me.email ?? ""}
+            readOnly
+            aria-describedby="email-hint"
+          />
+          <p id="email-hint" className="mt-1 text-xs text-muted-foreground">
+            Email dùng để đăng nhập nên không đổi được ở đây.
+          </p>
+        </div>
+      </div>
+      <Button
+        type="submit"
+        size="lg"
+        className="mt-5"
+        disabled={patchMutation.isPending || !nextName || !nextPhone || !changed}
+      >
+        {patchMutation.isPending ? "Đang lưu…" : "Lưu thay đổi"}
+      </Button>
+    </form>
+  );
+}
+
+function PasswordForm() {
+  const mutation = useChangePasswordMutation();
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const mismatch = confirm !== "" && next !== confirm;
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const c = current.trim();
+    const n = next.trim();
+    const cf = confirm.trim();
+    if (!c || !n || n !== cf) return;
+    mutation.mutate(
+      { currentPassword: c, newPassword: n, confirm_password: cf },
       {
         onSuccess: () => {
-          setCurrentPassword("");
-          setNewPassword("");
-          setConfirmPassword("");
+          setCurrent("");
+          setNext("");
+          setConfirm("");
         },
       },
     );
   };
 
   return (
-    <ConsumerLayout>
-      <div className="container py-6 pb-20 md:pb-8 space-y-4 max-w-2xl">
-        <PageHeader title="Tài khoản" />
-
-        {meLoading ? (
-          <div className="flex justify-center py-16 text-muted-foreground">
-            <Loader2 className="h-8 w-8 animate-spin" />
-          </div>
-        ) : isError || !me ? (
-          <p className="text-sm text-destructive text-center py-8">
-            Không tải được hồ sơ. Vui lòng đăng nhập lại.
-          </p>
-        ) : (
-          <>
-            <div className="flex items-center gap-4">
-              <div className="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center">
-                <User className="h-8 w-8 text-primary" />
-              </div>
-              <div>
-                <p className="font-bold text-lg">{me.fullName}</p>
-                <p className="text-sm text-muted-foreground">Người tiêu dùng</p>
-              </div>
-            </div>
-
-            <Card>
-              <CardContent className="p-4 space-y-3">
-                <h2 className="font-bold text-base">Thông tin cá nhân</h2>
-                <div className="space-y-2">
-                  <div>
-                    <Label htmlFor="name">Họ tên</Label>
-                    <Input
-                      id="name"
-                      value={name}
-                      onChange={(e) => setNameOverride(e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="phone">Số điện thoại</Label>
-                    <div className="relative">
-                      <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        id="phone"
-                        className="pl-10"
-                        value={phone}
-                        onChange={(e) => setPhoneOverride(e.target.value)}
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <Label htmlFor="email">Email</Label>
-                    <div className="relative">
-                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        id="email"
-                        className="pl-10 bg-muted/50"
-                        value={me.email ?? ""}
-                        readOnly
-                        aria-readonly
-                      />
-                    </div>
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Đổi email cần hỗ trợ từ quản trị hoặc luồng riêng.
-                    </p>
-                  </div>
-                </div>
-                <Button
-                  onClick={saveProfile}
-                  disabled={
-                    patchMutation.isPending ||
-                    !name.trim() ||
-                    !phone.trim() ||
-                    (name.trim() === me.fullName &&
-                      phone.trim() === me.phone)
-                  }
-                >
-                  {patchMutation.isPending ? "Đang lưu..." : "Lưu thay đổi"}
-                </Button>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="p-4 space-y-2">
-                <h2 className="font-bold text-base flex items-center gap-2">
-                  <MapPin className="h-4 w-4" />
-                  Địa chỉ giao hàng
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                  Địa chỉ nhận hàng được nhập khi bạn đặt đơn (thanh toán). Hệ
-                  thống chưa lưu sổ địa chỉ trên tài khoản.
-                </p>
-                <Link
-                  href="/consumer/orders"
-                  className={cn(buttonVariants({ variant: "outline", size: "sm" }))}
-                >
-                  Xem đơn hàng đã giao
-                </Link>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardContent className="p-4 space-y-3">
-                <h2 className="font-bold text-base">Đổi mật khẩu</h2>
-                <div className="space-y-2">
-                  <div>
-                    <Label htmlFor="cur-pw">Mật khẩu hiện tại</Label>
-                    <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        id="cur-pw"
-                        type="password"
-                        className="pl-10"
-                        value={currentPassword}
-                        onChange={(e) => setCurrentPassword(e.target.value)}
-                        autoComplete="current-password"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <Label htmlFor="new-pw">Mật khẩu mới</Label>
-                    <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        id="new-pw"
-                        type="password"
-                        className="pl-10"
-                        value={newPassword}
-                        onChange={(e) => setNewPassword(e.target.value)}
-                        autoComplete="new-password"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <Label htmlFor="cf-pw">Nhập lại mật khẩu mới</Label>
-                    <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        id="cf-pw"
-                        type="password"
-                        className="pl-10"
-                        value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
-                        autoComplete="new-password"
-                      />
-                    </div>
-                  </div>
-                </div>
-                <Button
-                  variant="outline"
-                  onClick={submitPassword}
-                  disabled={
-                    changePasswordMutation.isPending ||
-                    !currentPassword.trim() ||
-                    !newPassword.trim() ||
-                    newPassword !== confirmPassword
-                  }
-                >
-                  {changePasswordMutation.isPending
-                    ? "Đang cập nhật..."
-                    : "Cập nhật mật khẩu"}
-                </Button>
-              </CardContent>
-            </Card>
-
-            <div className="space-y-2">
-              <Link href="/">
-                <Button variant="outline" className="w-full gap-2">
-                  Đổi vai trò
-                </Button>
-              </Link>
-              <Button
-                variant="outline"
-                className="w-full gap-2 text-destructive hover:text-destructive"
-                onClick={() => logout()}
-                disabled={isLoggingOut}
-              >
-                <LogOut className="h-4 w-4" />
-                {isLoggingOut ? "Đang đăng xuất..." : "Đăng xuất"}
-              </Button>
-            </div>
-          </>
-        )}
+    <form onSubmit={submit} noValidate className={`${cardClass} p-5 md:p-6`}>
+      <h2 className="text-base font-semibold">Đổi mật khẩu</h2>
+      <div className="mt-4 grid gap-x-4 gap-y-4 sm:grid-cols-2">
+        <div className="sm:col-span-2">
+          <Label htmlFor="cur-pw">Mật khẩu hiện tại</Label>
+          <Input
+            id="cur-pw"
+            type="password"
+            autoComplete="current-password"
+            value={current}
+            onChange={(e) => setCurrent(e.target.value)}
+          />
+        </div>
+        <div>
+          <Label htmlFor="new-pw">Mật khẩu mới</Label>
+          <Input
+            id="new-pw"
+            type="password"
+            autoComplete="new-password"
+            value={next}
+            onChange={(e) => setNext(e.target.value)}
+          />
+        </div>
+        <div>
+          <Label htmlFor="cf-pw">Nhập lại mật khẩu mới</Label>
+          <Input
+            id="cf-pw"
+            type="password"
+            autoComplete="new-password"
+            value={confirm}
+            aria-invalid={mismatch || undefined}
+            aria-describedby={mismatch ? "cf-pw-error" : undefined}
+            onChange={(e) => setConfirm(e.target.value)}
+          />
+          <FieldError
+            id="cf-pw-error"
+            message={mismatch ? "Hai mật khẩu chưa giống nhau" : ""}
+          />
+        </div>
       </div>
-    </ConsumerLayout>
+      <Button
+        type="submit"
+        variant="outline"
+        size="lg"
+        className="mt-5"
+        disabled={
+          mutation.isPending || !current.trim() || !next.trim() || next !== confirm
+        }
+      >
+        {mutation.isPending ? "Đang cập nhật…" : "Đổi mật khẩu"}
+      </Button>
+    </form>
   );
 }

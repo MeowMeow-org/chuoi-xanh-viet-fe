@@ -33,6 +33,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ForumPostImagePicker } from "@/components/forum/ForumPostImagePicker";
 import { Textarea } from "@/components/ui/textarea";
+import { UserAvatar } from "@/components/shared/UserAvatar";
+import { useAuthStore } from "@/store/useAuthStore";
 import { cn } from "@/lib/utils";
 import { formatRelativeTimeVN, formatDateTimeVN } from "@/lib/formatDateTimeVN";
 
@@ -91,6 +93,7 @@ export function ForumPostCard({
     hasNextPage,
     fetchNextPage,
   } = useForumCommentsInfiniteQuery(post.id);
+  const me = useAuthStore((st) => st.user);
   const createComment = useCreateForumCommentMutation(post.id);
   const updateComment = useUpdateForumCommentMutation(post.id);
   const deleteComment = useDeleteForumCommentMutation(post.id);
@@ -506,25 +509,27 @@ export function ForumPostCard({
                 return (
                   <div
                     key={comment.id}
-                    className="min-w-0 space-y-1 rounded-xl border border-border/70 bg-muted/20 px-3 py-2"
+                    className="flex min-w-0 items-start gap-2.5"
                   >
+                    <UserAvatar name={comment.author.fullName} className="size-9" />
+                    <div className="min-w-0 flex-1 space-y-0.5 rounded-2xl rounded-tl-md bg-muted/70 px-3.5 py-2.5">
                     <div className="flex min-w-0 w-full items-center gap-2 text-xs">
-                      <span className="flex min-w-0 flex-1 items-center gap-1 font-medium">
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[hsl(142,30%,90%)] text-[hsl(142,71%,38%)]">
-                          <UserRound className="h-3 w-3" />
-                        </span>
+                      <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
                         <span
-                          className="truncate"
+                          className="truncate text-sm font-semibold"
                           title={comment.author.fullName}
                         >
                           {comment.author.fullName}
                         </span>
-                      </span>
-                      <Badge className="h-4 shrink-0 border border-border bg-white text-xs hover:bg-white">
-                        {cr.label}
-                      </Badge>
-                      <span className="shrink-0 text-muted-foreground">
-                        {new Date(comment.createdAt).toLocaleDateString("vi-VN")}
+                        <span className="text-muted-foreground">
+                          {cr.label} ·{" "}
+                          <time
+                            dateTime={comment.createdAt}
+                            title={formatDateTimeVN(comment.createdAt)}
+                          >
+                            {formatRelativeTimeVN(comment.createdAt)}
+                          </time>
+                        </span>
                       </span>
                       {isCommentOwner && (
                         <div className="ml-auto flex shrink-0 gap-1">
@@ -618,8 +623,11 @@ export function ForumPostCard({
                         className="text-sm"
                       />
                     ) : (
-                      <p className="text-sm leading-6">{comment.content}</p>
+                      <p className="whitespace-pre-wrap wrap-anywhere text-sm leading-6">
+                        {comment.content}
+                      </p>
                     )}
+                    </div>
                   </div>
                 );
               })}
@@ -633,30 +641,39 @@ export function ForumPostCard({
           )}
 
           {(viewMode !== "list" || showCompactComments) && !readOnly && (
-            <div className="flex items-center gap-2">
-              <Input
-                placeholder="Viết bình luận..."
-                className="my-0 h-8 flex-1 text-sm"
-                value={commentDraft}
-                onChange={(e) => setCommentDraft(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    submitComment();
-                  }
-                }}
+            <form
+              className="flex items-center gap-2.5"
+              onSubmit={(e) => {
+                e.preventDefault();
+                submitComment();
+              }}
+            >
+              <UserAvatar
+                name={me?.fullName}
+                src={me?.avatarUrl}
+                className="size-9"
               />
-              <Button
-                type="button"
-                size="sm"
-                variant="secondary"
-                className="h-8 shrink-0 px-3"
-                onClick={() => submitComment()}
-                disabled={createComment.isPending || !commentDraft.trim()}
-              >
-                <Send className="h-4 w-4" />
-              </Button>
-            </div>
+              <div className="flex min-w-0 flex-1 items-center rounded-full border bg-muted/60 py-1 pl-4 pr-1 transition-colors focus-within:border-primary focus-within:bg-card">
+                <input
+                  type="text"
+                  placeholder="Viết bình luận"
+                  aria-label="Viết bình luận"
+                  autoComplete="off"
+                  className="h-9 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                  value={commentDraft}
+                  onChange={(e) => setCommentDraft(e.target.value)}
+                />
+                <button
+                  type="submit"
+                  aria-label="Gửi bình luận"
+                  title="Gửi bình luận"
+                  disabled={createComment.isPending || !commentDraft.trim()}
+                  className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-white transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:bg-transparent disabled:text-muted-foreground"
+                >
+                  <Send className="size-4.5" aria-hidden />
+                </button>
+              </div>
+            </form>
           )}
         </CardContent>
       </Card>
