@@ -57,8 +57,8 @@ const VIEWS = [
 
 const SORT_OPTIONS: { value: PublicProductSort; label: string }[] = [
   { value: 'newest', label: 'Mới nhất' },
-  { value: 'price_asc', label: 'Giá thấp đến cao' },
-  { value: 'price_desc', label: 'Giá cao đến thấp' },
+  { value: 'price_asc', label: 'Giá tăng dần' },
+  { value: 'price_desc', label: 'Giá giảm dần' },
 ];
 
 export default function MarketplacePage() {
@@ -230,14 +230,14 @@ export default function MarketplacePage() {
 
         {/* Xem gì (bên trái) và xếp thế nào (bên phải) chung một hàng */}
         <div className='flex items-end justify-between gap-3 border-b'>
-          <div className='flex gap-5' role='group' aria-label='Xem theo'>
+          <div className='flex shrink-0 gap-5' role='group' aria-label='Xem theo'>
             {VIEWS.map(({ value, label }) => (
               <button
                 key={value}
                 type='button'
                 aria-pressed={view === value}
                 className={cn(
-                  '-mb-px min-h-11 border-b-2 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                  '-mb-px min-h-11 whitespace-nowrap border-b-2 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   view === value
                     ? 'border-primary font-semibold text-foreground'
                     : 'border-transparent font-medium text-muted-foreground hover:text-foreground',
@@ -257,7 +257,7 @@ export default function MarketplacePage() {
             ))}
           </div>
           {view === 'products' && (
-            <label className='relative flex items-center text-sm'>
+            <label className='relative flex min-w-0 items-center text-sm'>
               <span className='hidden text-muted-foreground sm:inline'>
                 Sắp xếp
               </span>
@@ -268,7 +268,7 @@ export default function MarketplacePage() {
                   setSort(e.target.value as PublicProductSort);
                   setPage(1);
                 }}
-                className='min-h-11 cursor-pointer appearance-none rounded-md bg-transparent pl-2 pr-6 text-right font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring'
+                className='min-h-11 min-w-0 cursor-pointer appearance-none text-ellipsis rounded-md bg-transparent pl-2 pr-6 text-right font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring'
               >
                 {SORT_OPTIONS.map((o) => (
                   <option key={o.value} value={o.value}>

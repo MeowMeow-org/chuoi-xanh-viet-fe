@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
-import { Loader2, Send, X } from "lucide-react";
+import { Bot, Loader2, Send, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field-error";
@@ -27,7 +27,8 @@ const SUGGESTIONS = [
 const STATUS_KEY = ["guest-chat-status"];
 
 type GuestChatPanelProps = {
-  onClose: () => void;
+  /** viaKeyboard: đóng bằng bàn phím thì nút mở chat mới cần hiện viền focus */
+  onClose: (viaKeyboard?: boolean) => void;
   loginHref: string;
 };
 
@@ -53,16 +54,12 @@ export function GuestChatPanel({ onClose, loginHref }: GuestChatPanelProps) {
   const isOff = status.isError || status.data?.enabled === false;
 
   useEffect(() => {
-    const opener = document.activeElement as HTMLElement | null;
     inputRef.current?.focus();
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") onClose(true);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      opener?.focus?.();
-    };
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [onClose]);
 
   useEffect(() => {
@@ -104,11 +101,14 @@ export function GuestChatPanel({ onClose, loginHref }: GuestChatPanelProps) {
     <section
       role="dialog"
       aria-labelledby="guest-chat-title"
-      className="fixed inset-x-0 bottom-0 top-14 z-60 flex flex-col border bg-card text-card-foreground shadow-lg md:inset-x-auto md:bottom-24 md:right-6 md:top-auto md:h-[min(34rem,calc(100dvh-10.5rem))] md:w-96 md:rounded-xl"
+      className="fixed inset-x-0 bottom-0 top-14 z-60 flex flex-col border bg-card text-card-foreground shadow-lg md:inset-x-auto md:bottom-6 md:right-6 md:top-auto md:h-[min(36rem,calc(100dvh-6.5rem))] md:w-96 md:overflow-hidden md:rounded-2xl"
     >
-      <header className="flex items-start justify-between gap-2 border-b px-4 py-3">
-        <div className="min-w-0">
-          <h2 id="guest-chat-title" className="text-base font-semibold">
+      <header className="flex items-center gap-3 border-b py-3 pl-4 pr-2">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+          <Bot className="h-5 w-5" aria-hidden />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h2 id="guest-chat-title" className="text-base font-semibold leading-tight">
             Hỏi trợ lý AI
           </h2>
           <p className="text-sm text-muted-foreground" aria-live="polite">
@@ -120,11 +120,11 @@ export function GuestChatPanel({ onClose, loginHref }: GuestChatPanelProps) {
         <Button
           variant="ghost"
           size="icon"
-          className="h-9 w-9 shrink-0"
-          onClick={onClose}
+          className="h-10 w-10 shrink-0 rounded-full text-muted-foreground"
+          onClick={(e) => onClose(e.detail === 0)}
           aria-label="Đóng khung hỏi AI"
         >
-          <X className="h-4 w-4" />
+          <X className="size-5" />
         </Button>
       </header>
 
@@ -184,14 +184,14 @@ export function GuestChatPanel({ onClose, loginHref }: GuestChatPanelProps) {
             <div className="grid grid-cols-2 gap-2">
               <Link
                 href={loginHref}
-                onClick={onClose}
+                onClick={() => onClose()}
                 className="inline-flex h-10 items-center justify-center rounded-lg border text-sm font-semibold hover:bg-accent"
               >
                 Đăng nhập
               </Link>
               <Link
                 href="/register"
-                onClick={onClose}
+                onClick={() => onClose()}
                 className="inline-flex h-10 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-white! transition hover:bg-primary/90"
               >
                 Đăng ký
@@ -206,10 +206,10 @@ export function GuestChatPanel({ onClose, loginHref }: GuestChatPanelProps) {
             }}
             className="space-y-2"
           >
-            <div className="flex items-end gap-2">
+            <div className="flex items-end gap-1 rounded-xl border bg-background p-1 transition-colors focus-within:border-primary">
               <textarea
                 ref={inputRef}
-                rows={2}
+                rows={1}
                 value={input}
                 maxLength={MAX_LENGTH}
                 disabled={isOff}
@@ -231,7 +231,7 @@ export function GuestChatPanel({ onClose, loginHref }: GuestChatPanelProps) {
                     void ask(input);
                   }
                 }}
-                className="min-w-0 flex-1 resize-none rounded-lg border bg-background px-3 py-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
+                className="field-sizing-content max-h-28 min-h-10 min-w-0 flex-1 resize-none bg-transparent px-3 py-2 text-base leading-6 outline-none md:text-sm md:leading-6"
               />
               <Button
                 type="submit"
@@ -244,9 +244,6 @@ export function GuestChatPanel({ onClose, loginHref }: GuestChatPanelProps) {
               </Button>
             </div>
             <FieldError id="guest-chat-error" message={error} />
-            <p className="text-xs text-muted-foreground">
-              AI có thể trả lời sai, bạn nên kiểm tra lại thông tin quan trọng.
-            </p>
           </form>
         )}
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
@@ -27,6 +27,7 @@ import {
   Inbox,
   CircleUser,
   TrendingUp,
+  Bot,
 } from "lucide-react";
 import { GuestChatPanel } from "@/components/chatbot/GuestChatPanel";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -148,7 +149,12 @@ export default function ConsumerLayout({
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
-  const closeAi = useCallback(() => setAiOpen(false), []);
+  const aiButtonRef = useRef<HTMLButtonElement | null>(null);
+  const closeAi = useCallback((viaKeyboard = false) => {
+    setAiOpen(false);
+    // Nút bị ẩn khi khung chat mở, nên trả focus sau khi nút hiện lại
+    if (viaKeyboard) requestAnimationFrame(() => aiButtonRef.current?.focus());
+  }, []);
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -699,21 +705,18 @@ export default function ConsumerLayout({
         <>
           <button
             type="button"
-            onClick={() => setAiOpen((open) => !open)}
-            aria-expanded={aiOpen}
-            aria-label={aiOpen ? "Đóng khung hỏi AI" : "Hỏi AI"}
-            title={aiOpen ? "Đóng" : "Hỏi AI"}
+            ref={aiButtonRef}
+            onClick={() => setAiOpen(true)}
+            aria-label="Hỏi AI"
+            title="Hỏi AI"
             className={cn(
               "fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg transition-colors hover:bg-[hsl(142,71%,38%)] focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 md:bottom-6 md:right-6",
               // Trang sản phẩm trên điện thoại có thêm thanh mua hàng phía trên thanh điều hướng
               pathname.startsWith("/product/") ? "bottom-36" : "bottom-20",
+              aiOpen && "invisible",
             )}
           >
-            {aiOpen ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <MessageCircle className="h-6 w-6" />
-            )}
+            <Bot className="h-7 w-7" />
           </button>
           {aiOpen && (
             <GuestChatPanel onClose={closeAi} loginHref={withNext("/login")} />
