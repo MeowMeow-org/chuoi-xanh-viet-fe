@@ -301,8 +301,14 @@ export default function MarketplacePage() {
                 mobileFilterOpen ? 'mt-2 block md:mt-0' : 'hidden md:block',
               )}
             >
-              <div className='flex items-center justify-between border-b border-border px-4 py-2'>
-                <p className='flex min-h-9 items-center gap-2 text-sm font-semibold'>
+              {/* Mobile đã có nút "Bộ lọc" phía trên → chỉ giữ hàng này khi cần nút Đặt lại */}
+              <div
+                className={cn(
+                  'items-center justify-end border-b border-border px-4 py-2 md:flex md:justify-between',
+                  hasFilter ? 'flex' : 'hidden',
+                )}
+              >
+                <p className='hidden min-h-9 items-center gap-2 text-sm font-semibold md:flex'>
                   <SlidersHorizontal className='h-4 w-4' />
                   Bộ lọc
                 </p>

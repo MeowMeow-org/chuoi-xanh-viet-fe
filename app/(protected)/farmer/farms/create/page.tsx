@@ -43,15 +43,9 @@ export default function CreateFarmPage() {
         steps={[
           {
             targetId: "onboarding-farm-upsert-intro",
-            title: "Khai báo nông trại",
+            title: "Địa chỉ càng đúng càng tốt",
             description:
-              "Đặt tên rõ ràng. Diện tích có thể nhập m² hoặc ha. Địa chỉ giúp hệ thống ghim bản đồ và gợi ý hợp tác xã.",
-          },
-          {
-            targetId: "onboarding-farm-upsert-card",
-            title: "Biểu mẫu chi tiết",
-            description:
-              "Chọn tỉnh–huyện–xã, nhập đường/số nhà, kiểm traGPS. Khi đủ thông tin, bấm nút tạo / lưu ở cuối trang.",
+              "Khách xem vị trí nông trại trên bản đồ, và địa chỉ này cũng dùng để gợi ý hợp tác xã gần bạn.",
           },
         ]}
       />

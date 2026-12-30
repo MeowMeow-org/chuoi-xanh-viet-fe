@@ -1,50 +1,93 @@
 "use client";
 
-import { Tour } from "antd";
-import type { TourProps } from "antd";
-import viVN from "antd/locale/vi_VN";
-import { ConfigProvider } from "antd";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
+import GuidedTour, {
+  type GuidedTourStep,
+} from "@/components/onboarding/GuidedTour";
 import {
   dispatchShellOnboardingComplete,
+  FARMER_ONBOARDING_REPLAY_EVENT,
   FARMER_SHELL_ONBOARDING_KEY,
   readOnboardingFlag,
   writeOnboardingFlag,
 } from "@/lib/onboarding/farmerKeys";
-import { TOUR_THEME } from "@/components/onboarding/tourTheme";
 
-function query(id: string): HTMLElement | null {
-  if (typeof document === "undefined") return null;
-  return document.getElementById(id);
+/** Đường đi thật của một vụ: từ khai báo nông trại đến lúc bán được hàng. */
+const ROUTE = [
+  { name: "Tạo nông trại", detail: "tên, diện tích, địa chỉ" },
+  { name: "Mở mùa vụ", detail: "rồi ghi nhật ký mỗi lần ra đồng" },
+  { name: "Đăng nhật ký", detail: "thu hoạch xong, chia lô lấy mã QR" },
+  { name: "Mở gian hàng", detail: "đăng sản phẩm và nhận đơn" },
+];
+
+function SeasonRoute() {
+  return (
+    <ol className="mt-3">
+      {ROUTE.map((stop, index) => (
+        <li key={stop.name} className="relative flex gap-3 pb-4 last:pb-0">
+          {index < ROUTE.length - 1 && (
+            <span
+              aria-hidden
+              className="absolute bottom-0 left-3.25 top-7 w-0.5 bg-primary/25"
+            />
+          )}
+          <span
+            aria-hidden
+            className="flex size-7 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-bold tabular-nums text-secondary-foreground"
+          >
+            {index + 1}
+          </span>
+          <span className="leading-snug">
+            <span className="block font-semibold">{stop.name}</span>
+            <span className="block text-sm text-muted-foreground">
+              {stop.detail}
+            </span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
 }
 
-/** Tour `target` must be `() => HTMLElement`; fall back when node not mounted yet. */
-function tourTarget(id: string): () => HTMLElement {
-  return () => {
-    if (typeof document === "undefined") {
-      return null as unknown as HTMLElement;
-    }
-    return query(id) ?? document.body;
-  };
-}
+const STEPS: GuidedTourStep[] = [
+  {
+    title: "Đường đi của một vụ",
+    description: <SeasonRoute />,
+  },
+  {
+    targetId: "farmer-nav-farms",
+    title: "Bắt đầu ở Nông trại",
+    description:
+      "Mùa vụ, nhật ký và chứng chỉ đều nằm bên trong từng nông trại, nên hãy tạo nông trại trước.",
+  },
+  {
+    targetId: "farmer-nav-marketplace",
+    title: "Bán ở Gian hàng",
+    description:
+      "Mỗi nông trại mở được một gian hàng. Giá, tồn kho và ảnh sản phẩm sửa ở đây.",
+  },
+  {
+    targetId: "onboarding-farmer-actions",
+    title: "Có khách thì xem góc này",
+    description:
+      "Lần lượt là thông báo, tin nhắn và đơn hàng (hình cái hộp). Đơn mới cần bạn xác nhận thì mới giao được.",
+  },
+];
 
 export default function FarmerShellOnboarding() {
-  const [mdUp, setMdUp] = useState(true);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const sync = () => setMdUp(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  useEffect(() => {
-    if (readOnboardingFlag(FARMER_SHELL_ONBOARDING_KEY)) return;
-    const t = window.setTimeout(() => setOpen(true), 400);
-    return () => window.clearTimeout(t);
+    const show = () => setOpen(true);
+    window.addEventListener(FARMER_ONBOARDING_REPLAY_EVENT, show);
+    const timer = readOnboardingFlag(FARMER_SHELL_ONBOARDING_KEY)
+      ? undefined
+      : window.setTimeout(show, 400);
+    return () => {
+      window.removeEventListener(FARMER_ONBOARDING_REPLAY_EVENT, show);
+      window.clearTimeout(timer);
+    };
   }, []);
 
   const finish = useCallback(() => {
@@ -53,74 +96,5 @@ export default function FarmerShellOnboarding() {
     dispatchShellOnboardingComplete();
   }, []);
 
-  const steps = useMemo((): TourProps["steps"] => {
-    const header = tourTarget("onboarding-farmer-header");
-    const navDesktop = tourTarget("onboarding-farmer-nav-desktop");
-    const actions = tourTarget("onboarding-farmer-actions");
-    const main = tourTarget("onboarding-farmer-main");
-    const bottomNav = tourTarget("onboarding-farmer-bottom-nav");
-
-    const core: TourProps["steps"] = [
-      {
-        title: "Chào bạn, đây là không gian nông hộ",
-        description:
-          "Chúng tôi sẽ chỉ nhanh các phần chính trên màn hình.",
-        target: header,
-        nextButtonProps: { children: "Tiếp" },
-      },
-      {
-        title: "Khu vực làm việc",
-        description:
-          "Nội dung từng trang (nông trại, gian hàng, nhật ký…) hiển thị ở đây. Hãy vào từng mục menu để thao tác.",
-        target: main,
-        nextButtonProps: { children: "Tiếp" },
-      },
-      {
-        title: "Thông báo & tin nhắn",
-        description:
-          "Xem thông báo hệ thống và trò chuyện với hợp tác xã hoặc khách. Biểu tượng gói hàng là đơn hàng.",
-        target: actions,
-        nextButtonProps: { children: "Tiếp" },
-      },
-    ];
-
-    if (mdUp) {
-      core.splice(1, 0, {
-        title: "Menu chức năng",
-        description:
-          "Tổng quan, Nông trại, Gian hàng, Diễn đàn, Xu hướng, Trợ lý AI, mỗi mục là một nhóm việc riêng.",
-        target: navDesktop,
-        nextButtonProps: { children: "Tiếp" },
-      });
-    } else {
-      core.splice(1, 0, {
-        title: "Menu điện thoại",
-        description:
-          "Thanh dưới cùng giúp chuyển nhanh giữa các phần chính khi bạn dùng điện thoại.",
-        target: bottomNav,
-        nextButtonProps: { children: "Tiếp" },
-      });
-    }
-
-    return core;
-  }, [mdUp]);
-
-  return (
-    <ConfigProvider locale={viVN} theme={TOUR_THEME}>
-      <Tour
-        open={open}
-        onClose={finish}
-        onFinish={finish}
-        steps={steps}
-        zIndex={10800}
-        placement="bottom"
-        closeIcon={false}
-        indicatorsRender={(current, total) => (
-          <span className="text-xs tabular-nums text-white/90">
-            {current + 1}/{total}
-          </span>
-        )}
-      />
-    </ConfigProvider>
-  );
+  return <GuidedTour steps={STEPS} open={open} onFinish={finish} />;
 }

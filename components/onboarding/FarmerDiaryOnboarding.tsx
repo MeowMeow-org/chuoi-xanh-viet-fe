@@ -11,19 +11,12 @@ export default function FarmerDiaryOnboarding() {
     <FarmerWorkflowTour
       storageKey={FARMER_DIARY_ONBOARDING_KEY}
       openDelayMs={500}
-      placement="top"
       steps={[
         {
-          targetId: "onboarding-diary-tabs",
-          title: "Hai tab: ghi mới và xem lại",
-          description:
-            "Ghi nhật ký để lưu việc làm đồng. Lịch sử giúp xem lại các bản ghi đã có.",
-        },
-        {
           targetId: "onboarding-diary-form",
-          title: "Trình soạn nhật ký",
+          title: "Ghi một việc vừa làm",
           description:
-            "Chọn vụ mùa (nếu có), loại công việc, mô tả và ảnh. GPS và thời gian lấy tự động. Cuối cùng bấm Ghi nhật ký.",
+            "Chọn mùa vụ, loại công việc, thêm ảnh nếu có rồi bấm Ghi nhật ký. Ngày giờ và vị trí được điền sẵn.",
         },
       ]}
     />

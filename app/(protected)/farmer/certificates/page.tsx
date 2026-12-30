@@ -302,15 +302,9 @@ export default function FarmerCertificatesPage() {
         steps={[
           {
             targetId: "onboarding-certs-intro",
-            title: "Trang chứng chỉ",
+            title: "Nộp giấy ở đây",
             description:
-              "Theo dõi VietGAP và loại khác. Bấm Nộp chứng chỉ để chọn nông trại, điền thông tin và đính kèm file. HTX gần nhất thường là bên xét duyệt.",
-          },
-          {
-            targetId: "onboarding-certs-body",
-            title: "Danh sách & trạng thái",
-            description:
-              "Mỗi dòng cho biết chờ duyệt, đã duyệt hoặc từ chối. Có thể bật xem chứng chỉ hết hạn khi cần. File PDF xem tại liên kết Xem file.",
+              "Bấm Nộp chứng chỉ, chọn nông trại rồi đính kèm file PDF. Hợp tác xã gần nông trại sẽ xét duyệt.",
           },
         ]}
       />

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import ConsumerLayout from "@/components/layout/ConsumerLayout";
 import { ForumPostCard } from "@/components/forum/ForumPostCard";
 import { ForumPostImagePicker } from "@/components/forum/ForumPostImagePicker";
@@ -36,7 +37,23 @@ export default function PublicForumPage() {
   const requireAuth = useRequireAuth();
   const isGuest = !user;
 
-  const [page, setPage] = useState(1);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const page = Math.max(1, Number(searchParams.get("page") ?? "1") || 1);
+
+  // Trang hiện tại nằm trên URL (?page=) để F5 / Back / chia sẻ link giữ đúng trang
+  const setPage = useCallback(
+    (p: number) => {
+      const params = new URLSearchParams(window.location.search);
+      if ((Number(params.get("page")) || 1) === Math.max(1, p)) return;
+      if (p <= 1) params.delete("page");
+      else params.set("page", String(p));
+      const qs = params.toString();
+      router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    },
+    [router, pathname],
+  );
   const [filterTag, setFilterTag] = useState<ForumLabelSlug | undefined>();
   const [showCreate, setShowCreate] = useState(false);
   const [title, setTitle] = useState("");
@@ -69,7 +86,7 @@ export default function PublicForumPage() {
       });
     }, 320);
     return () => window.clearTimeout(id);
-  }, [searchDraft]);
+  }, [searchDraft, setPage]);
 
   const toggleTag = (tag: ForumLabelSlug) => {
     setSelectedTags((prev) => {
@@ -190,8 +207,9 @@ export default function PublicForumPage() {
                 mobileFilterOpen ? "mt-2 block md:mt-0" : "hidden md:block",
               )}
             >
-              <div className="flex items-center justify-between border-b border-border px-4 py-3">
-                <div className="flex items-center gap-2 text-sm font-semibold">
+              {/* Mobile đã có nút "Bộ lọc" phía trên → ẩn tiêu đề lặp, giữ nút Đặt lại */}
+              <div className="flex items-center justify-end border-b border-border px-4 py-3 md:justify-between">
+                <div className="hidden items-center gap-2 text-sm font-semibold md:flex">
                   <SlidersHorizontal className="h-4 w-4" />
                   Bộ lọc
                 </div>

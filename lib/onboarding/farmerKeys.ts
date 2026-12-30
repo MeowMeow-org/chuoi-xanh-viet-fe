@@ -36,3 +36,14 @@ export function dispatchShellOnboardingComplete(): void {
   if (typeof window === "undefined") return;
   window.dispatchEvent(new Event(FARMER_SHELL_ONBOARDING_DONE_EVENT));
 }
+
+/** Mở lại tour từ menu tài khoản: xóa dấu "đã xem" của mọi trang. */
+export const FARMER_ONBOARDING_REPLAY_EVENT = "cxv:farmer-onboarding-replay";
+
+export function replayFarmerOnboarding(): void {
+  if (typeof window === "undefined") return;
+  Object.keys(window.localStorage)
+    .filter((key) => key.startsWith("cxv_onboarding_farmer_"))
+    .forEach((key) => window.localStorage.removeItem(key));
+  window.dispatchEvent(new Event(FARMER_ONBOARDING_REPLAY_EVENT));
+}

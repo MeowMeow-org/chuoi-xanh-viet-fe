@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Bell,
+  CircleHelp,
   Home,
   Menu,
   Leaf,
@@ -28,12 +29,23 @@ import { useLogoutMutation } from "@/hooks/useAuth";
 import { useChatUnreadBadge } from "@/hooks/useChatUnread";
 import { useNotificationUnreadCount } from "@/hooks/useNotifications";
 import { useAuthStore } from "@/store/useAuthStore";
+import { replayFarmerOnboarding } from "@/lib/onboarding/farmerKeys";
 import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/farmer", label: "Tổng quan", icon: Home },
-  { href: "/farmer/farms", label: "Nông trại", icon: Sprout },
-  { href: "/farmer/marketplace", label: "Gian hàng", icon: ShoppingBag },
+  {
+    href: "/farmer/farms",
+    label: "Nông trại",
+    icon: Sprout,
+    tour: "farmer-nav-farms",
+  },
+  {
+    href: "/farmer/marketplace",
+    label: "Gian hàng",
+    icon: ShoppingBag,
+    tour: "farmer-nav-marketplace",
+  },
   { href: "/farmer/earnings", label: "Lợi nhuận", icon: Wallet },
   { href: "/farmer/forum", label: "Diễn đàn", icon: Users },
   { href: "/farmer/agri-trend", label: "Xu hướng", icon: TrendingUp },
@@ -42,10 +54,20 @@ const navItems = [
 
 /** Thanh dưới mobile: gọn hơn; Xu hướng + Lợi nhuận chỉ trong menu (drawer trái). */
 const mobileNavItems = [
-  { href: "/farmer/farms", label: "Nông trại", icon: Sprout },
+  {
+    href: "/farmer/farms",
+    label: "Nông trại",
+    icon: Sprout,
+    tour: "farmer-nav-farms",
+  },
   { href: "/farmer/forum", label: "Diễn đàn", icon: Users },
   { href: "/farmer", label: "Tổng quan", icon: Home },
-  { href: "/farmer/marketplace", label: "Gian hàng", icon: ShoppingBag },
+  {
+    href: "/farmer/marketplace",
+    label: "Gian hàng",
+    icon: ShoppingBag,
+    tour: "farmer-nav-marketplace",
+  },
   { href: "/farmer/ai-assistant", label: "Trợ lý AI", icon: MessageCircle },
 ];
 
@@ -85,7 +107,6 @@ export default function FarmerLayout({
     <div className="min-h-screen flex flex-col bg-[hsl(120,20%,98%)] text-[hsl(150,10%,15%)]">
       <>
         <header
-          id="onboarding-farmer-header"
           className="sticky top-0 z-50 border-b border-[hsl(142,14%,88%)] bg-white/95 backdrop-blur supports-backdrop-filter:bg-white/80"
         >
           <div className="container relative grid h-14 grid-cols-[1fr_auto_1fr] items-center">
@@ -102,7 +123,6 @@ export default function FarmerLayout({
             </Link>
 
             <nav
-              id="onboarding-farmer-nav-desktop"
               className="hidden items-center gap-0.5 justify-self-center md:flex"
             >
               {navItems.map((item) => {
@@ -113,6 +133,7 @@ export default function FarmerLayout({
                   <Link
                     key={item.href}
                     href={item.href}
+                    data-tour={item.tour}
                     aria-label={item.label}
                     title={item.label}
                     className={`flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm leading-none transition-colors ${active
@@ -224,6 +245,15 @@ export default function FarmerLayout({
                     <button
                       type="button"
                       role="menuitem"
+                      onClick={replayFarmerOnboarding}
+                      className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm text-[hsl(150,10%,22%)] hover:bg-[hsl(120,10%,96%)]"
+                    >
+                      <CircleHelp className="h-4 w-4 shrink-0" />
+                      Xem lại hướng dẫn
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
                       onClick={() => logout()}
                       disabled={isLoggingOut}
                       className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
@@ -253,7 +283,7 @@ export default function FarmerLayout({
           </div>
         </header>
 
-        <main id="onboarding-farmer-main" className="flex-1">
+        <main className="flex-1">
           {children}
         </main>
 
@@ -326,6 +356,17 @@ export default function FarmerLayout({
                     </Link>
                   );
                 })}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    replayFarmerOnboarding();
+                  }}
+                  className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-base font-medium text-[hsl(150,7%,45%)] transition-colors hover:bg-[hsl(120,10%,92%)]"
+                >
+                  <CircleHelp className="h-5 w-5" />
+                  Xem lại hướng dẫn
+                </button>
               </div>
 
               <div className="mt-2 flex items-center gap-3 border-t px-4 py-3 pt-4">
@@ -366,7 +407,6 @@ export default function FarmerLayout({
         </div>
 
         <nav
-          id="onboarding-farmer-bottom-nav"
           className="fixed bottom-0 left-0 right-0 z-50 border-t bg-white/95 backdrop-blur md:hidden"
         >
           <div className="flex w-full justify-around overflow-x-auto py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -380,6 +420,7 @@ export default function FarmerLayout({
                 <Link
                   key={`${item.href}-bottom`}
                   href={item.href}
+                  data-tour={item.tour}
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-xs leading-tight transition-colors",

@@ -518,28 +518,22 @@ export default function SeasonDetailPage() {
         storageKey={FARMER_SEASON_DETAIL_ONBOARDING_KEY}
         steps={[
           {
-            targetId: "onboarding-season-detail-header",
-            title: "Trang chi tiết mùa vụ",
+            targetId: "onboarding-season-detail-tabs",
+            title: "Ghi nhật ký ở tab Thêm mới",
             description:
-              "Đây là khu vực tổng quan mùa vụ: mã vụ, cây trồng, trạng thái và các thao tác như hoàn thành thu hoạch, đăng nhật ký hoặc xóa mùa vụ.",
+              "Bón phân, tưới nước, phun thuốc: làm xong ghi liền cho khỏi quên. Các lần đã ghi nằm ở tab Nhật ký.",
           },
           {
             targetId: "onboarding-season-detail-yield",
-            title: "Sản lượng thực tế",
+            title: "Thu hoạch xong, nhập sản lượng",
             description:
-              "Nhập và lưu sản lượng thực tế trước khi hoàn thành thu hoạch/đăng nhật ký. Dữ liệu này cũng là trần để tạo các lô bán sau khi công khai.",
+              "Số này giới hạn tổng lượng hàng bạn chia lô để bán.",
           },
           {
-            targetId: "onboarding-season-detail-tabs",
-            title: "Nhật ký, thêm mới, lô bán",
+            targetId: "onboarding-season-detail-header",
+            title: "Đăng nhật ký là bước cuối",
             description:
-              "Dùng các tab để xem lịch sử nhật ký, tạo nhật ký mới và quản lý lô bán (tab Lô bán sẽ hiện khi mùa vụ đã công khai).",
-          },
-          {
-            targetId: "onboarding-season-detail-ai-scan",
-            title: "Kiểm tra AI",
-            description:
-              "Bấm Kiểm tra AI để quét toàn bộ nhật ký mùa vụ, phát hiện thiếu sót và nhận gợi ý cải thiện chất lượng dữ liệu.",
+              "Bấm Hoàn thành thu hoạch, rồi Đăng nhật ký. Đăng rồi thì không sửa được nữa, và tab Lô bán sẽ hiện ra để tạo mã QR.",
           },
         ]}
       />

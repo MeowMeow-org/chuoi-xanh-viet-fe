@@ -168,22 +168,16 @@ export default function FarmerFarmsPage() {
         storageKey={FARMER_FARMS_LIST_ONBOARDING_KEY}
         steps={[
           {
-            targetId: "onboarding-farms-header",
-            title: "Quản lý nông trại",
-            description:
-              "Đây là nơi xem tất cả nông trại của bạn. Mỗi trại có địa chỉ, diện tích và có thể gắn hợp tác xã.",
-          },
-          {
             targetId: "onboarding-farms-add-card",
-            title: "Thêm nông trại mới",
+            title: "Thêm nông trại tại đây",
             description:
-              "Bấm vào Thêm nông trại mới để thêm nông trại với tên, diện tích, địa chỉ và vị trí bản đồ.",
+              "Cần tên, diện tích và địa chỉ. Có nhiều mảnh ở nhiều nơi thì tạo mỗi nơi một nông trại.",
           },
           {
             targetId: "onboarding-farms-list",
-            title: "Danh sách hoặc bước tiếp theo",
+            title: "Chạm vào nông trại để làm tiếp",
             description:
-              "Khi đã có nông trại, chạm vào thẻ để vào trang mùa vụ và nhật ký. Nếu chưa có, hãy dùng ô Thêm nông trại ở bước trước.",
+              "Bên trong có mùa vụ, nhật ký và chứng chỉ của nông trại đó.",
           },
         ]}
       />

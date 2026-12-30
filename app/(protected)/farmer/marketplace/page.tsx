@@ -182,16 +182,10 @@ export default function FarmerMarketplacePage() {
         storageKey={FARMER_MARKETPLACE_ONBOARDING_KEY}
         steps={[
           {
-            targetId: "onboarding-mp-header",
-            title: "Gian hàng theo nông trại",
-            description:
-              "Mỗi trại chỉ một gian. Nút Mở gian hàng mới xuất hiện khi còn trại chưa gắn gian, bấm để đặt tên, mô tả và ảnh đại diện.",
-          },
-          {
             targetId: "onboarding-mp-body",
-            title: "Đăng sản phẩm sau khi mở gian",
+            title: "Gian hàng đi theo nông trại",
             description:
-              "Vào thẻ gian hàng để thêm sản phẩm, giá và tồn kho. Nếu chưa có trại, hãy tạo nông trại trước; nếu đã có gian, danh sách thẻ sẽ hiện ở đây.",
+              "Mỗi nông trại có một gian hàng. Chạm vào gian hàng để thêm sản phẩm, đặt giá và cập nhật tồn kho.",
           },
         ]}
       />

@@ -802,28 +802,16 @@ export default function FarmerEarningsPage() {
         storageKey={FARMER_EARNINGS_ONBOARDING_KEY}
         steps={[
           {
-            targetId: "onboarding-earnings-header",
-            title: "Trang Lợi nhuận",
-            description:
-              "Xem tổng tiền bạn nhận được từ các đơn hàng. Hệ thống tự trừ phí ứng dụng và phân biệt số dự kiến (đơn đang xử lý) với số chính thức (đơn đã giao xong).",
-          },
-          {
             targetId: "onboarding-earnings-summary",
-            title: "Thẻ tổng quan",
+            title: "Tiền đã về và tiền còn chờ",
             description:
-              "Bốn ô tóm tắt nhanh, gồm tiền đã về túi, dự kiến nhận, tổng khách trả và phí ứng dụng đã trừ. Dùng để biết tình hình chung trước khi xem chi tiết.",
+              "Tiền về túi chỉ tính đơn đã giao xong. Đơn đang xử lý nằm ở ô Dự kiến bạn nhận. Cả hai đều đã trừ phí ứng dụng.",
           },
           {
             targetId: "onboarding-earnings-period",
-            title: "Lọc theo Tuần / Tháng / Năm",
+            title: "Xem lại từng tuần, tháng, năm",
             description:
-              "Chọn kỳ thời gian để xem chi tiết từng đoạn. Mặc định là tháng. Hệ thống chỉ tính đến hôm nay, không hiển thị ngày tương lai.",
-          },
-          {
-            targetId: "onboarding-earnings-by-farm",
-            title: "Chi tiết theo nông trại và đơn",
-            description:
-              "Phần dưới cho biết từng nông trại và từng đơn trong kỳ đã chọn. Cột Bạn nhận hiển thị số chính thức (đã giao) hoặc dự kiến (đang xử lý).",
+              "Chọn kỳ ở đây, phần bên dưới sẽ liệt kê từng nông trại và từng đơn trong kỳ đó.",
           },
         ]}
       />

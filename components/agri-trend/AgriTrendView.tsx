@@ -555,28 +555,16 @@ export function AgriTrendView({ showTour = false }: { showTour?: boolean }) {
           storageKey={FARMER_AGRI_TREND_ONBOARDING_KEY}
           steps={[
             {
-              targetId: "onboarding-agri-trend-header",
-              title: "Trang Xu hướng nông nghiệp",
-              description:
-                "AI tổng hợp tin tức và dữ liệu thị trường để đưa ra cây trồng nổi bật, tín hiệu giá và cảnh báo. Số bài báo được phân tích hiển thị ngay dưới tiêu đề.",
-            },
-            {
-              targetId: "onboarding-agri-trend-refresh",
-              title: "Làm mới phân tích",
-              description:
-                "Bấm Làm mới để chạy lại phân tích AI ngay. Mỗi lần làm mới có khoảng chờ 5 phút để giảm tải hệ thống.",
-            },
-            {
               targetId: "onboarding-agri-trend-summary",
-              title: "Tóm tắt AI",
+              title: "Tin nông nghiệp, đọc nhanh",
               description:
-                "Đoạn tóm tắt nhanh các điểm đáng chú ý trong ngày. Đọc ở đây để nắm bức tranh chung trước khi xem chi tiết.",
+                "Phần này do máy tóm tắt từ báo chí. Trước khi quyết định trồng hay bán gì, hãy mở bài gốc để kiểm tra.",
             },
             {
               targetId: "onboarding-agri-trend-signals",
-              title: "Tín hiệu thị trường và công nghệ",
+              title: "Giá cả và nhu cầu",
               description:
-                "Khu vực này gồm áp lực nguồn cung, nhu cầu, cảnh báo giá và công nghệ canh tác mới. Mỗi mục đều có nguồn dẫn để bạn bấm xem bài báo gốc.",
+                "Mỗi tin đều có nguồn, bấm vào để đọc bài báo gốc.",
             },
           ]}
         />

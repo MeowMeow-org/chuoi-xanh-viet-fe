@@ -4,7 +4,7 @@ import { AgriTrendView } from "@/components/agri-trend/AgriTrendView";
 import ConsumerLayout from "@/components/layout/ConsumerLayout";
 
 export const metadata: Metadata = {
-  title: "Xu hướng nông nghiệp | Chuỗi Xanh Việt",
+  title: "Xu hướng nông nghiệp",
 };
 
 export default function PublicTrendsPage() {

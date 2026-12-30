@@ -408,19 +408,12 @@ export default function CreateSeasonPage() {
 
       <FarmerWorkflowTour
         storageKey={FARMER_SEASON_CREATE_ONBOARDING_KEY}
-        placement="top"
         steps={[
           {
             targetId: "onboarding-season-create-intro",
-            title: "Tạo mùa vụ",
+            title: "Mỗi vụ một loại cây",
             description:
-              "Mỗi vụ gắn một loại cây và khoảng thời gian. Sau khi tạo, bạn sẽ vào trang chi tiết vụ để ghi nhật ký và các bước truy xuất.",
-          },
-          {
-            targetId: "onboarding-season-create-form",
-            title: "Biểu mẫu",
-            description:
-              "Điền cây trồng, ngày bắt đầu, ngày thu hoạch dự kiến và năng suất. Hệ thống kiểm tra ngày hợp lệ trước khi lưu.",
+              "Ngày thu hoạch và năng suất chỉ là dự kiến. Sản lượng thật sẽ nhập sau khi thu hoạch.",
           },
         ]}
       />

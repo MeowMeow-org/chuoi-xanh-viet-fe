@@ -608,22 +608,16 @@ function FarmSeasonsPageContent({ farmId }: { farmId: string }) {
         storageKey={FARMER_FARM_HUB_ONBOARDING_KEY}
         steps={[
           {
-            targetId: "onboarding-farm-hub-summary",
-            title: "Thông tin nông trại",
+            targetId: "onboarding-farm-hub-seasons",
+            title: "Mở vụ trước khi ghi nhật ký",
             description:
-              "Sửa hoặc xóa trại khi hệ thống cho phép. Nếu chưa gắn hợp tác xã, bạn có thể gửi đơn tham gia từ khối này.",
+              "Bấm Tạo mùa vụ, sau đó chạm vào vụ để ghi nhật ký hằng ngày.",
           },
           {
             targetId: "onboarding-farm-hub-certs",
-            title: "Chứng chỉ tại trại",
+            title: "Có VietGAP thì nộp ở đây",
             description:
-              "Thêm hồ sơ VietGAP và theo dõi duyệt. File và ghi chú từ người duyệt hiển thị trong danh sách bên dưới.",
-          },
-          {
-            targetId: "onboarding-farm-hub-seasons",
-            title: "Mùa vụ & nhật ký",
-            description:
-              "Bấm Tạo mùa vụ để khai báo vụ mới; mở từng vụ để ghi nhật ký và quản lý trạng thái công khai dữ liệu.",
+              "Hợp tác xã duyệt xong, chứng chỉ sẽ gắn với nông trại này.",
           },
         ]}
       />
