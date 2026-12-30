@@ -31,9 +31,9 @@ jobs:
           context: .
           push: true
           # NEXT_PUBLIC_* gắn cứng lúc build. Ghi đè ở Settings > Actions > Variables.
-          # Mặc định /v1/api: API đi cùng domain với FE, đổi domain không cần build lại.
+          # API chạy ở subdomain riêng (Cloudflare Tunnel) → đổi domain phải build lại.
           build-args: |
-            NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL || '/v1/api' }}
+            NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL || 'https://api.chuoixanhviet.site/v1/api' }}
             NEXT_PUBLIC_VIETMAP_ENABLED=${{ vars.NEXT_PUBLIC_VIETMAP_ENABLED || '1' }}
             NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }}
           tags: |
